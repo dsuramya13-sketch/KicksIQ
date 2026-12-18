@@ -1,1 +1,40 @@
+name: KicksIQ Daily Catalog & Image Sync
 
+on:
+  schedule:
+    # Runs once every 24 hours at 02:00 UTC (07:30 AM IST)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-kicksiq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install TypeScript runner
+        run: npm install --no-save tsx
+
+      - name: Run syncProductImages.ts
+        run: npx tsx scripts/syncProductImages.ts
+
+      - name: Commit updated catalog and audit reports
+        run: |
+          git config user.name "kicksiq-sync-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add products.json sync-report.json audit-report.md
+          if git diff --staged --quiet; then
+            echo "No catalog or image changes detected."
+          else
+            git commit -m "chore(catalog): daily product image & collection sync"
+            git push
+          fi
