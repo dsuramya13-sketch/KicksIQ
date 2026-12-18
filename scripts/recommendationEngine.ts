@@ -1,4 +1,4 @@
-import { NormalizedShoeProduct } from "./productNormalizer";
+import { NormalizedShoeProduct, normalizeUkSize } from "./productNormalizer";
 
 export interface UserShoeProfile {
   heightCm: number;
@@ -23,6 +23,7 @@ export interface RankedShoeResult {
   matchLabel: "Excellent Fit" | "Great Alternative" | "Worth Checking";
   isExactSizeMatch: boolean;
   nearbySizesAvailable: number[];
+  sizeUnverified: boolean;
   whyRecommended: string[];
 }
 
@@ -35,10 +36,11 @@ export interface RankedShoeResult {
 export function rankDynamicRecommendations(
   products: NormalizedShoeProduct[],
   profile: UserShoeProfile
-): { exactMatches: RankedShoeResult[]; nearbySizeAlternatives: RankedShoeResult[] } {
+): { exactMatches: RankedShoeResult[]; nearbySizeAlternatives: RankedShoeResult[]; sizeUnverified: RankedShoeResult[] } {
   const exactMatches: RankedShoeResult[] = [];
   const nearbySizeAlternatives: RankedShoeResult[] = [];
-  const targetSize = Number(profile.ukSize);
+  const sizeUnverified: RankedShoeResult[] = [];
+  const targetSize = normalizeUkSize(profile.ukSize);
 
   for (const product of products) {
     if (product.availability_status === "DISCONTINUED" || product.availability_status === "OUT_OF_STOCK") {
@@ -50,14 +52,15 @@ export function rankDynamicRecommendations(
       continue;
     }
 
-    const hasExactSize = product.sizes_available.includes(targetSize);
-    const nearbySizes = product.sizes_available.filter(
-      (s) => Math.abs(s - targetSize) > 0 && Math.abs(s - targetSize) <= 1
+    const availableSizes = Array.isArray(product.sizes_available)
+      ? product.sizes_available.map(normalizeUkSize).filter((size): size is number => size !== null)
+      : [];
+    const hasExactSize = targetSize !== null && availableSizes.some((size) => size === targetSize);
+    const nearbySizes = targetSize === null ? [] : availableSizes.filter(
+      (size) => size !== targetSize && Math.abs(size - targetSize) <= 1
     );
+    const sizeUnverifiedForProduct = availableSizes.length === 0;
 
-    if (!hasExactSize && nearbySizes.length === 0) {
-      continue;
-    }
 
     let score = 40;
     const reasons: string[] = [];
@@ -65,30 +68,37 @@ export function rankDynamicRecommendations(
     if (hasExactSize) {
       score += 20;
       reasons.push(`Exact UK ${targetSize} size in stock`);
-    } else {
+    } else if (nearbySizes.length > 0) {
       score -= 10;
       reasons.push(`Nearby size alternative available (UK ${nearbySizes.join(", ")})`);
+    } else if (sizeUnverifiedForProduct) {
+      score -= 4;
+    } else {
+      score -= 22;
+      reasons.push("Selected size is not listed as available");
     }
 
     // Foot width & preferred fit
-    if (product.width.includes(profile.footWidth)) {
+    const productWidths = Array.isArray(product.width) ? product.width : [];
+    if (productWidths.includes(profile.footWidth)) {
       score += 10;
       reasons.push(`Compatible with ${profile.footWidth} foot width`);
     } else if (profile.footWidth === "Wide") {
       score -= 12;
     }
 
-    if (profile.preferredFit === "Relaxed" && product.width.includes("Wide")) {
+    if (profile.preferredFit === "Relaxed" && productWidths.includes("Wide")) {
       score += 5;
       reasons.push("Roomier forefoot supports your Relaxed fit preference");
-    } else if (profile.preferredFit === "Snug" && product.width.includes("Narrow")) {
+    } else if (profile.preferredFit === "Snug" && productWidths.includes("Narrow")) {
       score += 5;
       reasons.push("Contoured midfoot delivers a Snug lockdown");
     }
 
     // Intended usage
-    const matchedPurposes = profile.purposes.filter((p) =>
-      product.purpose.some((pp) => pp.toLowerCase() === p.toLowerCase())
+    const productPurposes = Array.isArray(product.purpose) ? product.purpose : [];
+    const matchedPurposes = (Array.isArray(profile.purposes) ? profile.purposes : []).filter((p) =>
+      productPurposes.some((pp) => String(pp).toLowerCase() === String(p).toLowerCase())
     );
     if (matchedPurposes.length > 0) {
       score += Math.min(18, matchedPurposes.length * 8);
@@ -96,12 +106,12 @@ export function rankDynamicRecommendations(
     }
 
     // Supplementary height/weight context for cushioning & support (never used for shoe size)
-    const cush = product.cushioning.toLowerCase();
+    const cush = String(product.cushioning || "").toLowerCase();
     if (profile.weightKg >= 82 && /(boost|gel|nitro|max|reactx|hovr|helion|dna loft)/.test(cush)) {
       score += 6;
       reasons.push("High-density cushioning supports higher impact loads");
     } else if (profile.weightKg < 65) {
-      const weightNum = parseInt(product.weight.replace(/[^0-9]/g, ""), 10);
+      const weightNum = parseInt(String(product.weight || "").replace(/[^0-9]/g, ""), 10);
       if (weightNum > 0 && weightNum <= 310) {
         score += 5;
         reasons.push(`Lightweight ${product.weight} construction keeps stride agile`);
@@ -113,15 +123,16 @@ export function rankDynamicRecommendations(
     reasons.push(`Fits your budget at ₹${product.price.toLocaleString("en-IN")}`);
 
     // Style & brand/color preference
-    const matchedStyles = profile.styles.filter((s) =>
-      product.style.some((ps) => ps.toLowerCase() === s.toLowerCase())
+    const productStyles = Array.isArray(product.style) ? product.style : [];
+    const matchedStyles = (Array.isArray(profile.styles) ? profile.styles : []).filter((s) =>
+      productStyles.some((ps) => String(ps).toLowerCase() === String(s).toLowerCase())
     );
     if (matchedStyles.length > 0) {
       score += Math.min(8, matchedStyles.length * 4);
       reasons.push(`Matches your ${matchedStyles[0]} style`);
     }
 
-    if (profile.preferredBrand && profile.preferredBrand !== "All" && product.brand_name === profile.preferredBrand) {
+    if (profile.preferredBrand && profile.preferredBrand !== "All" && String(product.brand_name || "").toLowerCase() === profile.preferredBrand.toLowerCase()) {
       score += 5;
     }
 
@@ -135,18 +146,19 @@ export function rankDynamicRecommendations(
       matchLabel,
       isExactSizeMatch: hasExactSize,
       nearbySizesAvailable: nearbySizes,
-      whyRecommended: reasons.slice(0, 4),
+      sizeUnverified: sizeUnverifiedForProduct,
+      whyRecommended: sizeUnverifiedForProduct ? ["Size availability not verified by retailer", ...reasons].slice(0, 4) : reasons.slice(0, 4),
     };
 
-    if (hasExactSize) {
-      exactMatches.push(rankedItem);
-    } else {
-      nearbySizeAlternatives.push(rankedItem);
-    }
+    if (hasExactSize) exactMatches.push(rankedItem);
+    else if (nearbySizes.length > 0) nearbySizeAlternatives.push(rankedItem);
+    else if (sizeUnverifiedForProduct) sizeUnverified.push(rankedItem);
   }
 
   exactMatches.sort((a, b) => b.matchScore - a.matchScore);
   nearbySizeAlternatives.sort((a, b) => b.matchScore - a.matchScore);
+  sizeUnverified.sort((a, b) => b.matchScore - a.matchScore);
 
-  return { exactMatches, nearbySizeAlternatives };
+  return { exactMatches, nearbySizeAlternatives, sizeUnverified };
 }
+

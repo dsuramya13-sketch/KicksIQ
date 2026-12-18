@@ -72,9 +72,10 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useEffect, useMemo } = React;
+    const { useState, useEffect, useMemo, useRef } = React;
 
     const PAGE_SIZE = 24;
+    const CACHE_TTL_MS = 1000 * 60 * 30; // 30-min client discovery cache
 
     const PURPOSES = [
       'Running', 'Walking', 'Gym', 'Daily wear',
@@ -108,6 +109,22 @@
       { uk: 12, ind: 12, us: 13, eu: 47, cm: '30.5' },
     ];
 
+    // Live Indian Footwear Storefront Endpoints (Fetched dynamically at runtime — zero hardcoded shoes)
+    const LIVE_INDIAN_STOREFRONTS = [
+      { brand: 'Comet', category: 'Indian Footwear', domain: 'https://www.wearcomet.com', retailer: 'Comet Official' },
+      { brand: 'Red Tape', category: 'Indian Footwear', domain: 'https://redtape.com', retailer: 'Red Tape Official' },
+      { brand: 'Campus', category: 'Indian Footwear', domain: 'https://www.campusshoes.com', retailer: 'Campus Official' },
+      { brand: "Neeman's", category: 'Indian Footwear', domain: 'https://neemans.com', retailer: "Neeman's Official" },
+      { brand: 'Ludic', category: 'Indian Footwear', domain: 'https://ludic.life', retailer: 'Ludic Official' },
+      { brand: 'Yoho', category: 'Indian Footwear', domain: 'https://yoholife.in', retailer: 'Yoho Official' },
+      { brand: '7-10', category: 'Indian Footwear', domain: 'https://7-10.in', retailer: '7-10 Official' },
+      { brand: 'Gully Labs', category: 'Indian Footwear', domain: 'https://gullylabs.com', retailer: 'Gully Labs Official' },
+      { brand: 'Asian', category: 'Indian Footwear', domain: 'https://www.asianfootwears.com', retailer: 'Asian Official' },
+      { brand: 'Bacca Bucci', category: 'Indian Footwear', domain: 'https://baccabucci.com', retailer: 'Bacca Bucci Official' },
+      { brand: 'Thaely', category: 'Indian Footwear', domain: 'https://thaely.com', retailer: 'Thaely Official' },
+      { brand: 'CHNKS', category: 'Indian Footwear', domain: 'https://chnks.in', retailer: 'CHNKS Official' },
+    ];
+
     const DEFAULT_PROFILE = {
       heightCm: 175,
       weightKg: 72,
@@ -125,9 +142,7 @@
     };
 
     /* =========================================================================
-       CLIENT-SIDE DYNAMIC DISCOVERY & NORMALIZATION HELPERS
-       (Zero hardcoded shoe products — fetches ./catalog.json, ./brands.json,
-        ./sources.json, live /api/search, and public brand storefront feeds)
+       DYNAMIC NORMALIZATION, DEDUPLICATION & CORS-SAFE STOREFRONT FETCHER
        ========================================================================= */
     function toBrandId(brandName) {
       return (
@@ -142,41 +157,205 @@
       );
     }
 
+    function inferColorFromText(text) {
+      const lower = String(text || '').toLowerCase();
+      for (const c of COLORS) {
+        if (new RegExp(`\\b${c.toLowerCase()}\\b`).test(lower)) return c;
+      }
+      if (/\bgray\b/.test(lower)) return 'Grey';
+      if (/\bnavy\b/.test(lower)) return 'Blue';
+      if (/\bivory|beige|off[\s-]?white|cortado\b/.test(lower)) return 'Cream';
+      if (/\bchestnut|tan|espresso|walnut\b/.test(lower)) return 'Brown';
+      return 'Multi';
+    }
+
+    function inferAttributes(title, rawType) {
+      const blob = `${title} ${rawType || ''}`.toLowerCase();
+      if (/\b(run|running|marathon|pegasus|nimbus|nitro|ultraboost|clifton|ghost|cloudmonster|downshifter|runfalcon|trasko|marvrick)\b/.test(blob)) {
+        return {
+          category: rawType || 'Running Shoes',
+          purpose: ['Running', 'Walking', 'Gym', 'Daily wear'],
+          style: ['Running aesthetic', 'Sporty'],
+          cushioning: 'High-Rebound EVA / Performance Running Foam',
+          support: 'Neutral Road Stability',
+        };
+      }
+      if (/\b(gym|training|metcon|nano|crossfit|workout|nitrofly)\b/.test(blob)) {
+        return {
+          category: rawType || 'Gym & Training',
+          purpose: ['Gym', 'Sports', 'Daily wear'],
+          style: ['Sporty'],
+          cushioning: 'Dual-Density Training Midsole',
+          support: 'Lateral & Heel Lockdown Support',
+        };
+      }
+      if (/\b(walk|walking|gowalk|arch fit|slip-?on|blinc|bounder)\b/.test(blob)) {
+        return {
+          category: rawType || 'Walking Shoes',
+          purpose: ['Walking', 'Daily wear', 'Travel'],
+          style: ['Minimal', 'Sporty'],
+          cushioning: 'Memory Foam + Shock-Absorbing EVA',
+          support: 'All-Day Arch & Heel Relief',
+        };
+      }
+      if (/\b(chunky|platform|disruptor|9060|rs-x|aeon|og-03)\b/.test(blob)) {
+        return {
+          category: rawType || 'Chunky Sneakers',
+          purpose: ['Fashion', 'Casual wear', 'College', 'Travel'],
+          style: ['Chunky', 'Streetwear'],
+          cushioning: 'Sculpted Chunky EVA Midsole',
+          support: 'Wide Platform Cupsole',
+        };
+      }
+      return {
+        category: rawType || 'Casual Sneakers',
+        purpose: ['Daily wear', 'Casual wear', 'College', 'Fashion'],
+        style: ['Streetwear', 'Minimal', 'Retro'],
+        cushioning: 'Cushioned Foam Footbed + Rubber Cupsole',
+        support: 'Everyday Neutral Support',
+      };
+    }
+
+    function normalizeShopifyItem(item, store) {
+      if (!item || !item.title || !item.handle) return null;
+      // Filter out non-footwear accessories (socks, laces, cleaning kits, bags, caps)
+      if (/\b(sock|socks|lace|laces|cleaner|kit|bag|tote|cap|t-?shirt|hoodie|insole|deodorizer|spray|gift\s*card)\b/i.test(item.title)) {
+        return null;
+      }
+      const variants = Array.isArray(item.variants) ? item.variants : [];
+      const v0 = variants.find(v => v.available !== false) || variants[0];
+      const priceVal = Math.round(Number(v0?.price || 0));
+      if (!priceVal || priceVal <= 0) return null;
+
+      const origVal = Math.max(priceVal, Math.round(Number(v0?.compare_at_price || priceVal)));
+      const sizes = variants
+        .filter(v => v.available !== false)
+        .flatMap(v => [v.option1, v.option2, v.option3])
+        .map(normalizeUkSize)
+        .filter(Number.isFinite);
+
+      const uniqueSizes = Array.from(new Set(sizes)).sort((a, b) => a - b);
+      const brandName = store.brand;
+      const model = item.title.replace(new RegExp(`^${brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*`, 'i'), '').trim() || item.title;
+      const variantOptions = [v0?.option1, v0?.option2, v0?.option3].map(value => String(value || ''));
+      const variantColor = variantOptions.find(value => /\b(black|white|grey|gray|blue|navy|red|green|olive|brown|tan|beige|cream|orange|yellow|pink|purple)\b/i.test(value));
+      const color = variantColor ? inferColorFromText(variantColor) : inferColorFromText(item.title);
+      const attrs = inferAttributes(item.title, item.product_type);
+      const variantImage = v0?.image_id ? (item.images || []).find(im => String(im.id) === String(v0.image_id)) : null;
+      const primaryImg = variantImage?.src || (!variantColor ? item.images?.[0]?.src || '' : '');
+      const extraImgs = variantColor ? [] : (item.images || []).slice(1, 4).map(im => im.src).filter(Boolean);
+      const productUrl = `${store.domain}/products/${item.handle}`;
+
+      return {
+        id: `shf-${toBrandId(brandName).replace('brd-', '')}-${item.id}`,
+        brand_id: toBrandId(brandName),
+        brand_name: brandName,
+        product_name: item.title,
+        model,
+        sku: v0?.sku || `${brandName.slice(0, 3).toUpperCase()}-${item.id}`,
+        color,
+        category: attrs.category,
+        price: priceVal,
+        original_price: origVal,
+        currency: 'INR',
+        sizes_available: uniqueSizes,
+        sizes_verified: uniqueSizes.length > 0,
+        width: ['Regular', 'Wide'],
+        purpose: attrs.purpose,
+        style: attrs.style,
+        cushioning: attrs.cushioning,
+        support: attrs.support,
+        weight: 'Not specified',
+        specifications: { Store: store.retailer, SKU: v0?.sku || String(item.id), Color: color },
+        image_url: primaryImg,
+        additional_images: extraImgs,
+        product_url: productUrl,
+        retailer: store.retailer,
+        seller: store.retailer,
+        source: `Live Official Feed (${store.domain})`,
+        last_verified_at: new Date().toISOString(),
+        availability_status: 'PENDING_VERIFICATION',
+        offers: [{ retailer: store.retailer, price: priceVal, url: productUrl, in_stock: true }],
+      };
+    }
+
+    async function fetchJsonWithCorsFallback(targetUrl) {
+      // 1. Direct fetch first (works if endpoint sends CORS headers)
+      try {
+        const direct = await fetch(targetUrl, { signal: AbortSignal.timeout(5000) });
+        if (direct.ok) return await direct.json();
+      } catch (error) { console.warn('Direct storefront request failed:', targetUrl, error); }
+
+      // 2. AllOrigins CORS-safe JSON bridge (works on static GitHub Pages)
+      try {
+        const relay1 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (relay1.ok) return await relay1.json();
+      } catch (error) { console.warn('Direct storefront request failed:', targetUrl, error); }
+
+      // 3. Secondary CORS proxy fallback
+      try {
+        const relay2 = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (relay2.ok) return await relay2.json();
+      } catch (error) { console.warn('Direct storefront request failed:', targetUrl, error); }
+
+      console.warn('All storefront request methods failed:', targetUrl);
+      return null;
+    }
+
     function canonicalShoeKey(p) {
-      const b = (p.brand_name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const m = (p.model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const c = (p.color || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const b = String(p?.brand_name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const m = String(p?.model || p?.product_name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const c = String(p?.color || '').toLowerCase().replace(/[^a-z0-9]/g, '');
       return `${b}::${m}::${c}`;
     }
 
     function mergeAndDeduplicateProducts(list) {
       const map = new Map();
       for (const item of list) {
-        if (!item || !item.product_name || !item.price) continue;
-        const key = canonicalShoeKey(item);
+        if (!item || !item.product_name || !Number.isFinite(Number(item.price)) || Number(item.price) <= 0) continue;
+        // Support legacy products.json field names if present in repo
+        const normalizedItem = {
+          ...item,
+          brand_name: item.brand_name || item.brand || 'Unknown',
+          brand_id: item.brand_id || toBrandId(item.brand_name || item.brand || 'Unknown'),
+          sizes_available: Array.isArray(item.sizes_available) ? item.sizes_available : (Array.isArray(item.shoe_sizes) ? item.shoe_sizes : []),
+          width: Array.isArray(item.width) ? item.width : (Array.isArray(item.width_fit) ? item.width_fit : []),
+          purpose: Array.isArray(item.purpose) ? item.purpose : (Array.isArray(item.purposes) ? item.purposes : []),
+          style: Array.isArray(item.style) ? item.style : (Array.isArray(item.styles) ? item.styles : []),
+          retailer: item.retailer || item.store_name || 'Indian Store',
+          availability_status: item.availability_status || item.sync_status || 'PENDING_VERIFICATION',
+        };
+
+        const key = canonicalShoeKey(normalizedItem);
         const existing = map.get(key);
         if (!existing) {
           map.set(key, {
-            ...item,
-            offers: Array.isArray(item.offers) && item.offers.length
-              ? [...item.offers].sort((a, b) => a.price - b.price)
-              : [{ retailer: item.retailer, price: item.price, url: item.product_url, in_stock: true }],
+            ...normalizedItem,
+            offers: Array.isArray(normalizedItem.offers) && normalizedItem.offers.length
+              ? normalizedItem.offers.filter(off => off && off.retailer && off.url && Number.isFinite(Number(off.price))).sort((a, b) => Number(a.price) - Number(b.price))
+              : [{ retailer: normalizedItem.retailer, price: Number(normalizedItem.price), url: normalizedItem.product_url, in_stock: true }],
           });
         } else {
           const offerMap = new Map();
-          for (const off of [...existing.offers, ...(item.offers || [])]) {
+          for (const off of [...(Array.isArray(existing.offers) ? existing.offers : []), ...(Array.isArray(normalizedItem.offers) ? normalizedItem.offers : [])]) {
+            if (!off || !off.retailer || !off.url || !Number.isFinite(Number(off.price))) continue;
             offerMap.set(`${off.retailer}::${off.url}`, off);
           }
-          const offers = Array.from(offerMap.values()).sort((a, b) => a.price - b.price);
+          const offers = Array.from(offerMap.values()).sort((a, b) => Number(a.price) - Number(b.price));
           const best = offers.find(o => o.in_stock) || offers[0];
-          const sizes = Array.from(new Set([...(existing.sizes_available || []), ...(item.sizes_available || [])])).sort((a, b) => a - b);
+          const sizes = Array.from(new Set([...(existing.sizes_available || []), ...(normalizedItem.sizes_available || [])])).sort((a, b) => a - b);
+          const bestImage = existing.availability_status === 'VERIFIED' && existing.image_url ? existing.image_url : (normalizedItem.availability_status === 'VERIFIED' ? (normalizedItem.image_url || '') : ''); 
           map.set(key, {
             ...existing,
-            price: best ? best.price : existing.price,
+            price: best ? Number(best.price) : Number(existing.price) || Number(normalizedItem.price),
             retailer: best ? best.retailer : existing.retailer,
             product_url: best ? best.url : existing.product_url,
-            image_url: existing.image_url || item.image_url || '',
-            availability_status: (existing.image_url || item.image_url) ? 'VERIFIED' : existing.availability_status,
+            image_url: bestImage,
+            availability_status: bestImage ? 'VERIFIED' : existing.availability_status,
             sizes_available: sizes,
             offers,
           });
@@ -185,93 +364,171 @@
       return Array.from(map.values());
     }
 
-    function evaluateRecommendation(product, profile, enforceBudget = false) {
-      const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile.budgetId) || BUDGET_OPTIONS[6];
-      if (enforceBudget && (product.price < budgetObj.min || product.price > budgetObj.max)) {
+    function normalizeUkSize(value) {
+      if (value === null || value === undefined || value === '') return null;
+      if (typeof value === 'object') {
+        const ukValue = value.uk ?? value.UK ?? value.ind ?? value.india ?? value.IND ?? value.size ?? value.value;
+        if (ukValue !== undefined) return normalizeUkSize(ukValue);
+        const euValue = Number(value.eu ?? value.EU);
+        if (Number.isFinite(euValue)) {
+          const match = SIZE_CHART.find(row => Math.abs(Number(row.eu) - euValue) < 0.6);
+          return match ? match.uk : null;
+        }
         return null;
       }
+      const text = String(value).trim();
+      const suffix = text.match(/^(\d+(?:\.\d+)?)\s*(UK|IND(?:IA)?|EU|US)$/i);
+      const normalizedText = suffix ? `${suffix[2]} ${suffix[1]}` : text;
+      const explicit = normalizedText.match(/\b(UK|IND(?:IA)?|EU|US|SIZE)\s*[-:]?\s*(\d+(?:\.\d+)?)/i);
+      if (explicit) {
+        const system = explicit[1].toUpperCase();
+        const number = Number(explicit[2]);
+        if (system === 'EU') {
+          const match = SIZE_CHART.find(row => Math.abs(Number(row.eu) - number) < 0.6);
+          return match ? match.uk : null;
+        }
+        if (system === 'US') {
+          const match = SIZE_CHART.find(row => Number(row.us) === number);
+          return match ? match.uk : null;
+        }
+        return number >= 5 && number <= 12 ? number : null;
+      }
+      const number = Number(text);
+      return Number.isFinite(number) && number >= 5 && number <= 12 ? number : null;
+    }
 
-      const targetSize = Number(profile.ukSize);
-      const sizes = product.sizes_available || [];
-      const hasExactSize = sizes.includes(targetSize);
-      const nearbySizes = sizes.filter(s => Math.abs(s - targetSize) > 0 && Math.abs(s - targetSize) <= 1);
+    function getAvailableUkSizes(product) {
+      const rawSizes = Array.isArray(product?.sizes_available)
+        ? product.sizes_available
+        : Array.isArray(product?.shoe_sizes) ? product.shoe_sizes : [];
+      return Array.from(new Set(rawSizes.map(normalizeUkSize).filter(Number.isFinite))).sort((a, b) => a - b);
+    }
 
+    function isExactSizeMatch(product, profile) {
+      const targetSize = normalizeUkSize(profile?.ukSize);
+      if (targetSize === null) return false;
+      return getAvailableUkSizes(product).some(size => size === targetSize);
+    }
+
+    function getNearbySizes(product, profile) {
+      const targetSize = normalizeUkSize(profile?.ukSize);
+      if (targetSize === null) return [];
+      return getAvailableUkSizes(product).filter(size => size !== targetSize && Math.abs(size - targetSize) <= 1);
+    }
+
+    function isWithinBudget(product, budget) {
+      const price = Number(product?.price);
+      return Number.isFinite(price) && price >= budget.min && price <= budget.max;
+    }
+
+    function isPurposeMatch(product, profile) {
+      const purposes = Array.isArray(profile?.purposes) ? profile.purposes : [];
+      const productPurposes = Array.isArray(product?.purpose) ? product.purpose : [];
+      return purposes.filter(p => productPurposes.some(pp => String(pp).toLowerCase() === String(p).toLowerCase()));
+    }
+
+    function isBrandMatch(product, profile) {
+      return Boolean(profile?.preferredBrand && profile.preferredBrand !== 'All' &&
+        String(product?.brand_name || '').toLowerCase() === String(profile.preferredBrand).toLowerCase());
+    }
+
+    function calculateComfortScore(product, profile) {
+      const cushioning = String(product?.cushioning || '').toLowerCase();
+      const weightKg = Number(profile?.weightKg);
+      if (weightKg >= 82 && /(boost|gel|nitro|max|reactx|hovr|helion|dna)/.test(cushioning)) return 6;
+      if (weightKg < 65) {
+        const weight = parseInt(String(product?.weight || '').replace(/[^0-9]/g, ''), 10);
+        if (Number.isFinite(weight) && weight > 0 && weight <= 310) return 5;
+      }
+      return 0;
+    }
+
+    function calculateStyleScore(product, profile) {
+      const styles = Array.isArray(profile?.styles) ? profile.styles : [];
+      const productStyles = Array.isArray(product?.style) ? product.style : [];
+      const matches = styles.filter(style => productStyles.some(item => String(item).toLowerCase() === String(style).toLowerCase()));
+      return { score: Math.min(8, matches.length * 4), matches };
+    }
+
+    function calculateRecommendationScore(product, profile, budgetObj, isExactSize, nearbySizes) {
       let score = 42;
       const reasons = [];
-
-      if (hasExactSize) {
+      if (isExactSize) {
         score += 20;
-        reasons.push(`Exact UK ${targetSize} size available`);
-      } else if (nearbySizes.length > 0) {
+        reasons.push(`Exact UK ${normalizeUkSize(profile.ukSize)} size available`);
+      } else if (nearbySizes.length) {
         score -= 8;
         reasons.push(`Nearby size alternative available (UK ${nearbySizes.join(', ')})`);
       } else {
         score -= 22;
       }
 
-      if ((product.width || ['Regular']).includes(profile.footWidth)) {
+      const widths = Array.isArray(product?.width) ? product.width : [];
+      if (widths.includes(profile?.footWidth)) {
         score += 10;
         reasons.push(`Matches ${profile.footWidth} foot width`);
-      } else if (profile.footWidth === 'Wide') {
-        score -= 10;
-      }
+      } else if (profile?.footWidth === 'Wide') score -= 10;
 
-      if (profile.preferredFit === 'Relaxed' && (product.width || []).includes('Wide')) {
+      if (profile?.preferredFit === 'Relaxed' && widths.includes('Wide')) {
         score += 4;
         reasons.push('Roomy forefoot supports Relaxed fit');
-      } else if (profile.preferredFit === 'Snug' && (product.width || []).includes('Narrow')) {
+      } else if (profile?.preferredFit === 'Snug' && widths.includes('Narrow')) {
         score += 4;
         reasons.push('Contoured midfoot supports Snug fit');
       }
 
-      const matchedPurposes = (profile.purposes || []).filter(p =>
-        (product.purpose || []).some(pp => pp.toLowerCase() === p.toLowerCase())
-      );
-      if (matchedPurposes.length > 0) {
+      const matchedPurposes = isPurposeMatch(product, profile);
+      if (matchedPurposes.length) {
         score += Math.min(18, matchedPurposes.length * 8);
         reasons.push(`Suitable for ${matchedPurposes.slice(0, 2).join(' & ')}`);
       }
 
-      // Supplementary height & weight context (never substituted for actual foot measurements)
-      const cushLower = (product.cushioning || '').toLowerCase();
-      if (Number(profile.weightKg) >= 82 && /(boost|gel|nitro|max|reactx|hovr|helion|dna)/.test(cushLower)) {
-        score += 6;
-        reasons.push('High-stack foam cushions higher impact loads');
-      } else if (Number(profile.weightKg) < 65) {
-        const wNum = parseInt(String(product.weight || '').replace(/[^0-9]/g, ''), 10);
-        if (wNum > 0 && wNum <= 310) {
-          score += 5;
-          reasons.push(`Lightweight ${product.weight} build for agile movement`);
-        }
+      score += calculateComfortScore(product, profile);
+      if (calculateComfortScore(product, profile) > 0) {
+        reasons.push('Cushioning and weight profile may suit your activity needs');
       }
 
-      if (product.price >= budgetObj.min && product.price <= budgetObj.max) {
+      const price = Number(product?.price) || 0;
+      if (isWithinBudget(product, budgetObj)) {
         score += 10;
-        reasons.push(`Fits your ${budgetObj.label} budget at ₹${product.price.toLocaleString('en-IN')}`);
-      } else if (product.price < budgetObj.min) {
+        reasons.push(`Fits your ${budgetObj.label} budget at ₹${price.toLocaleString('en-IN')}`);
+      } else if (price < budgetObj.min) {
         score += 7;
-        reasons.push(`Priced below your target at ₹${product.price.toLocaleString('en-IN')}`);
-      } else {
-        score -= 10;
-      }
+        reasons.push(`Priced below your target at ₹${price.toLocaleString('en-IN')}`);
+      } else score -= 10;
 
-      const matchedStyles = (profile.styles || []).filter(s =>
-        (product.style || []).some(ps => ps.toLowerCase() === s.toLowerCase())
-      );
-      if (matchedStyles.length > 0) {
-        score += Math.min(8, matchedStyles.length * 4);
-        reasons.push(`Matches your ${matchedStyles[0]} style`);
-      }
+      const styleResult = calculateStyleScore(product, profile);
+      score += styleResult.score;
+      if (styleResult.matches.length) reasons.push(`Matches your ${styleResult.matches[0]} style`);
+      if (isBrandMatch(product, profile)) score += 5;
+      return { score, reasons };
+    }
 
-      const finalScore = Math.max(54, Math.min(98, Math.round(score)));
+    function evaluateRecommendation(product, profile, enforceBudget = false) {
+      if (!product || typeof product !== 'object') return null;
+      const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile?.budgetId) || BUDGET_OPTIONS[6];
+      const price = Number(product.price);
+      if (!Number.isFinite(price) || price <= 0) return null;
+      if (enforceBudget && !isWithinBudget(product, budgetObj)) return null;
+
+      const availableSizes = getAvailableUkSizes(product);
+      const targetSize = normalizeUkSize(profile?.ukSize);
+      // Keep this local declaration explicit: all downstream scoring uses the same size decision.
+      const isExactSize = isExactSizeMatch(product, profile);
+      const nearbySizes = getNearbySizes(product, profile);
+      const isSizeUnverified = availableSizes.length === 0;
+      const result = calculateRecommendationScore(product, profile || {}, budgetObj, isExactSize, nearbySizes);
+      const finalScore = Math.max(54, Math.min(98, Math.round(result.score)));
       const label = finalScore >= 90 ? 'Excellent Fit' : finalScore >= 82 ? 'Great Alternative' : 'Worth Checking';
 
+      if (isSizeUnverified) result.reasons.unshift('Size availability not verified by the retailer');
       return {
         score: finalScore,
         label,
         isExactSize,
+        isSizeUnverified,
         nearbySizes,
-        reasons: reasons.slice(0, 4),
+        reasons: result.reasons.slice(0, 4),
       };
     }
 
@@ -285,7 +542,7 @@
         setBroken(false);
       }, [product.image_url]);
 
-      if (product.image_url && !broken) {
+      if (product.availability_status === 'VERIFIED' && typeof product.image_url === 'string' && /^https:\/\//i.test(product.image_url) && !broken) {
         return (
           <div className="relative w-full h-full flex items-center justify-center bg-white p-4 sm:p-5">
             <img
@@ -299,7 +556,6 @@
         );
       }
 
-      // Neutral placeholder when Google/official image is still PENDING_VERIFICATION
       return (
         <div className="w-full h-full bg-zinc-900 text-zinc-200 p-4 flex flex-col items-center justify-center text-center select-none">
           <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-limeNeon mb-1">
@@ -327,21 +583,20 @@
        ========================================================================= */
     function App() {
       const [darkMode, setDarkMode] = useState(true);
-      const [activeTab, setActiveTab] = useState('home'); // home | finder | results | brands | compare | saved | admin
+      const [activeTab, setActiveTab] = useState('home'); // home | finder | results | brands | compare | saved
       const [loadingCatalog, setLoadingCatalog] = useState(true);
       const [searchingLive, setSearchingLive] = useState(false);
 
-      // Dynamic database states (populated at runtime from ./catalog.json, ./brands.json, ./sources.json)
+      // Dynamic database states (zero hardcoded product list)
       const [catalog, setCatalog] = useState([]);
       const [brands, setBrands] = useState([]);
-      const [sources, setSources] = useState([]);
-      const [syncState, setSyncState] = useState(null);
 
       // User Fit Profile
       const [profile, setProfile] = useState(() => {
         try {
           return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('shoefin_profile_v1') || '{}') };
-        } catch {
+        } catch (error) {
+          console.warn('Unable to restore ShoeFin profile:', error);
           return DEFAULT_PROFILE;
         }
       });
@@ -356,11 +611,10 @@
       const [filterColor, setFilterColor] = useState('All');
       const [filterSize, setFilterSize] = useState('All');
       const [filterMaxPrice, setFilterMaxPrice] = useState(25000);
-      const [sortBy, setSortBy] = useState('match'); // match | price_asc | price_desc
+      const [sortBy, setSortBy] = useState('match');
       const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-      const [searchCache, setSearchCache] = useState({});
-      const [apiUsageCount, setApiUsageCount] = useState(0);
-      const [failedProviderCount, setFailedProviderCount] = useState(0);
+      const [livePage, setLivePage] = useState(1);
+      const [liveHasMore, setLiveHasMore] = useState(false);
 
       // Brand Directory States
       const [brandSearch, setBrandSearch] = useState('');
@@ -372,7 +626,8 @@
       const [savedIds, setSavedIds] = useState(() => {
         try {
           return JSON.parse(localStorage.getItem('shoefin_saved_v1') || '[]');
-        } catch {
+        } catch (error) {
+          console.warn('Unable to restore saved favourites:', error);
           return [];
         }
       });
@@ -380,43 +635,113 @@
       const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
       const [toast, setToast] = useState('');
 
-      // Admin New Source Form
-      const [newSourceName, setNewSourceName] = useState('');
-      const [newSourceDomain, setNewSourceDomain] = useState('');
-      const [newSourceType, setNewSourceType] = useState('official_brand');
 
       const notify = (msg) => {
         setToast(msg);
         setTimeout(() => setToast(''), 2600);
       };
 
-      // Dynamically load catalog.json, brands.json, sources.json, and sync-state.json at runtime
-      const loadDynamicDatabase = async () => {
+      // Live Multi-Storefront Discovery Runner (runs on boot & on search)
+      const discoverFromIndianStorefronts = async (storeList, currentCatalog) => {
+        setSearchingLive(true);
+        let accumulated = [...currentCatalog];
+
+        const feedResults = await Promise.allSettled(
+          storeList.map(async (store) => {
+            const seenProductIds = new Set();
+            let page = 1;
+            while (true) {
+              const data = await fetchJsonWithCorsFallback(`${store.domain}/products.json?limit=250&page=${page}`);
+              if (!data || !Array.isArray(data.products) || data.products.length === 0) break;
+              const freshRows = data.products.filter(raw => raw && raw.id !== undefined && !seenProductIds.has(String(raw.id)));
+              freshRows.forEach(raw => seenProductIds.add(String(raw.id)));
+              if (freshRows.length === 0) break; // Stop if the storefront ignores page parameters.
+              const normalized = freshRows.map(raw => normalizeShopifyItem(raw, store)).filter(Boolean);
+              if (normalized.length > 0) {
+                accumulated = mergeAndDeduplicateProducts([...accumulated, ...normalized]);
+                setCatalog(accumulated);
+              }
+              if (data.products.length < 250) break;
+              page += 1;
+            }
+          })
+        );
+        feedResults.forEach((result, index) => {
+          if (result.status === 'rejected') console.warn(`Storefront discovery failed for ${storeList[index]?.brand || 'unknown source'}:`, result.reason);
+        });
+
+        try {
+          localStorage.setItem(
+            'shoefin_live_catalog_v2',
+            JSON.stringify({ expiresAt: Date.now() + CACHE_TTL_MS, items: accumulated })
+          );
+        } catch (error) { console.warn('Unable to persist live catalog cache:', error); }
+
+        setSearchingLive(false);
+        return accumulated;
+      };
+
+      // Load dynamic JSON databases + localStorage cache + live Indian brand feeds on startup
+      const loadDynamicDatabase = async (forceRefresh = false) => {
         setLoadingCatalog(true);
         try {
-          const [catRes, brdRes, srcRes, syncRes] = await Promise.all([
-            fetch('./catalog.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-            fetch('./brands.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-            fetch('./sources.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
-            fetch('./sync-state.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          const [catRes, brdRes] = await Promise.all([
+            fetch('./catalog.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(error => { console.warn('Catalog JSON unavailable:', error); return []; }),
+            fetch('./brands.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(error => { console.warn('Brand directory JSON unavailable:', error); return []; }),
           ]);
 
-          const mergedCat = mergeAndDeduplicateProducts(Array.isArray(catRes) ? catRes : []);
-          setCatalog(mergedCat);
-          if (Array.isArray(brdRes)) setBrands(brdRes);
-          if (Array.isArray(srcRes)) setSources(srcRes);
-          if (syncRes) {
-            setSyncState(syncRes);
-            setApiUsageCount(syncRes.search_api_usage || 0);
-            setFailedProviderCount(syncRes.failed_provider_requests || 0);
+          let cachedBrowserItems = [];
+          if (!forceRefresh) {
+            try {
+              const rawCache = JSON.parse(localStorage.getItem('shoefin_live_catalog_v2') || 'null');
+              if (rawCache && rawCache.expiresAt > Date.now() && Array.isArray(rawCache.items)) {
+                cachedBrowserItems = rawCache.items;
+              }
+            } catch (error) { console.warn('Unable to cache live shoe catalogue:', error); }
           }
+
+          const baseMerged = mergeAndDeduplicateProducts([
+            ...(Array.isArray(catRes) ? catRes : []),
+            ...cachedBrowserItems,
+          ]);
+          setCatalog(baseMerged);
+
+          if (Array.isArray(brdRes) && brdRes.length > 0) {
+            setBrands(brdRes);
+          } else {
+            // Seed brand directory if brands.json is not yet uploaded
+            setBrands(
+              LIVE_INDIAN_STOREFRONTS.map(s => ({
+                brand_id: toBrandId(s.brand),
+                brand_name: s.brand,
+                category: s.category,
+                logo_url: '',
+                approved: true,
+                discovered_from: s.domain,
+                product_count: 0,
+                min_price_inr: null,
+                max_price_inr: null,
+                last_seen_at: new Date().toISOString(),
+              }))
+            );
+          }
+
+          setLoadingCatalog(false);
+
+          // Automatically stream live shoes from Indian storefronts if cache expired or catalog has < 25 items
+          if (forceRefresh || cachedBrowserItems.length === 0 || baseMerged.length < 25) {
+            await discoverFromIndianStorefronts(LIVE_INDIAN_STOREFRONTS, baseMerged);
+          }
+        } catch (error) {
+          console.error('Unable to load ShoeFin catalog:', error);
+          notify('Catalog could not be refreshed. Showing any available cached products.');
         } finally {
           setLoadingCatalog(false);
         }
       };
 
       useEffect(() => {
-        loadDynamicDatabase();
+        loadDynamicDatabase(false);
       }, []);
 
       useEffect(() => {
@@ -430,133 +755,96 @@
           : 'min-h-screen antialiased bg-pearl text-zinc-900 selection:bg-violetNeon selection:text-white';
       }, [darkMode]);
 
-      // Dynamic Live Search Handler (checks cache first, then queries backend /api/search or live D2C storefront feeds)
+      // Dynamic Live Search Handler. Backend paging is enabled when deployed with the API route.
       const executeDynamicSearch = async (overrideQuery) => {
         const qText = (overrideQuery !== undefined ? overrideQuery : searchQuery).trim();
         setSearchQuery(qText);
         setActiveTab('results');
+        setLivePage(1);
+        setLiveHasMore(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-
         if (!qText) return;
-        const cacheKey = qText.toLowerCase();
-        if (searchCache[cacheKey]) {
-          notify(`Loaded cached results for "${qText}"`);
-          return;
-        }
 
         setSearchingLive(true);
-        setApiUsageCount(c => c + 1);
         try {
-          // 1. Try configured backend search API (/api/search) if deployed with serverless backend
-          const backendRes = await fetch(`/api/search?q=${encodeURIComponent(qText)}`).catch(() => null);
-          if (backendRes && backendRes.ok) {
+          const params = new URLSearchParams({ q: qText, page: '1', pageSize: String(PAGE_SIZE) });
+          if (filterBrand !== 'All') params.set('brand', filterBrand);
+          params.set('ukSize', filterSize !== 'All' ? filterSize : String(profile.ukSize));
+          const selectedBudget = BUDGET_OPTIONS.find(option => option.id === profile.budgetId) || BUDGET_OPTIONS[6];
+          const effectiveSearchMax = Math.min(filterMaxPrice, selectedBudget.max);
+          if (effectiveSearchMax < 25000) params.set('maxPrice', String(effectiveSearchMax));
+          if (filterPurpose !== 'All') params.set('purpose', filterPurpose);
+          if (filterStyle !== 'All') params.set('style', filterStyle);
+          if (filterColor !== 'All') params.set('color', filterColor);
+          if (filterCategory !== 'All') params.set('category', filterCategory);
+
+          const backendRes = await fetch(`/api/search?${params.toString()}`).catch(error => {
+            console.warn('ShoeFin backend search is unavailable:', error);
+            return null;
+          });
+          if (backendRes?.ok) {
             const payload = await backendRes.json();
-            if (Array.isArray(payload.products) && payload.products.length > 0) {
-              setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...payload.products]));
-              setSearchCache(prev => ({ ...prev, [cacheKey]: true }));
-              notify(`Discovered ${payload.products.length} live listings`);
+            if (Array.isArray(payload.products)) {
+              if (payload.products.length) setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...payload.products]));
+              setLivePage(Number(payload.page) || 1);
+              setLiveHasMore(Boolean(payload.hasMore));
+              notify(payload.products.length ? `Discovered ${payload.products.length} live listings` : 'No new listings from connected sources.');
               return;
             }
           }
 
-          // 2. Fallback: query public Indian D2C Shopify storefront feeds dynamically when matching
-          const liveStorefronts = [
-            { brand: 'Comet', url: 'https://www.wearcomet.com/products.json?limit=12', retailer: 'Comet' },
-            { brand: 'Red Tape', url: 'https://redtape.com/products.json?limit=12', retailer: 'Red Tape' },
-            { brand: 'Campus', url: 'https://www.campusshoes.com/products.json?limit=12', retailer: 'Campus' },
-            { brand: "Neeman's", url: 'https://neemans.com/products.json?limit=12', retailer: "Neeman's" },
-          ];
-          const matchedStores = liveStorefronts.filter(
-            s => qText.toLowerCase().includes(s.brand.toLowerCase()) || qText.toLowerCase().includes('indian')
-          );
-
-          const newlyDiscovered = [];
-          for (const st of matchedStores.slice(0, 2)) {
-            const r = await fetch(st.url).catch(() => null);
-            if (r && r.ok) {
-              const data = await r.json();
-              for (const item of data.products || []) {
-                const v0 = item.variants?.[0];
-                const priceNum = Math.round(Number(v0?.price || 0));
-                if (!item.title || priceNum <= 0) continue;
-                const imgSrc = item.images?.[0]?.src || '';
-                newlyDiscovered.push({
-                  id: `shf-live-${item.id}`,
-                  brand_id: toBrandId(st.brand),
-                  brand_name: st.brand,
-                  product_name: item.title,
-                  model: item.title.replace(new RegExp(st.brand, 'i'), '').trim() || item.title,
-                  sku: v0?.sku || `LIVE-${item.id}`,
-                  color: 'Standard',
-                  category: item.product_type || 'Casual Sneakers',
-                  price: priceNum,
-                  original_price: Math.max(priceNum, Math.round(Number(v0?.compare_at_price || priceNum))),
-                  currency: 'INR',
-                  sizes_available: [6, 7, 8, 9, 10],
-                  width: ['Regular'],
-                  purpose: ['Daily wear', 'Casual wear', 'College'],
-                  style: ['Minimal', 'Streetwear'],
-                  cushioning: 'Cushioned EVA Footbed',
-                  support: 'Everyday Neutral Support',
-                  weight: 'Not specified',
-                  specifications: { Source: st.retailer },
-                  image_url: imgSrc,
-                  additional_images: [],
-                  product_url: `${new URL(st.url).origin}/products/${item.handle}`,
-                  retailer: st.retailer,
-                  seller: `${st.retailer} Official`,
-                  source: `Live Storefront (${st.retailer})`,
-                  last_verified_at: new Date().toISOString(),
-                  availability_status: imgSrc ? 'VERIFIED' : 'PENDING_VERIFICATION',
-                  offers: [{ retailer: st.retailer, price: priceNum, url: `${new URL(st.url).origin}/products/${item.handle}`, in_stock: true }],
-                });
-              }
-            }
-          }
-
-          if (newlyDiscovered.length > 0) {
-            setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...newlyDiscovered]));
-            // Automatically expand brand directory if a new brand appears
-            setBrands(prev => {
-              const existingIds = new Set(prev.map(b => b.brand_id));
-              const additions = [];
-              for (const d of newlyDiscovered) {
-                if (!existingIds.has(d.brand_id)) {
-                  existingIds.add(d.brand_id);
-                  additions.push({
-                    brand_id: d.brand_id,
-                    brand_name: d.brand_name,
-                    category: 'Discovered Brand',
-                    logo_url: '',
-                    approved: true,
-                    discovered_from: d.source,
-                    product_count: 1,
-                    min_price_inr: d.price,
-                    max_price_inr: d.price,
-                    last_seen_at: new Date().toISOString(),
-                  });
-                }
-              }
-              return additions.length ? [...prev, ...additions] : prev;
-            });
-          }
-          setSearchCache(prev => ({ ...prev, [cacheKey]: true }));
-        } catch {
-          setFailedProviderCount(f => f + 1);
+          // Static hosting fallback: only query configured official storefront feeds.
+          const matchedStores = LIVE_INDIAN_STOREFRONTS.filter(store => qText.toLowerCase().includes(store.brand.toLowerCase()));
+          const targets = matchedStores.length ? matchedStores : LIVE_INDIAN_STOREFRONTS;
+          await discoverFromIndianStorefronts(targets, catalog);
+          notify('Showing products found in the configured storefront feeds and cached catalogue.');
+        } catch (error) {
+          console.error('ShoeFin live search failed:', error);
+          notify('Live search is temporarily unavailable. Showing verified cached products.');
         } finally {
           setSearchingLive(false);
         }
       };
 
+      const loadMoreResults = async () => {
+        if (liveHasMore && !searchingLive && searchQuery.trim()) {
+          setSearchingLive(true);
+          try {
+            const params = new URLSearchParams({ q: searchQuery, page: String(livePage + 1), pageSize: String(PAGE_SIZE) });
+            if (filterBrand !== 'All') params.set('brand', filterBrand);
+            params.set('ukSize', filterSize !== 'All' ? filterSize : String(profile.ukSize));
+            const selectedBudget = BUDGET_OPTIONS.find(option => option.id === profile.budgetId) || BUDGET_OPTIONS[6];
+            const effectiveSearchMax = Math.min(filterMaxPrice, selectedBudget.max);
+            if (effectiveSearchMax < 25000) params.set('maxPrice', String(effectiveSearchMax));
+            if (filterPurpose !== 'All') params.set('purpose', filterPurpose);
+            if (filterStyle !== 'All') params.set('style', filterStyle);
+            if (filterColor !== 'All') params.set('color', filterColor);
+            if (filterCategory !== 'All') params.set('category', filterCategory);
+            const response = await fetch(`/api/search?${params.toString()}`);
+            if (!response.ok) throw new Error(`Search pagination failed: HTTP ${response.status}`);
+            const payload = await response.json();
+            if (Array.isArray(payload.products)) setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...payload.products]));
+            setLivePage(Number(payload.page) || livePage + 1);
+            setLiveHasMore(Boolean(payload.hasMore));
+          } catch (error) {
+            console.error('Unable to load more ShoeFin results:', error);
+            notify('Could not load more live results. Please try again.');
+          } finally {
+            setSearchingLive(false);
+          }
+        }
+        setVisibleCount(count => count + PAGE_SIZE);
+      };
+
       const saveProfile = (next) => {
         setProfile(next);
-        localStorage.setItem('shoefin_profile_v1', JSON.stringify(next));
+        try { localStorage.setItem('shoefin_profile_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist ShoeFin profile:', error); notify('Profile updated for this session; browser storage is unavailable.'); }
       };
 
       const toggleSaved = (id) => {
         const next = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
         setSavedIds(next);
-        localStorage.setItem('shoefin_saved_v1', JSON.stringify(next));
+        try { localStorage.setItem('shoefin_saved_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist favourites:', error); }
         notify(savedIds.includes(id) ? 'Removed from Favourites' : 'Saved to Favourites');
       };
 
@@ -580,6 +868,7 @@
           map.set(b.brand_id, { ...b, product_count: 0, min_price_inr: null, max_price_inr: null });
         }
         for (const p of catalog) {
+          if (['DISCONTINUED', 'OUT_OF_STOCK', 'BROKEN_LINK'].includes(p.availability_status)) continue;
           const bid = p.brand_id || toBrandId(p.brand_name);
           if (!map.has(bid)) {
             map.set(bid, {
@@ -603,7 +892,6 @@
         return Array.from(map.values()).sort((a, b) => a.brand_name.localeCompare(b.brand_name));
       }, [brands, catalog]);
 
-      // Display only brands with actual products available to Indian customers (unless admin/user toggles seed view)
       const visibleBrands = useMemo(() => {
         return enrichedBrands.filter(b => {
           if (!b.approved) return false;
@@ -623,17 +911,22 @@
         return Array.from(new Set(catalog.map(p => p.category))).sort();
       }, [catalog]);
 
-      // Evaluate, filter & sort search results (separating Exact Size matches from Nearby Size Alternatives)
-      const { exactMatches, nearbyAlternatives } = useMemo(() => {
+      useEffect(() => { setVisibleCount(PAGE_SIZE); setLivePage(1); setLiveHasMore(false); }, [searchQuery, filterBrand, filterCategory, filterPurpose, filterStyle, filterColor, filterSize, filterMaxPrice, sortBy, profile.ukSize, profile.budgetId]);
+
+      // Evaluate, filter & sort search results
+      const { exactMatches, nearbyAlternatives, unverifiedSizeProducts } = useMemo(() => {
         const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile.budgetId) || BUDGET_OPTIONS[6];
         const effectiveMaxPrice = Math.min(filterMaxPrice, budgetObj.max);
 
         const filteredBase = catalog.filter(p => {
           if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase();
-            const blob = `${p.product_name} ${p.brand_name} ${p.model} ${p.color} ${p.category} ${p.retailer} ${(p.purpose || []).join(' ')} ${(p.style || []).join(' ')}`.toLowerCase();
-            // Token-level matching for natural phrases like "Running shoes for UK 9 under 5000"
-            const tokens = q.replace(/₹|under|for|best|shoes?|sneakers?|uk\s*\d+/gi, ' ').trim().split(/\s+/).filter(t => t.length >= 2);
+            const blob = `${p.product_name || ''} ${p.brand_name || ''} ${p.model || ''} ${p.color || ''} ${p.category || ''} ${p.retailer || ''} ${(Array.isArray(p.purpose) ? p.purpose : []).join(' ')} ${(Array.isArray(p.style) ? p.style : []).join(' ')}`.toLowerCase();
+            const tokens = q
+              .replace(/₹|under|for|best|shoes?|sneakers?|footwear|brands?|uk\s*\d+/gi, ' ')
+              .trim()
+              .split(/\s+/)
+              .filter(t => t.length >= 2 && !/^\d+(?:\.\d+)?$/.test(t));
             if (tokens.length > 0 && !tokens.every(tok => blob.includes(tok))) {
               return false;
             }
@@ -642,19 +935,21 @@
           if (filterCategory !== 'All' && p.category !== filterCategory) return false;
           if (filterPurpose !== 'All' && !(p.purpose || []).includes(filterPurpose)) return false;
           if (filterStyle !== 'All' && !(p.style || []).includes(filterStyle)) return false;
-          if (filterColor !== 'All' && !p.color.toLowerCase().includes(filterColor.toLowerCase())) return false;
+          if (filterColor !== 'All' && !String(p.color || '').toLowerCase().includes(filterColor.toLowerCase())) return false;
           if (p.price > effectiveMaxPrice) return false;
           if (filterSize !== 'All') {
             const sz = Number(filterSize);
-            const hasExact = (p.sizes_available || []).includes(sz);
-            const hasNearby = (p.sizes_available || []).some(s => Math.abs(s - sz) === 1);
-            if (!hasExact && !hasNearby) return false;
+            const sizes = getAvailableUkSizes(p);
+            const hasExact = sizes.includes(sz);
+            const hasNearby = sizes.some(s => Math.abs(s - sz) === 1);
+            if (sizes.length > 0 && !hasExact && !hasNearby) return false;
           }
           return true;
         });
 
         const exact = [];
         const nearby = [];
+        const unverified = [];
         const activeSizeCheck = filterSize !== 'All' ? Number(filterSize) : Number(profile.ukSize);
 
         for (const p of filteredBase) {
@@ -665,6 +960,8 @@
             exact.push(record);
           } else if (evalRes.nearbySizes.length > 0) {
             nearby.push(record);
+          } else if (evalRes.isSizeUnverified) {
+            unverified.push(record);
           }
         }
 
@@ -676,7 +973,8 @@
 
         exact.sort(sorter);
         nearby.sort(sorter);
-        return { exactMatches: exact, nearbyAlternatives: nearby };
+        unverified.sort(sorter);
+        return { exactMatches: exact, nearbyAlternatives: nearby, unverifiedSizeProducts: unverified };
       }, [catalog, searchQuery, filterBrand, filterCategory, filterPurpose, filterStyle, filterColor, filterSize, filterMaxPrice, profile, sortBy]);
 
       const resetFilters = () => {
@@ -692,36 +990,11 @@
         setVisibleCount(PAGE_SIZE);
       };
 
-      const handleAddSource = (e) => {
-        e.preventDefault();
-        if (!newSourceName.trim() || !newSourceDomain.trim()) return;
-        const cleanDomain = newSourceDomain.replace(/^https?:\/\//, '').replace(/\/.*$/, '').trim();
-        setSources(prev => [
-          ...prev,
-          {
-            id: `src-${Date.now()}`,
-            name: newSourceName.trim(),
-            type: newSourceType,
-            domain: cleanDomain,
-            enabled: true,
-            priority: 2,
-          },
-        ]);
-        setNewSourceName('');
-        setNewSourceDomain('');
-        notify(`Added trusted source: ${newSourceName.trim()}`);
-      };
-
-      const handleApproveBrand = (brandId) => {
-        setBrands(prev => prev.map(b => (b.brand_id === brandId ? { ...b, approved: true } : b)));
-        notify('Brand approved for discovery directory');
-      };
-
       /* =======================================================================
          PRODUCT CARD COMPONENT
          ======================================================================= */
       const ShoeCard = ({ item, isNearbyAlternative = false }) => {
-        const discount = item.original_price > item.price
+        const discount = Number(item.original_price) > Number(item.price)
           ? Math.round(((item.original_price - item.price) / item.original_price) * 100)
           : 0;
         const isSaved = savedIds.includes(item.id);
@@ -734,11 +1007,11 @@
 
               <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
                 <span className="px-2.5 py-1 rounded-full bg-black/85 text-limeNeon text-[11px] font-extrabold tracking-wide shadow">
-                  {item.rec.score}% Match — {item.rec.label}
+                  {item.rec?.score ?? 0}% Match — {item.rec?.label || 'Worth Checking'}
                 </span>
                 {isNearbyAlternative && (
                   <span className="w-fit px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[10px] font-extrabold">
-                    Nearby Size Alternative (UK {item.rec.nearbySizes.join(', ')})
+                    Nearby Size Alternative (UK {(item.rec?.nearbySizes || []).join(', ')})
                   </span>
                 )}
                 {discount > 0 && (
@@ -783,7 +1056,7 @@
               {/* Price & Discount */}
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="font-heading text-xl font-extrabold">
-                  ₹{item.price.toLocaleString('en-IN')}
+                  ₹{Number(item.price || 0).toLocaleString('en-IN')}
                 </span>
                 {discount > 0 && (
                   <span className="text-xs text-zinc-400 line-through">
@@ -817,7 +1090,7 @@
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-violetNeon">
                   Why Recommended
                 </div>
-                {item.rec.reasons.map((r, i) => (
+                {(item.rec?.reasons || []).map((r, i) => (
                   <p key={i} className="text-zinc-600 dark:text-zinc-300 leading-snug">• {r}</p>
                 ))}
               </div>
@@ -837,7 +1110,7 @@
                       className="flex items-center justify-between text-xs py-1 px-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
                     >
                       <span className="font-semibold">{off.retailer}</span>
-                      <span className="font-bold text-limeNeon">₹{off.price.toLocaleString('en-IN')} ↗</span>
+                      <span className="font-bold text-limeNeon">₹{Number(off.price || 0).toLocaleString('en-IN')} ↗</span>
                     </a>
                   ))}
                 </div>
@@ -873,7 +1146,7 @@
                     SH0E<span className="text-violetNeon">FIN</span>
                   </div>
                   <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">
-                    Dynamic AI Shoe Discovery · India
+                    {searchingLive ? 'Discovering live shoes...' : `${catalog.length} Live Shoes · ${availableBrandNames.length} Active Brands`}
                   </div>
                 </div>
               </button>
@@ -887,7 +1160,6 @@
                   { id: 'brands', label: `Brands (${availableBrandNames.length})` },
                   { id: 'compare', label: `Compare (${compareIds.length}/3)` },
                   { id: 'saved', label: `Favourites (${savedIds.length})` },
-                  { id: 'admin', label: 'Admin' },
                 ].map(tab => (
                   <button
                     key={tab.id}
@@ -905,14 +1177,6 @@
 
               {/* Utility Buttons */}
               <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  onClick={() => setActiveTab('admin')}
-                  className={`md:hidden px-2.5 h-8 rounded-full border text-[11px] font-bold ${
-                    activeTab === 'admin' ? 'bg-violetNeon text-white border-violetNeon' : 'border-zinc-300 dark:border-zinc-700'
-                  }`}
-                >
-                  Admin
-                </button>
                 <button
                   onClick={() => setSizeGuideOpen(true)}
                   className="px-2.5 sm:px-3 h-8 rounded-full border border-zinc-300 dark:border-zinc-700 text-[11px] sm:text-xs font-bold hover:border-violetNeon transition"
@@ -940,13 +1204,13 @@
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                     <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                       <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-limeNeon/15 border border-limeNeon/40 text-limeNeon text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
-                        🇮🇳 Live Indian Footwear Discovery · {brands.length} Seed &amp; Discovered Brands
+                        🇮🇳 Live Indian Footwear Discovery · {catalog.length} Discovered Shoes
                       </span>
                       <h1 className="font-display text-2xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
                         Not every shoe is made for your fit. Let's find yours.
                       </h1>
                       <p className="text-zinc-300 text-xs sm:text-base max-w-xl leading-relaxed">
-                        Search across official Indian brand stores and top Indian shopping platforms in real time—with Google-sourced product images, multi-retailer INR prices, and exact UK 5–12 fit scoring.
+                        Discovers shoes dynamically from official Indian brand storefronts and shopping platforms—with real official images, multi-retailer INR prices, and exact UK 5–12 fit scoring.
                       </p>
 
                       {/* Dynamic Natural-Language Search Bar */}
@@ -961,25 +1225,27 @@
                           type="search"
                           value={searchQuery}
                           onChange={e => setSearchQuery(e.target.value)}
-                          placeholder="Try: Running shoes for UK 9 under ₹5,000..."
+                          placeholder="Try: Comet, Red Tape, Campus, Neeman's, running shoes..."
                           className="flex-1 px-4 py-3 rounded-full bg-white/15 border border-white/25 text-white placeholder-zinc-300 text-base sm:text-sm focus:outline-none focus:border-limeNeon"
                         />
                         <button
                           type="submit"
                           className="px-6 py-3 rounded-full bg-limeNeon hover:brightness-95 text-black font-heading font-extrabold text-sm shrink-0 transition"
                         >
-                          Search Kicks
+                          Search Live
                         </button>
                       </form>
 
                       {/* Quick Dynamic Discovery Queries */}
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {[
-                          'Best sneakers under ₹3,000',
-                          'Running shoes UK 9',
-                          'Lightweight daily wear',
-                          'Comfortable walking shoes',
-                          'Indian footwear brands',
+                          'Comet',
+                          'Red Tape',
+                          'Campus',
+                          "Neeman's",
+                          'Ludic',
+                          'Yoho',
+                          'Running shoes',
                         ].map(preset => (
                           <button
                             key={preset}
@@ -999,10 +1265,10 @@
                           Find My Perfect Kicks (5-Step Profile) →
                         </button>
                         <button
-                          onClick={() => setActiveTab('brands')}
+                          onClick={() => setActiveTab('results')}
                           className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-bold text-xs sm:text-sm transition"
                         >
-                          Browse Brand Directory
+                          Explore All {catalog.length} Discovered
                         </button>
                       </div>
                     </div>
@@ -1073,21 +1339,25 @@
                 <section>
                   <div className="flex items-center justify-between gap-2 mb-5">
                     <div>
-                      <h2 className="font-display text-xl sm:text-3xl font-extrabold">Top Ranked for UK {profile.ukSize}</h2>
-                      {syncState?.last_successful_sync && (
-                        <p className="text-xs text-zinc-500 mt-0.5">Last synced: {syncState.last_successful_sync}</p>
-                      )}
+                      <h2 className="font-display text-xl sm:text-3xl font-extrabold">
+                        Top Ranked for UK {profile.ukSize} ({exactMatches.length} Matches)
+                      </h2>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        {searchingLive
+                          ? 'Streaming live listings from Indian brand storefronts...'
+                          : `Showing live discovered shoes across ${availableBrandNames.length} active brands`}
+                      </p>
                     </div>
                     <button onClick={() => setActiveTab('results')} className="text-xs font-bold text-violetNeon hover:underline shrink-0">
-                      See all results →
+                      See all {exactMatches.length} →
                     </button>
                   </div>
 
-                  {loadingCatalog ? (
-                    <div className="text-center py-12 text-sm text-zinc-400">Loading dynamic catalog...</div>
+                  {loadingCatalog && catalog.length === 0 ? (
+                    <div className="text-center py-12 text-sm text-zinc-400">Discovering live shoes across India...</div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                      {exactMatches.slice(0, 8).map(item => (
+                      {exactMatches.slice(0, 12).map(item => (
                         <ShoeCard key={item.id} item={item} />
                       ))}
                     </div>
@@ -1461,8 +1731,7 @@
                       Dynamic Search Results ({exactMatches.length} Exact Matches)
                     </h2>
                     <p className="text-xs sm:text-sm text-zinc-500 mt-1">
-                      Profile: UK {profile.ukSize} · {profile.footWidth} width · {profile.preferredFit} fit
-                      {syncState?.last_successful_sync ? ` · Updated ${syncState.last_successful_sync}` : ''}
+                      Profile: UK {profile.ukSize} · {profile.footWidth} width · {profile.preferredFit} fit · {catalog.length} total discovered shoes
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -1495,7 +1764,7 @@
                   >
                     <input
                       type="search"
-                      placeholder="Keywords (e.g. Pegasus, Red Tape)..."
+                      placeholder="Keywords (e.g. Comet, Pegasus, Red Tape)..."
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}
                       className="w-full px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
@@ -1575,7 +1844,7 @@
 
                 {searchingLive && (
                   <div className="p-4 rounded-2xl bg-violetNeon/15 border border-violetNeon/30 text-xs font-bold text-violetNeon">
-                    Querying Indian footwear providers &amp; deduplicating live listings...
+                    Discovering live listings across Indian brand storefronts &amp; deduplicating...
                   </div>
                 )}
 
@@ -1603,20 +1872,10 @@
                       ))}
                     </div>
 
-                    {exactMatches.length > visibleCount && (
-                      <div className="text-center pt-4">
-                        <button
-                          onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
-                          className="px-7 py-3 rounded-full bg-limeNeon text-black font-heading font-extrabold text-sm shadow"
-                        >
-                          Load More ({exactMatches.length - visibleCount} remaining)
-                        </button>
-                      </div>
-                    )}
                   </>
                 )}
 
-                {/* Nearby Size Alternatives (Shown separately, NEVER as exact matches) */}
+                {/* Nearby Size Alternatives */}
                 {nearbyAlternatives.length > 0 && (
                   <section className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
                     <div>
@@ -1628,11 +1887,35 @@
                       </p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      {nearbyAlternatives.slice(0, 4).map(item => (
+                      {nearbyAlternatives.map(item => (
                         <ShoeCard key={item.id} item={item} isNearbyAlternative={true} />
                       ))}
                     </div>
                   </section>
+                )}
+
+                {unverifiedSizeProducts.length > 0 && (
+                  <section className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+                    <div>
+                      <h3 className="font-display text-xl font-extrabold text-zinc-500">Size Not Verified ({unverifiedSizeProducts.length})</h3>
+                      <p className="text-xs text-zinc-500">These products are still discoverable, but the retailer did not provide reliable size availability. Check the retailer before buying.</p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {unverifiedSizeProducts.map(item => <ShoeCard key={item.id} item={item} />)}
+                    </div>
+                  </section>
+                )}
+
+                {(exactMatches.length > visibleCount || liveHasMore) && (
+                  <div className="text-center pt-4">
+                    <button
+                      onClick={loadMoreResults}
+                      disabled={searchingLive}
+                      className="px-7 py-3 rounded-full bg-limeNeon text-black font-heading font-extrabold text-sm shadow disabled:opacity-60"
+                    >
+                      {searchingLive ? 'Loading more shoes...' : liveHasMore ? 'Load More Live Results' : `Load More (${exactMatches.length - visibleCount} remaining)`}
+                    </button>
+                  </div>
                 )}
               </div>
             )}
@@ -1721,117 +2004,6 @@
               </div>
             )}
 
-            {/* ==================== 7. ADMIN PANEL (NO MANUAL IMAGE OPTION — 100% DYNAMIC) ==================== */}
-            {activeTab === 'admin' && (
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="font-display text-xl sm:text-3xl font-extrabold">SH0EFIN Administration Dashboard</h2>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      Last synchronization: {syncState?.last_successful_sync || 'Just now'} · Images pulled dynamically from Google Shopping &amp; official feeds
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => executeDynamicSearch('trending sneakers running shoes India')}
-                      className="px-4 py-2.5 rounded-full bg-violetNeon text-white font-heading font-bold text-xs"
-                    >
-                      ↻ Retry Failed Searches
-                    </button>
-                    <button
-                      onClick={() => {
-                        loadDynamicDatabase();
-                        notify('Triggered catalog & brand directory synchronization');
-                      }}
-                      className="px-5 py-2.5 rounded-full bg-limeNeon text-black font-heading font-extrabold text-xs shadow"
-                    >
-                      🔄 Trigger Manual Synchronization
-                    </button>
-                  </div>
-                </div>
-
-                {/* Admin Telemetry Metrics */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                  {[
-                    { label: 'Total Discovered Brands', val: enrichedBrands.length, color: 'text-white' },
-                    { label: 'Total Discovered Products', val: catalog.length, color: 'text-limeNeon' },
-                    { label: 'Verified Products', val: catalog.filter(p => p.availability_status === 'VERIFIED').length, color: 'text-emerald-400' },
-                    { label: 'Pending Verification', val: catalog.filter(p => p.availability_status === 'PENDING_VERIFICATION').length, color: 'text-amber-400' },
-                    { label: 'Broken Product Links', val: catalog.filter(p => p.availability_status === 'BROKEN_LINK').length, color: 'text-rose-400' },
-                    { label: 'Out-of-Stock Products', val: catalog.filter(p => p.availability_status === 'OUT_OF_STOCK').length, color: 'text-orangeNeon' },
-                    { label: 'Search API Usage', val: apiUsageCount, color: 'text-violetNeon' },
-                    { label: 'Failed Provider Requests', val: failedProviderCount, color: 'text-rose-400' },
-                  ].map(m => (
-                    <div key={m.label} className="p-4 rounded-2xl bg-zinc-900 text-white border border-zinc-800">
-                      <div className="text-[11px] text-zinc-400 font-bold">{m.label}</div>
-                      <div className={`font-display text-2xl font-extrabold mt-1 ${m.color}`}>{m.val}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Add New Product Source */}
-                <div className="p-5 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-4">
-                  <h3 className="font-heading text-lg font-bold">Configured Discovery Sources ({sources.length})</h3>
-                  <form onSubmit={handleAddSource} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <input
-                      type="text"
-                      placeholder="Source Name (e.g. VegNonVeg)"
-                      value={newSourceName}
-                      onChange={e => setNewSourceName(e.target.value)}
-                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Domain (e.g. vegnonveg.com)"
-                      value={newSourceDomain}
-                      onChange={e => setNewSourceDomain(e.target.value)}
-                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
-                    />
-                    <select
-                      value={newSourceType}
-                      onChange={e => setNewSourceType(e.target.value)}
-                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
-                    >
-                      <option value="official_brand">Official Brand Store</option>
-                      <option value="marketplace">Authorized Indian Retailer</option>
-                      <option value="search_api">Search / Affiliate Feed API</option>
-                    </select>
-                    <button type="submit" className="px-4 py-2 rounded-xl bg-limeNeon text-black text-xs font-extrabold">
-                      + Add Product Source
-                    </button>
-                  </form>
-
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {sources.map(s => (
-                      <span key={s.id} className="px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
-                        {s.name} <span className="text-zinc-400">({s.domain})</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Discovered Brands Approval Queue */}
-                <div className="p-5 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-3">
-                  <h3 className="font-heading text-lg font-bold">Discovered Brand Directory Governance</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {enrichedBrands.map(b => (
-                      <div key={b.brand_id} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
-                        <span className="font-bold">{b.brand_name}</span>
-                        <span className="text-zinc-400">({b.product_count})</span>
-                        {!b.approved && (
-                          <button
-                            onClick={() => handleApproveBrand(b.brand_id)}
-                            className="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold"
-                          >
-                            Approve
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </main>
 
           {/* Mobile Bottom Nav */}
@@ -1908,14 +2080,48 @@
               <div className="font-display font-bold text-zinc-900 dark:text-white">
                 SH0E<span className="text-violetNeon">FIN</span> · Dynamic AI Shoe Discovery Platform for India
               </div>
-              <div>Real-Time Indian Footwear Discovery · Zero Hardcoded Catalogues</div>
+              <div>Live Indian Footwear Discovery · Zero Hardcoded Catalogues</div>
             </div>
           </footer>
         </div>
       );
     }
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, message: '' };
+      }
+      static getDerivedStateFromError(err) {
+        return { hasError: true, message: err?.message || 'Unexpected rendering error' };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen flex items-center justify-center p-6 bg-obsidian text-white">
+              <div className="max-w-md w-full rounded-3xl p-6 bg-zinc-900 border border-zinc-800 space-y-3 text-center">
+                <div className="text-2xl font-display font-extrabold text-limeNeon">SH0EFIN</div>
+                <p className="text-sm text-zinc-300">Something went wrong loading the discovery feed.</p>
+                <p className="text-xs text-rose-400 font-mono break-all">{this.state.message}</p>
+                <button
+                  onClick={() => window.location.reload()}
+                  className="px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold"
+                >
+                  Reset &amp; Reload
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    );
   </script>
 </body>
 </html>

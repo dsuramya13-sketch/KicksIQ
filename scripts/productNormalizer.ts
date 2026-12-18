@@ -20,6 +20,7 @@ export interface NormalizedShoeProduct {
   original_price: number;
   currency: "INR";
   sizes_available: number[];
+  sizes_verified?: boolean;
   width: string[];
   purpose: string[];
   style: string[];
@@ -47,7 +48,7 @@ export interface RawDiscoveredListing {
   category?: string;
   price: number | string;
   original_price?: number | string;
-  sizes?: Array<number | string>;
+  sizes?: Array<number | string | Record<string, unknown>>;
   width?: string[];
   purpose?: string[];
   style?: string[];
@@ -88,6 +89,43 @@ export function parseInrPrice(raw: number | string | undefined): number {
   const cleaned = String(raw).replace(/[^0-9.]/g, "");
   const num = parseFloat(cleaned);
   return Number.isFinite(num) ? Math.round(num) : 0;
+}
+
+export function normalizeUkSize(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value === "object") {
+    const item = value as Record<string, unknown>;
+    const direct = item.uk ?? item.UK ?? item.ind ?? item.india ?? item.IND ?? item.size ?? item.value;
+    if (direct !== undefined) return normalizeUkSize(direct);
+    const eu = Number(item.eu ?? item.EU);
+    if (Number.isFinite(eu)) {
+      const row = [{ uk: 5, eu: 38 }, { uk: 6, eu: 39.5 }, { uk: 7, eu: 41 }, { uk: 8, eu: 42 }, { uk: 9, eu: 43 }, { uk: 10, eu: 44.5 }, { uk: 11, eu: 46 }, { uk: 12, eu: 47 }]
+        .find((entry) => Math.abs(entry.eu - eu) < 0.6);
+      return row?.uk ?? null;
+    }
+    return null;
+  }
+  const text = String(value).trim();
+  const suffix = text.match(/^(\d+(?:\.\d+)?)\s*(UK|IND(?:IA)?|EU|US)$/i);
+  const normalizedText = suffix ? `${suffix[2]} ${suffix[1]}` : text;
+  const explicit = normalizedText.match(/\b(UK|IND(?:IA)?|EU|US|SIZE)\s*[-:]?\s*(\d+(?:\.\d+)?)/i);
+  if (explicit) {
+    const system = explicit[1].toUpperCase();
+    const number = Number(explicit[2]);
+    if (system === "EU") {
+      const row = [{ uk: 5, eu: 38 }, { uk: 6, eu: 39.5 }, { uk: 7, eu: 41 }, { uk: 8, eu: 42 }, { uk: 9, eu: 43 }, { uk: 10, eu: 44.5 }, { uk: 11, eu: 46 }, { uk: 12, eu: 47 }]
+        .find((entry) => Math.abs(entry.eu - number) < 0.6);
+      return row?.uk ?? null;
+    }
+    if (system === "US") {
+      const row = [{ uk: 5, us: 6 }, { uk: 6, us: 7 }, { uk: 7, us: 8 }, { uk: 8, us: 9 }, { uk: 9, us: 10 }, { uk: 10, us: 11 }, { uk: 11, us: 12 }, { uk: 12, us: 13 }]
+        .find((entry) => entry.us === number);
+      return row?.uk ?? null;
+    }
+    return number >= 5 && number <= 12 ? number : null;
+  }
+  const number = Number(text);
+  return Number.isFinite(number) && number >= 5 && number <= 12 ? number : null;
 }
 
 export function extractColorFromTitle(title: string, explicitColor?: string): string {
@@ -173,23 +211,25 @@ export function normalizeDiscoveredListing(
     const found = knownBrands.find((b) =>
       new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(title)
     );
-    brandName = found || title.split(/\s+/)[0];
+    brandName = found || (raw.retailer && /official/i.test(raw.retailer) ? raw.retailer.replace(/\s+official/i, "").trim() : title.split(/\s+/)[0]);
   }
 
   const model = (raw.model || extractModelFromTitle(title, brandName)).trim();
   const color = extractColorFromTitle(title, raw.color);
-  const sku = (
-    raw.sku ||
-    `${brandName.slice(0, 3).toUpperCase()}-${model.replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toUpperCase()}-${color.slice(0, 3).toUpperCase()}`
-  ).trim();
+  const suppliedSku = String(raw.sku || "").trim();
+  const modelSlug = model.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const colorSlug = color.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "standard";
+  const sku = suppliedSku || `AUTO-${modelSlug}-${colorSlug}`;
 
   const inferred = inferCategoryAndPurpose(title, raw.category);
   const origPrice = Math.max(price, parseInrPrice(raw.original_price) || price);
-  const sizes = Array.isArray(raw.sizes) && raw.sizes.length > 0
-    ? raw.sizes.map((s) => Number(String(s).replace(/[^0-9.]/g, ""))).filter((n) => n >= 5 && n <= 12)
-    : [6, 7, 8, 9, 10, 11];
+  const sizes = Array.isArray(raw.sizes)
+    ? raw.sizes.map(normalizeUkSize).filter((size): size is number => size !== null)
+    : [];
 
-  const slugId = `shf-${toBrandId(brandName).replace("brd-", "")}-${sku.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const slugId = suppliedSku
+    ? `shf-${toBrandId(brandName).replace("brd-", "")}-${suppliedSku.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${colorSlug}`
+    : `shf-${toBrandId(brandName).replace("brd-", "")}-${modelSlug}-${colorSlug}`;
 
   return {
     id: slugId,
@@ -204,6 +244,7 @@ export function normalizeDiscoveredListing(
     original_price: origPrice,
     currency: "INR",
     sizes_available: Array.from(new Set(sizes)).sort((a, b) => a - b),
+    sizes_verified: sizes.length > 0,
     width: raw.width && raw.width.length > 0 ? raw.width : ["Regular"],
     purpose: raw.purpose && raw.purpose.length > 0 ? raw.purpose : inferred.purpose,
     style: raw.style && raw.style.length > 0 ? raw.style : inferred.style,
@@ -231,3 +272,4 @@ export function normalizeDiscoveredListing(
     ],
   };
 }
+

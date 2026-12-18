@@ -22,22 +22,27 @@ const DISCOVERY_QUERIES = [
 export async function syncProductCollection(): Promise<void> {
   const startedAt = new Date().toISOString();
 
-  const existingCatalog: NormalizedShoeProduct[] = JSON.parse(
-    await fs.readFile(CATALOG_PATH, "utf-8")
-  );
-  const existingBrands: BrandDirectoryEntry[] = JSON.parse(
-    await fs.readFile(BRANDS_PATH, "utf-8")
-  );
+  const parsedCatalog: unknown = JSON.parse(await fs.readFile(CATALOG_PATH, "utf-8"));
+  const parsedBrands: unknown = JSON.parse(await fs.readFile(BRANDS_PATH, "utf-8"));
+  const existingCatalog: NormalizedShoeProduct[] = Array.isArray(parsedCatalog) ? parsedCatalog : [];
+  const existingBrands: BrandDirectoryEntry[] = Array.isArray(parsedBrands) ? parsedBrands : [];
 
-  const knownBrandNames = existingBrands.map((b) => b.brand_name);
+  const knownBrandNames = existingBrands
+    .filter((brand) => brand && typeof brand.brand_name === "string")
+    .map((brand) => brand.brand_name);
   const searchService = new ShoeSearchService();
 
   let workingCatalog = [...existingCatalog];
 
   // 1. Discover new products across configured Google Shopping & official storefront providers
   for (const q of DISCOVERY_QUERIES) {
-    const res = await searchService.discover({ keywords: q }, workingCatalog, knownBrandNames);
-    workingCatalog = res.products;
+    let page = 1;
+    while (true) {
+      const res = await searchService.discover({ keywords: q, page, pageSize: 100 }, workingCatalog, knownBrandNames);
+      workingCatalog = deduplicateAndGroupOffers([...workingCatalog, ...res.products]);
+      if (!res.hasMore) break;
+      page += 1;
+    }
   }
 
   // 2. Deduplicate and group multi-retailer offers under single canonical products
@@ -49,26 +54,33 @@ export async function syncProductCollection(): Promise<void> {
   let brokenCount = 0;
   let outOfStockCount = 0;
 
-  for (const product of workingCatalog) {
-    const check = await verifyProductImageAndLink(product, knownBrandNames);
-    if (check.valid) {
-      product.availability_status = "VERIFIED";
-      product.last_verified_at = new Date().toISOString();
-      verifiedCount++;
-    } else if (check.status === "BROKEN_LINK") {
-      product.availability_status = "BROKEN_LINK";
-      brokenCount++;
-    } else {
-      // Clear unverified image URL so neutral placeholder renders instead of wrong photo
-      product.image_url = "";
-      product.availability_status = "PENDING_VERIFICATION";
-      pendingCount++;
-    }
+  const verificationBatchSize = 10;
+  for (let index = 0; index < workingCatalog.length; index += verificationBatchSize) {
+    const batch = workingCatalog.slice(index, index + verificationBatchSize);
+    await Promise.all(batch.map(async (product) => {
+      if (product.availability_status === "DISCONTINUED") return;
+      const check = await verifyProductImageAndLink(product, knownBrandNames);
+      if (check.valid) {
+        product.availability_status = "VERIFIED";
+        product.last_verified_at = new Date().toISOString();
+        verifiedCount++;
+      } else if (check.status === "BROKEN_LINK") {
+        product.availability_status = "BROKEN_LINK";
+        brokenCount++;
+      } else {
+        // A failed verification must not be interpreted as out of stock.
+        // The UI only renders verified images; pending records remain discoverable.
+        product.availability_status = "PENDING_VERIFICATION";
+        pendingCount++;
+      }
 
-    if (product.sizes_available.length === 0) {
-      product.availability_status = "OUT_OF_STOCK";
-      outOfStockCount++;
-    }
+      const offers = Array.isArray(product.offers) ? product.offers : [];
+      const explicitlyUnavailable = offers.length > 0 && offers.every((offer) => offer.in_stock === false);
+      if (explicitlyUnavailable && product.availability_status !== "BROKEN_LINK") {
+        product.availability_status = "OUT_OF_STOCK";
+        outOfStockCount++;
+      }
+    }));
   }
 
   // 4. Dynamically update brand directory (auto-adds new discovered brands & updates price ranges)
@@ -100,5 +112,6 @@ export async function syncProductCollection(): Promise<void> {
 
 syncProductCollection().catch((err) => {
   console.error("SH0EFIN sync failed:", err);
-  process.exit(1);
+  process.exitCode = 1;
 });
+

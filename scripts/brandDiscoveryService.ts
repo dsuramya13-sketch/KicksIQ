@@ -34,7 +34,7 @@ export function syncBrandDirectory(
   }
 
   for (const p of products) {
-    if (p.availability_status === "DISCONTINUED") continue;
+    if (["DISCONTINUED", "OUT_OF_STOCK", "BROKEN_LINK"].includes(p.availability_status)) continue;
     const brandId = p.brand_id || toBrandId(p.brand_name);
     let entry = map.get(brandId);
 
@@ -63,3 +63,4 @@ export function syncBrandDirectory(
 
   return Array.from(map.values()).sort((a, b) => a.brand_name.localeCompare(b.brand_name));
 }
+
