@@ -1,0 +1,247 @@
+{
+  "started_at": "2026-12-18T08:40:47.447Z",
+  "completed_at": "2026-12-18T08:40:51.334Z",
+  "summary": {
+    "total_products": 16,
+    "verified_images": 5,
+    "pending_verification": 11,
+    "broken_or_invalid": 3,
+    "updated_in_this_run": 1,
+    "failed_attempts": 5
+  },
+  "audit": [
+    {
+      "product_id": "kiq-rt-rsl1279a",
+      "product": "RSL1279A",
+      "brand": "RedTape",
+      "sku": "RSL1279A-WHTGRY",
+      "color": "White / Grey",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to RedTape RSL1279A-WHTGRY; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-rt-rso3812",
+      "product": "RSO3812",
+      "brand": "RedTape",
+      "sku": "RSO3812-BLK",
+      "color": "Jet Black / White",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to RedTape RSO3812-BLK; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-cmt-xlows-cortado",
+      "product": "X-Lows Cortado",
+      "brand": "Comet",
+      "sku": "CMT-XLOW-CORTADO",
+      "color": "Cream Canvas / Espresso",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Comet CMT-XLOW-CORTADO; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-cmt-xlows-chestnut",
+      "product": "X-Lows Chestnut",
+      "brand": "Comet",
+      "sku": "CMT-XLOW-CHESTNUT",
+      "color": "Brown / Black",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Comet CMT-XLOW-CHESTNUT; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-cmt-aeon-mustang",
+      "product": "Aeon V2 Mustang",
+      "brand": "Comet",
+      "sku": "CMT-AEON2-MUSTANG",
+      "color": "Delta Multi Brown",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Comet CMT-AEON2-MUSTANG; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-nike-af1-07",
+      "product": "Air Force 1 '07",
+      "brand": "Nike",
+      "sku": "CW2288-111",
+      "color": "White / White",
+      "current_image": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png",
+      "verification_status": "VERIFIED",
+      "action": "Keep",
+      "notes": "Verified from Nike India Official (static.nike.com)"
+    },
+    {
+      "product_id": "kiq-nike-pegasus-41",
+      "product": "Pegasus 41",
+      "brand": "Nike",
+      "sku": "FD2722-002",
+      "color": "Black / White-Anthracite",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Nike FD2722-002; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-adidas-samba-og",
+      "product": "Samba OG",
+      "brand": "Adidas",
+      "sku": "B75806",
+      "color": "Cloud White / Core Black / Clear Granite",
+      "current_image": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_standard.jpg",
+      "verification_status": "VERIFIED",
+      "action": "Keep",
+      "notes": "Verified from adidas India Official (assets.adidas.com)"
+    },
+    {
+      "product_id": "kiq-adidas-ultraboost-light",
+      "product": "Ultraboost Light",
+      "brand": "Adidas",
+      "sku": "HQ6351",
+      "color": "Core Black / Cloud White",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Adidas HQ6351; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-puma-palermo",
+      "product": "Palermo Leather",
+      "brand": "Puma",
+      "sku": "396463-01",
+      "color": "PUMA White / Vapor Gray / Gum",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Puma 396463-01; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-puma-velocity-nitro-5",
+      "product": "Velocity NITRO 5",
+      "brand": "Puma",
+      "sku": "312944-05",
+      "color": "PUMA White / Ultra Red",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Puma 312944-05; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-asics-gel-nimbus-26",
+      "product": "GEL-NIMBUS 26",
+      "brand": "ASICS",
+      "sku": "1011B794-400",
+      "color": "French Blue / Pure Silver",
+      "current_image": "https://images.asics.com/is/image/asics/1011B794_400_SR_RT_GLB?$sfcc-product$",
+      "verification_status": "VERIFIED",
+      "action": "Keep",
+      "notes": "Verified from ASICS India Official (images.asics.com)"
+    },
+    {
+      "product_id": "kiq-nb-574-core",
+      "product": "574 Core",
+      "brand": "New Balance",
+      "sku": "ML574EVG",
+      "color": "Grey / White",
+      "current_image": "https://nb.scene7.com/is/image/NB/ml574evg_nb_02_i?$dw_detail_main_lg$",
+      "verification_status": "VERIFIED",
+      "action": "Keep",
+      "notes": "Verified from New Balance Official (nb.scene7.com)"
+    },
+    {
+      "product_id": "kiq-campus-trasko",
+      "product": "TRASKO",
+      "brand": "Campus",
+      "sku": "CMP-TRASKO-WHT",
+      "color": "White / Blue",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Campus CMP-TRASKO-WHT; awaiting official asset approval"
+    },
+    {
+      "product_id": "kiq-campus-marvrick",
+      "product": "MARVRICK",
+      "brand": "Campus",
+      "sku": "CMP-MARVRICK-WHT",
+      "color": "White / Orange / Royal Slate",
+      "current_image": "https://cdn.shopify.com/s/files/1/0607/6678/1671/files/MARVRICK_22G-1216_WHT_R.SLATE_1.jpg?v=1756817892",
+      "verification_status": "VERIFIED",
+      "action": "Keep",
+      "notes": "Verified from Official Feed (cdn.shopify.com)"
+    },
+    {
+      "product_id": "kiq-skechers-gowalk-max",
+      "product": "GOwalk Max",
+      "brand": "Skechers",
+      "sku": "54601-BBK",
+      "color": "Black / Black",
+      "current_image": "None (Purged mismatched image; awaiting official asset)",
+      "verification_status": "PENDING_VERIFICATION",
+      "action": "Replace",
+      "notes": "Locked to Skechers 54601-BBK; awaiting official asset approval"
+    }
+  ],
+  "errors": [
+    {
+      "timestamp": "2026-12-18T08:40:47.449Z",
+      "product_id": "kiq-rt-rsl1279a",
+      "brand": "RedTape",
+      "model": "RSL1279A",
+      "sku": "RSL1279A-WHTGRY",
+      "attempted_url": "https://cdn.shopify.com/s/files/1/0642/7787/2830/files/1_a39cc087-6017-4bb8-a978-c41963edf20a.jpg?v=1773726868",
+      "reasons": [
+        "Metadata 'White/Grey' does not match model 'RSL1279A' or SKU 'RSL1279A-WHTGRY'."
+      ]
+    },
+    {
+      "timestamp": "2026-12-18T08:40:48.369Z",
+      "product_id": "kiq-nike-pegasus-41",
+      "brand": "Nike",
+      "model": "Pegasus 41",
+      "sku": "FD2722-002",
+      "attempted_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/61b4738b-e1e1-4786-8f6c-26aa0008e80b/AIR+ZOOM+PEGASUS+41.png",
+      "reasons": [
+        "Image file too small (4776 bytes) — likely thumbnail or placeholder."
+      ]
+    },
+    {
+      "timestamp": "2026-12-18T08:40:48.675Z",
+      "product_id": "kiq-adidas-ultraboost-light",
+      "brand": "Adidas",
+      "model": "Ultraboost Light",
+      "sku": "HQ6351",
+      "attempted_url": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/0fbed4646c1d46e0aae0af6900d3d8d9_9366/Ultraboost_Light_Shoes_Black_HQ6351_01_standard.jpg",
+      "reasons": [
+        "Image URL returned HTTP 404."
+      ]
+    },
+    {
+      "timestamp": "2026-12-18T08:40:48.909Z",
+      "product_id": "kiq-puma-palermo",
+      "brand": "Puma",
+      "model": "Palermo Leather",
+      "sku": "396463-01",
+      "attempted_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/396463/01/sv01/fnd/IND/fmt/png/Palermo-Leather-Sneakers",
+      "reasons": [
+        "Image URL returned HTTP 404."
+      ]
+    },
+    {
+      "timestamp": "2026-12-18T08:40:49.160Z",
+      "product_id": "kiq-puma-velocity-nitro-5",
+      "brand": "Puma",
+      "model": "Velocity NITRO 5",
+      "sku": "312944-05",
+      "attempted_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/312944/05/sv01/fnd/IND/fmt/png/Velocity-NITRO-5-Men's-Running-Shoes",
+      "reasons": [
+        "Image URL returned HTTP 404."
+      ]
+    }
+  ]
+}
