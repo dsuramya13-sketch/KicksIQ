@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-18T09:04:28.071Z",
-  "completed_at": "2026-12-18T09:04:30.514Z",
+  "started_at": "2026-12-18T09:31:32.191Z",
+  "completed_at": "2026-12-18T09:31:33.952Z",
   "summary": {
     "total_products": 16,
     "verified_images": 5,
@@ -189,7 +189,7 @@
   ],
   "errors": [
     {
-      "timestamp": "2026-12-18T09:04:28.073Z",
+      "timestamp": "2026-12-18T09:31:32.194Z",
       "product_id": "kiq-rt-rsl1279a",
       "brand": "RedTape",
       "model": "RSL1279A",
