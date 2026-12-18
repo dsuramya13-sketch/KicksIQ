@@ -1,0 +1,796 @@
+[
+  {
+    "id": "kiq-rt-rsl1279a",
+    "brand": "RedTape",
+    "product_name": "RedTape Men Comfortable Wear Lace-Up Sneakers",
+    "model": "RSL1279A",
+    "sku": "RSL1279A-WHTGRY",
+    "color": "White / Grey",
+    "category": "Casual Sneakers",
+    "price": 1138,
+    "original_price": 6899,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "product_url": "https://redtape.com/products/red-tape-sneakers-for-mencomfortable-wear-rsl1279a",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Official Brand Store (redtape.com) — Awaiting CDN Asset Approval",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Mismatched Nike Red Shoe)",
+    "audit_finding": "Replaced mismatched Nike image; awaiting official RedTape RSL1279A studio shot",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Daily wear",
+      "College and casual wear",
+      "Walking"
+    ],
+    "styles": [
+      "Minimal",
+      "Retro"
+    ],
+    "cushioning": "High-Density Foam Insole + EVA/TPR Outsole",
+    "support": "Neutral Everyday Support",
+    "weight_g": 340,
+    "upper_material": "PU Upper + Breathable Mesh Lining",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-rt-rso3812",
+    "brand": "RedTape",
+    "product_name": "RedTape Men Athleisure Cushion Walking Shoes",
+    "model": "RSO3812",
+    "sku": "RSO3812-BLK",
+    "color": "Jet Black / White",
+    "category": "Walking & Everyday",
+    "price": 1299,
+    "original_price": 5999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "product_url": "https://redtape.com/",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Official Brand Store (redtape.com) — Awaiting CDN Asset Approval",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519 (Unrelated Sneaker)",
+    "audit_finding": "Purged generic sneaker image; locked to RedTape RSO3812 SKU",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Walking",
+      "Daily wear",
+      "Travel"
+    ],
+    "styles": [
+      "Sporty",
+      "Minimal"
+    ],
+    "cushioning": "Memory Foam + Shock-Absorbing EVA Midsole",
+    "support": "Balanced Heel Cushion",
+    "weight_g": 310,
+    "upper_material": "Knitted Mesh + Synthetic Overlay",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-cmt-xlows-cortado",
+    "brand": "Comet",
+    "product_name": "Comet X-Lows Cortado Low-Top Sneakers",
+    "model": "X-Lows Cortado",
+    "sku": "CMT-XLOW-CORTADO",
+    "color": "Cream Canvas / Espresso",
+    "category": "Streetwear Low-Top",
+    "price": 4299,
+    "original_price": 4299,
+    "shoe_sizes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.wearcomet.com/collections/x-lows-men",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a (Unrelated Nike AF1)",
+    "audit_finding": "Purged unrelated Air Force 1 image; locked to Comet X-Lows Cortado",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "College and casual wear",
+      "Daily wear",
+      "Travel"
+    ],
+    "styles": [
+      "Streetwear",
+      "Retro",
+      "Minimal"
+    ],
+    "cushioning": "Plush Dual-Density Foam Footbed + Roomy Toe Box",
+    "support": "Flat Rubber Cupsole Stability",
+    "weight_g": 385,
+    "upper_material": "Vegan Leather + Heavy Canvas",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-cmt-xlows-chestnut",
+    "brand": "Comet",
+    "product_name": "Comet X-Lows Chestnut Sneakers",
+    "model": "X-Lows Chestnut",
+    "sku": "CMT-XLOW-CHESTNUT",
+    "color": "Brown / Black",
+    "category": "Streetwear Low-Top",
+    "price": 4299,
+    "original_price": 4299,
+    "shoe_sizes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.wearcomet.com/collections/x-lows-men",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1552346154-21d32810aba3 (Unrelated Jordan Retro)",
+    "audit_finding": "Purged unrelated Jordan image; locked to Comet X-Lows Chestnut",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "College and casual wear",
+      "Daily wear"
+    ],
+    "styles": [
+      "Streetwear",
+      "Retro"
+    ],
+    "cushioning": "Cushioned EVA Insole + Wide Forefoot",
+    "support": "Vulcanized Rubber Cupsole",
+    "weight_g": 390,
+    "upper_material": "Microfiber Suede + Matte Synthetic",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-cmt-aeon-mustang",
+    "brand": "Comet",
+    "product_name": "Comet Aeon V2 Mustang Chunky Sneakers",
+    "model": "Aeon V2 Mustang",
+    "sku": "CMT-AEON2-MUSTANG",
+    "color": "Delta Multi Brown",
+    "category": "Chunky Lifestyle",
+    "price": 4499,
+    "original_price": 4499,
+    "shoe_sizes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.wearcomet.com/collections/men-sneakers",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1549298916-b41d501d3772 (Generic Brown Shoe)",
+    "audit_finding": "Purged generic brown shoe photo; locked to Comet Aeon V2 Mustang",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "Travel",
+      "Daily wear"
+    ],
+    "styles": [
+      "Chunky sneakers",
+      "Streetwear"
+    ],
+    "cushioning": "Chunky Sculpted EVA Midsole",
+    "support": "Wide Base Heel Support",
+    "weight_g": 430,
+    "upper_material": "Layered Suede + Breathable Mesh",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-nike-af1-07",
+    "brand": "Nike",
+    "product_name": "Nike Air Force 1 '07 Men's Shoes",
+    "model": "Air Force 1 '07",
+    "sku": "CW2288-111",
+    "color": "White / White",
+    "category": "Classic Court Sneaker",
+    "price": 9695,
+    "original_price": 9695,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.nike.com/in/w/air-force-1-shoes-5sj3yzy7ok",
+    "image_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png",
+    "additional_images": [],
+    "image_source": "Nike India Official (static.nike.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Red Nike Running Shoe — Wrong Model & Color)",
+    "audit_finding": "Flagged wrong color/model (was red runner instead of white AF1 CW2288-111)",
+    "width_fit": [
+      "Regular"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "College and casual wear",
+      "Daily wear"
+    ],
+    "styles": [
+      "Streetwear",
+      "Minimal",
+      "Retro",
+      "Premium"
+    ],
+    "cushioning": "Encapsulated Nike Air Cushioning + Foam Midsole",
+    "support": "Structured Leather Cupsole",
+    "weight_g": 445,
+    "upper_material": "Crisp Full-Grain Leather",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-nike-pegasus-41",
+    "brand": "Nike",
+    "product_name": "Nike Air Zoom Pegasus 41 Road Running Shoes",
+    "model": "Pegasus 41",
+    "sku": "FD2722-002",
+    "color": "Black / White-Anthracite",
+    "category": "Daily Road Runner",
+    "price": 11895,
+    "original_price": 11895,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.nike.com/in/w",
+    "image_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/61b4738b-e1e1-4786-8f6c-26aa0008e80b/AIR+ZOOM+PEGASUS+41.png",
+    "additional_images": [],
+    "image_source": "Nike India Official (static.nike.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa (Neon Green Nike — Color Mismatch)",
+    "audit_finding": "Flagged color mismatch (neon green photo vs FD2722-002 Black/White)",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Running",
+      "Gym and workouts",
+      "Walking",
+      "Daily wear"
+    ],
+    "styles": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "ReactX Foam + Dual Forefoot/Heel Air Zoom Units",
+    "support": "Neutral Responsive Support",
+    "weight_g": 297,
+    "upper_material": "Engineered Breathable Mesh",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-adidas-samba-og",
+    "brand": "Adidas",
+    "product_name": "adidas Originals Samba OG Shoes",
+    "model": "Samba OG",
+    "sku": "B75806",
+    "color": "Cloud White / Core Black / Clear Granite",
+    "category": "Terrace Retro Sneaker",
+    "price": 10999,
+    "original_price": 10999,
+    "shoe_sizes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.adidas.co.in/samba-og-shoes/B75806.html",
+    "image_url": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_standard.jpg",
+    "additional_images": [],
+    "image_source": "adidas India Official (assets.adidas.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1518002171953-a080ee817e1f (Generic White Sneaker)",
+    "audit_finding": "Purged unverified stock photo; locked to adidas B75806 Samba OG",
+    "width_fit": [
+      "Narrow",
+      "Regular"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "College and casual wear",
+      "Daily wear"
+    ],
+    "styles": [
+      "Retro",
+      "Minimal",
+      "Streetwear",
+      "Premium"
+    ],
+    "cushioning": "Low-Profile EVA Sockliner + Gum Rubber Cupsole",
+    "support": "Low-to-Ground Court Stability",
+    "weight_g": 345,
+    "upper_material": "Full-Grain Leather + Gritty Suede T-Toe",
+    "rating": 4.7,
+    "review_count": 21123
+  },
+  {
+    "id": "kiq-adidas-ultraboost-light",
+    "brand": "Adidas",
+    "product_name": "adidas Ultraboost Light Running Shoes",
+    "model": "Ultraboost Light",
+    "sku": "HQ6351",
+    "color": "Core Black / Cloud White",
+    "category": "Max-Cushion Runner",
+    "price": 15999,
+    "original_price": 18999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.adidas.co.in/",
+    "image_url": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/0fbed4646c1d46e0aae0af6900d3d8d9_9366/Ultraboost_Light_Shoes_Black_HQ6351_01_standard.jpg",
+    "additional_images": [],
+    "image_source": "adidas India Official (assets.adidas.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb (Unrelated White Runner)",
+    "audit_finding": "Purged unrelated white runner image; locked to adidas HQ6351",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Running",
+      "Walking",
+      "Travel",
+      "Daily wear"
+    ],
+    "styles": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "Light BOOST Midsole + Linear Energy Push System",
+    "support": "High Impact Absorption for Heavy & Long Mileage",
+    "weight_g": 299,
+    "upper_material": "PRIMEKNIT+ Forged Textile Upper",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-puma-palermo",
+    "brand": "Puma",
+    "product_name": "PUMA Palermo Leather Sneakers",
+    "model": "Palermo Leather",
+    "sku": "396463-01",
+    "color": "PUMA White / Vapor Gray / Gum",
+    "category": "Terrace Casual Sneaker",
+    "price": 6999,
+    "original_price": 6999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "product_url": "https://in.puma.com/in/en/collaborations/collaborations-select/collaborations-select-palermo",
+    "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/396463/01/sv01/fnd/IND/fmt/png/Palermo-Leather-Sneakers",
+    "additional_images": [],
+    "image_source": "PUMA India Official (images.puma.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5 (Unrelated Puma Runner)",
+    "audit_finding": "Purged unrelated runner image; locked to PUMA Palermo 396463-01",
+    "width_fit": [
+      "Regular"
+    ],
+    "purposes": [
+      "Fashion and streetwear",
+      "College and casual wear",
+      "Daily wear"
+    ],
+    "styles": [
+      "Retro",
+      "Streetwear",
+      "Minimal"
+    ],
+    "cushioning": "SoftFoam+ Comfort Sockliner + Gum Outsole",
+    "support": "Classic Terrace Cupsole",
+    "weight_g": 355,
+    "upper_material": "Smooth Leather + Suede Formstrip & T-Toe",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-puma-velocity-nitro-5",
+    "brand": "Puma",
+    "product_name": "PUMA Velocity NITRO 5 Men's Running Shoes",
+    "model": "Velocity NITRO 5",
+    "sku": "312944-05",
+    "color": "PUMA White / Ultra Red",
+    "category": "Performance Running",
+    "price": 12999,
+    "original_price": 12999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://in.puma.com/in/en/pd/velocity-nitro-5-mens-running-shoes/312944",
+    "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/312944/05/sv01/fnd/IND/fmt/png/Velocity-NITRO-5-Men's-Running-Shoes",
+    "additional_images": [],
+    "image_source": "PUMA India Official (images.puma.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1539185441755-769473a23570 (Generic Grey Sneaker)",
+    "audit_finding": "Purged generic grey sneaker image; locked to PUMA 312944-05",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Running",
+      "Gym and workouts",
+      "Sports"
+    ],
+    "styles": [
+      "Running aesthetic",
+      "Sporty"
+    ],
+    "cushioning": "NITROFOAM Nitrogen-Injected Midsole (35mm/27mm Stack)",
+    "support": "Neutral Road Support + PUMAGRIP Traction",
+    "weight_g": 265,
+    "upper_material": "Engineered Recycled Mesh",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-asics-gel-nimbus-26",
+    "brand": "ASICS",
+    "product_name": "ASICS GEL-NIMBUS 26 Running Shoes",
+    "model": "GEL-NIMBUS 26",
+    "sku": "1011B794-400",
+    "color": "French Blue / Pure Silver",
+    "category": "Max-Cushion Running",
+    "price": 15999,
+    "original_price": 15999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.asics.com/in/en-in/1011b794-400-gel-nimbus26.html",
+    "image_url": "https://images.asics.com/is/image/asics/1011B794_400_SR_RT_GLB?$sfcc-product$",
+    "additional_images": [],
+    "image_source": "ASICS India Official (images.asics.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1560769629-975ec94e6a86 (Unrelated Colorful Lifestyle Shoe)",
+    "audit_finding": "Purged unrelated lifestyle shoe photo; locked to ASICS 1011B794-400",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Running",
+      "Walking",
+      "Travel"
+    ],
+    "styles": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "PureGEL Rearfoot + FF BLAST PLUS ECO Max Cushioning",
+    "support": "Neutral Plush Stability for Long Distances",
+    "weight_g": 304,
+    "upper_material": "Engineered Knit Upper + HYBRID ASICSGRIP",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-nb-574-core",
+    "brand": "New Balance",
+    "product_name": "New Balance 574 Core Classic Sneakers",
+    "model": "574 Core",
+    "sku": "ML574EVG",
+    "color": "Grey / White",
+    "category": "Heritage Retro Runner",
+    "price": 9999,
+    "original_price": 9999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.newbalance.co.in/",
+    "image_url": "https://nb.scene7.com/is/image/NB/ml574evg_nb_02_i?$dw_detail_main_lg$",
+    "additional_images": [],
+    "image_source": "New Balance Official (nb.scene7.com)",
+    "image_verified": true,
+    "last_image_verified": "2026-12-18T13:52:00Z",
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "VERIFIED",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2 (Unrelated Sneaker Photo)",
+    "audit_finding": "Purged unverified stock image; locked to New Balance ML574EVG",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Daily wear",
+      "Walking",
+      "Travel",
+      "College and casual wear",
+      "Fashion and streetwear"
+    ],
+    "styles": [
+      "Retro",
+      "Minimal",
+      "Streetwear"
+    ],
+    "cushioning": "ENCAP Midsole Cushioning + Lightweight EVA Foam",
+    "support": "Durable Polyurethane Rim Heel Support",
+    "weight_g": 335,
+    "upper_material": "Suede & Breathable Mesh",
+    "rating": null,
+    "review_count": 0
+  },
+  {
+    "id": "kiq-campus-trasko",
+    "brand": "Campus",
+    "product_name": "Campus TRASKO Men's Running Shoes",
+    "model": "TRASKO",
+    "sku": "CMP-TRASKO-WHT",
+    "color": "White / Blue",
+    "category": "Budget Running & Gym",
+    "price": 1509,
+    "original_price": 3799,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "product_url": "https://www.campusshoes.com/collections/mens-running-shoes",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Campus Shoes Official (campusshoes.com) — Pending Direct CDN Verification",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Mismatched Nike Red Shoe)",
+    "audit_finding": "Purged Nike image; locked to Campus TRASKO SKU",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Running",
+      "Gym and workouts",
+      "Walking",
+      "Daily wear"
+    ],
+    "styles": [
+      "Sporty",
+      "Running aesthetic"
+    ],
+    "cushioning": "Springy EVA Midsole + Memory Foam Insole",
+    "support": "Flexible Everyday Trainer Support",
+    "weight_g": 280,
+    "upper_material": "Breathable Knitted Mesh",
+    "rating": 4.8,
+    "review_count": 28
+  },
+  {
+    "id": "kiq-campus-marvrick",
+    "brand": "Campus",
+    "product_name": "Campus MARVRICK Men's Running Shoes",
+    "model": "MARVRICK",
+    "sku": "CMP-MARVRICK-WHT",
+    "color": "White / Orange / Royal Slate",
+    "category": "Everyday Budget Trainer",
+    "price": 979,
+    "original_price": 2499,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "product_url": "https://www.campusshoes.com/products/marvrick-wht-r-slate-mens-running-shoes",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Campus Shoes Official (campusshoes.com) — Pending Direct CDN Verification",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519 (Unrelated Sneaker)",
+    "audit_finding": "Purged generic sneaker image; locked to Campus MARVRICK SKU",
+    "width_fit": [
+      "Regular"
+    ],
+    "purposes": [
+      "Walking",
+      "Daily wear",
+      "Gym and workouts",
+      "College and casual wear"
+    ],
+    "styles": [
+      "Sporty",
+      "Running aesthetic"
+    ],
+    "cushioning": "7.5mm Memory Foam Insole + Anti-Slip Outsole",
+    "support": "Lightweight Neutral Support",
+    "weight_g": 265,
+    "upper_material": "Mesh + TPU Weld Overlays",
+    "rating": 5.0,
+    "review_count": 8
+  },
+  {
+    "id": "kiq-skechers-gowalk-max",
+    "brand": "Skechers",
+    "product_name": "Skechers GOwalk Max Cushioning Walking Shoes",
+    "model": "GOwalk Max",
+    "sku": "54601-BBK",
+    "color": "Black / Black",
+    "category": "All-Day Walking",
+    "price": 4999,
+    "original_price": 5999,
+    "shoe_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "product_url": "https://www.skechers.in/",
+    "image_url": "",
+    "additional_images": [],
+    "image_source": "Skechers India Official (skechers.in) — Pending Direct CDN Verification",
+    "image_verified": false,
+    "last_image_verified": null,
+    "last_synced_at": "2026-12-18T13:52:00Z",
+    "sync_status": "PENDING_VERIFICATION",
+    "previous_invalid_image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77 (Vans Old Skool Photo — Wrong Brand)",
+    "audit_finding": "Flagged wrong brand (was Vans photo on Skechers GOwalk Max)",
+    "width_fit": [
+      "Regular",
+      "Wide"
+    ],
+    "purposes": [
+      "Walking",
+      "Travel",
+      "Daily wear"
+    ],
+    "styles": [
+      "Minimal",
+      "Sporty"
+    ],
+    "cushioning": "5GEN High-Rebound Midsole + Air-Cooled Goga Mat",
+    "support": "Plush Arch & Heel Relief",
+    "weight_g": 240,
+    "upper_material": "Stretchable Athletic Mesh",
+    "rating": null,
+    "review_count": 0
+  }
+]
