@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" id="metaThemeColor" content="#08080C" />
-  <title>SH0EFIN — Dynamic AI Shoe Discovery Platform for India</title>
+  <title>KicksIQ — Dynamic AI Shoe Discovery Platform for India</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -62,9 +62,9 @@
       50% { transform: translateY(-9px) rotate(0deg); }
     }
     .float-shoe { animation: floatKicks 4.2s ease-in-out infinite; }
-    .shoefin-card { transition: transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease, border-color 0.26s ease; }
+    .KicksIQ-card { transition: transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease, border-color 0.26s ease; }
     @media (hover: hover) {
-      .shoefin-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -14px rgba(139, 92, 246, 0.25); }
+      .KicksIQ-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -14px rgba(139, 92, 246, 0.25); }
     }
   </style>
 </head>
@@ -594,9 +594,9 @@
       // User Fit Profile
       const [profile, setProfile] = useState(() => {
         try {
-          return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('shoefin_profile_v1') || '{}') };
+          return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('KicksIQ_profile_v1') || '{}') };
         } catch (error) {
-          console.warn('Unable to restore ShoeFin profile:', error);
+          console.warn('Unable to restore KicksIQ profile:', error);
           return DEFAULT_PROFILE;
         }
       });
@@ -625,7 +625,7 @@
       // Compare, Saved & Size Guide
       const [savedIds, setSavedIds] = useState(() => {
         try {
-          return JSON.parse(localStorage.getItem('shoefin_saved_v1') || '[]');
+          return JSON.parse(localStorage.getItem('KicksIQ_saved_v1') || '[]');
         } catch (error) {
           console.warn('Unable to restore saved favourites:', error);
           return [];
@@ -672,7 +672,7 @@
 
         try {
           localStorage.setItem(
-            'shoefin_live_catalog_v2',
+            'KicksIQ_live_catalog_v2',
             JSON.stringify({ expiresAt: Date.now() + CACHE_TTL_MS, items: accumulated })
           );
         } catch (error) { console.warn('Unable to persist live catalog cache:', error); }
@@ -693,7 +693,7 @@
           let cachedBrowserItems = [];
           if (!forceRefresh) {
             try {
-              const rawCache = JSON.parse(localStorage.getItem('shoefin_live_catalog_v2') || 'null');
+              const rawCache = JSON.parse(localStorage.getItem('KicksIQ_live_catalog_v2') || 'null');
               if (rawCache && rawCache.expiresAt > Date.now() && Array.isArray(rawCache.items)) {
                 cachedBrowserItems = rawCache.items;
               }
@@ -733,7 +733,7 @@
             await discoverFromIndianStorefronts(LIVE_INDIAN_STOREFRONTS, baseMerged);
           }
         } catch (error) {
-          console.error('Unable to load ShoeFin catalog:', error);
+          console.error('Unable to load KicksIQ catalog:', error);
           notify('Catalog could not be refreshed. Showing any available cached products.');
         } finally {
           setLoadingCatalog(false);
@@ -779,7 +779,7 @@
           if (filterCategory !== 'All') params.set('category', filterCategory);
 
           const backendRes = await fetch(`/api/search?${params.toString()}`).catch(error => {
-            console.warn('ShoeFin backend search is unavailable:', error);
+            console.warn('KicksIQ backend search is unavailable:', error);
             return null;
           });
           if (backendRes?.ok) {
@@ -799,7 +799,7 @@
           await discoverFromIndianStorefronts(targets, catalog);
           notify('Showing products found in the configured storefront feeds and cached catalogue.');
         } catch (error) {
-          console.error('ShoeFin live search failed:', error);
+          console.error('KicksIQ live search failed:', error);
           notify('Live search is temporarily unavailable. Showing verified cached products.');
         } finally {
           setSearchingLive(false);
@@ -827,7 +827,7 @@
             setLivePage(Number(payload.page) || livePage + 1);
             setLiveHasMore(Boolean(payload.hasMore));
           } catch (error) {
-            console.error('Unable to load more ShoeFin results:', error);
+            console.error('Unable to load more KicksIQ results:', error);
             notify('Could not load more live results. Please try again.');
           } finally {
             setSearchingLive(false);
@@ -838,13 +838,13 @@
 
       const saveProfile = (next) => {
         setProfile(next);
-        try { localStorage.setItem('shoefin_profile_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist ShoeFin profile:', error); notify('Profile updated for this session; browser storage is unavailable.'); }
+        try { localStorage.setItem('KicksIQ_profile_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist KicksIQ profile:', error); notify('Profile updated for this session; browser storage is unavailable.'); }
       };
 
       const toggleSaved = (id) => {
         const next = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
         setSavedIds(next);
-        try { localStorage.setItem('shoefin_saved_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist favourites:', error); }
+        try { localStorage.setItem('KicksIQ_saved_v1', JSON.stringify(next)); } catch (error) { console.error('Unable to persist favourites:', error); }
         notify(savedIds.includes(id) ? 'Removed from Favourites' : 'Saved to Favourites');
       };
 
@@ -1001,7 +1001,7 @@
         const isCompared = compareIds.includes(item.id);
 
         return (
-          <div className="group shoefin-card rounded-3xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-cardDark overflow-hidden flex flex-col">
+          <div className="group KicksIQ-card rounded-3xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-cardDark overflow-hidden flex flex-col">
             <div className="relative aspect-[4/3] overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800">
               <ProductVisual product={item} />
 
