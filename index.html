@@ -269,7 +269,7 @@
       return {
         score: finalScore,
         label,
-        isExactSize,
+        isExactSize: hasExactSize,
         nearbySizes,
         reasons: reasons.slice(0, 4),
       };
@@ -1915,7 +1915,42 @@
       );
     }
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, message: '' };
+      }
+      static getDerivedStateFromError(err) {
+        return { hasError: true, message: err?.message || 'Unexpected rendering error' };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen flex items-center justify-center p-6 bg-obsidian text-white">
+              <div className="max-w-md w-full rounded-3xl p-6 bg-zinc-900 border border-zinc-800 space-y-3 text-center">
+                <div className="text-2xl font-display font-extrabold text-limeNeon">SH0EFIN</div>
+                <p className="text-sm text-zinc-300">Something went wrong loading the discovery feed.</p>
+                <p className="text-xs text-rose-400 font-mono break-all">{this.state.message}</p>
+                <button
+                  onClick={() => { localStorage.clear(); window.location.reload(); }}
+                  className="px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold"
+                >
+                  Reset &amp; Reload
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    );
   </script>
 </body>
 </html>
+
