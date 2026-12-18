@@ -1,0 +1,13 @@
+{
+  "last_successful_sync": "2026-12-18T14:20:00Z",
+  "started_at": "2026-12-18T14:20:00Z",
+  "total_discovered_brands": 55,
+  "active_brands_with_products": 9,
+  "total_discovered_products": 12,
+  "verified_products": 8,
+  "pending_verification": 4,
+  "broken_product_links": 0,
+  "out_of_stock_products": 0,
+  "search_api_usage": 12,
+  "failed_provider_requests": 0
+}

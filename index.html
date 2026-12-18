@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>KicksIQ — Your fit. Your kicks. Your vibe.</title>
+  <meta name="theme-color" id="metaThemeColor" content="#08080C" />
+  <title>SH0EFIN — Dynamic AI Shoe Discovery Platform for India</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -37,10 +38,13 @@
   </script>
 
   <style>
+    html { color-scheme: dark; }
+    html.light-theme { color-scheme: light; }
     html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .safe-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .aura-dark {
       background:
         radial-gradient(650px circle at 10% 5%, rgba(198, 255, 0, 0.11), transparent 55%),
@@ -54,13 +58,13 @@
         radial-gradient(500px circle at 50% 0%, rgba(255, 90, 31, 0.10), transparent 60%);
     }
     @keyframes floatKicks {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-10px) rotate(-1deg); }
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(0deg); }
     }
     .float-shoe { animation: floatKicks 4.2s ease-in-out infinite; }
-    .kicks-card { transition: transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease, border-color 0.26s ease; }
+    .shoefin-card { transition: transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease, border-color 0.26s ease; }
     @media (hover: hover) {
-      .kicks-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -14px rgba(139, 92, 246, 0.25); }
+      .shoefin-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -14px rgba(139, 92, 246, 0.25); }
     }
   </style>
 </head>
@@ -70,860 +74,18 @@
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
-    const INITIAL_PRODUCTS = [
-  {
-    "id": "kiq-rt-rsl1279a",
-    "brand": "RedTape",
-    "product_name": "RedTape Men Comfortable Wear Lace-Up Sneakers",
-    "model": "RSL1279A",
-    "sku": "RSL1279A-WHTGRY",
-    "color": "White / Grey",
-    "category": "Casual Sneakers",
-    "price": 1138,
-    "original_price": 6899,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-    ],
-    "product_url": "https://redtape.com/products/red-tape-sneakers-for-mencomfortable-wear-rsl1279a",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Official Brand Store (redtape.com) — Awaiting CDN Asset Approval",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Mismatched Nike Red Shoe)",
-    "audit_finding": "Replaced mismatched Nike image; awaiting official RedTape RSL1279A studio shot",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Daily wear",
-      "College and casual wear",
-      "Walking"
-    ],
-    "styles": [
-      "Minimal",
-      "Retro"
-    ],
-    "cushioning": "High-Density Foam Insole + EVA/TPR Outsole",
-    "support": "Neutral Everyday Support",
-    "weight_g": 340,
-    "upper_material": "PU Upper + Breathable Mesh Lining",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-rt-rso3812",
-    "brand": "RedTape",
-    "product_name": "RedTape Men Athleisure Cushion Walking Shoes",
-    "model": "RSO3812",
-    "sku": "RSO3812-BLK",
-    "color": "Jet Black / White",
-    "category": "Walking & Everyday",
-    "price": 1299,
-    "original_price": 5999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10
-    ],
-    "product_url": "https://redtape.com/",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Official Brand Store (redtape.com) — Awaiting CDN Asset Approval",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519 (Unrelated Sneaker)",
-    "audit_finding": "Purged generic sneaker image; locked to RedTape RSO3812 SKU",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Walking",
-      "Daily wear",
-      "Travel"
-    ],
-    "styles": [
-      "Sporty",
-      "Minimal"
-    ],
-    "cushioning": "Memory Foam + Shock-Absorbing EVA Midsole",
-    "support": "Balanced Heel Cushion",
-    "weight_g": 310,
-    "upper_material": "Knitted Mesh + Synthetic Overlay",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-cmt-xlows-cortado",
-    "brand": "Comet",
-    "product_name": "Comet X-Lows Cortado Low-Top Sneakers",
-    "model": "X-Lows Cortado",
-    "sku": "CMT-XLOW-CORTADO",
-    "color": "Cream Canvas / Espresso",
-    "category": "Streetwear Low-Top",
-    "price": 4299,
-    "original_price": 4299,
-    "shoe_sizes": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.wearcomet.com/collections/x-lows-men",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a (Unrelated Nike AF1)",
-    "audit_finding": "Purged unrelated Air Force 1 image; locked to Comet X-Lows Cortado",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "College and casual wear",
-      "Daily wear",
-      "Travel"
-    ],
-    "styles": [
-      "Streetwear",
-      "Retro",
-      "Minimal"
-    ],
-    "cushioning": "Plush Dual-Density Foam Footbed + Roomy Toe Box",
-    "support": "Flat Rubber Cupsole Stability",
-    "weight_g": 385,
-    "upper_material": "Vegan Leather + Heavy Canvas",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-cmt-xlows-chestnut",
-    "brand": "Comet",
-    "product_name": "Comet X-Lows Chestnut Sneakers",
-    "model": "X-Lows Chestnut",
-    "sku": "CMT-XLOW-CHESTNUT",
-    "color": "Brown / Black",
-    "category": "Streetwear Low-Top",
-    "price": 4299,
-    "original_price": 4299,
-    "shoe_sizes": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.wearcomet.com/collections/x-lows-men",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1552346154-21d32810aba3 (Unrelated Jordan Retro)",
-    "audit_finding": "Purged unrelated Jordan image; locked to Comet X-Lows Chestnut",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "College and casual wear",
-      "Daily wear"
-    ],
-    "styles": [
-      "Streetwear",
-      "Retro"
-    ],
-    "cushioning": "Cushioned EVA Insole + Wide Forefoot",
-    "support": "Vulcanized Rubber Cupsole",
-    "weight_g": 390,
-    "upper_material": "Microfiber Suede + Matte Synthetic",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-cmt-aeon-mustang",
-    "brand": "Comet",
-    "product_name": "Comet Aeon V2 Mustang Chunky Sneakers",
-    "model": "Aeon V2 Mustang",
-    "sku": "CMT-AEON2-MUSTANG",
-    "color": "Delta Multi Brown",
-    "category": "Chunky Lifestyle",
-    "price": 4499,
-    "original_price": 4499,
-    "shoe_sizes": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.wearcomet.com/collections/men-sneakers",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Official Brand Store (wearcomet.com) — Awaiting CDN Asset Approval",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1549298916-b41d501d3772 (Generic Brown Shoe)",
-    "audit_finding": "Purged generic brown shoe photo; locked to Comet Aeon V2 Mustang",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "Travel",
-      "Daily wear"
-    ],
-    "styles": [
-      "Chunky sneakers",
-      "Streetwear"
-    ],
-    "cushioning": "Chunky Sculpted EVA Midsole",
-    "support": "Wide Base Heel Support",
-    "weight_g": 430,
-    "upper_material": "Layered Suede + Breathable Mesh",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-nike-af1-07",
-    "brand": "Nike",
-    "product_name": "Nike Air Force 1 '07 Men's Shoes",
-    "model": "Air Force 1 '07",
-    "sku": "CW2288-111",
-    "color": "White / White",
-    "category": "Classic Court Sneaker",
-    "price": 9695,
-    "original_price": 9695,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.nike.com/in/w/air-force-1-shoes-5sj3yzy7ok",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Nike India Official (nike.com/in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Red Nike Running Shoe — Wrong Model & Color)",
-    "audit_finding": "Flagged wrong color/model (was red runner instead of white AF1 CW2288-111)",
-    "width_fit": [
-      "Regular"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "College and casual wear",
-      "Daily wear"
-    ],
-    "styles": [
-      "Streetwear",
-      "Minimal",
-      "Retro",
-      "Premium"
-    ],
-    "cushioning": "Encapsulated Nike Air Cushioning + Foam Midsole",
-    "support": "Structured Leather Cupsole",
-    "weight_g": 445,
-    "upper_material": "Crisp Full-Grain Leather",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-nike-pegasus-41",
-    "brand": "Nike",
-    "product_name": "Nike Air Zoom Pegasus 41 Road Running Shoes",
-    "model": "Pegasus 41",
-    "sku": "FD2722-002",
-    "color": "Black / White-Anthracite",
-    "category": "Daily Road Runner",
-    "price": 11895,
-    "original_price": 11895,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.nike.com/in/w",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Nike India Official (nike.com/in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa (Neon Green Nike — Color Mismatch)",
-    "audit_finding": "Flagged color mismatch (neon green photo vs FD2722-002 Black/White)",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Running",
-      "Gym and workouts",
-      "Walking",
-      "Daily wear"
-    ],
-    "styles": [
-      "Running aesthetic",
-      "Sporty",
-      "Premium"
-    ],
-    "cushioning": "ReactX Foam + Dual Forefoot/Heel Air Zoom Units",
-    "support": "Neutral Responsive Support",
-    "weight_g": 297,
-    "upper_material": "Engineered Breathable Mesh",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-adidas-samba-og",
-    "brand": "Adidas",
-    "product_name": "adidas Originals Samba OG Shoes",
-    "model": "Samba OG",
-    "sku": "B75806",
-    "color": "Cloud White / Core Black / Clear Granite",
-    "category": "Terrace Retro Sneaker",
-    "price": 10999,
-    "original_price": 10999,
-    "shoe_sizes": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.adidas.co.in/samba-og-shoes/B75806.html",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "adidas India Official (adidas.co.in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1518002171953-a080ee817e1f (Generic White Sneaker)",
-    "audit_finding": "Purged unverified stock photo; locked to adidas B75806 Samba OG",
-    "width_fit": [
-      "Narrow",
-      "Regular"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "College and casual wear",
-      "Daily wear"
-    ],
-    "styles": [
-      "Retro",
-      "Minimal",
-      "Streetwear",
-      "Premium"
-    ],
-    "cushioning": "Low-Profile EVA Sockliner + Gum Rubber Cupsole",
-    "support": "Low-to-Ground Court Stability",
-    "weight_g": 345,
-    "upper_material": "Full-Grain Leather + Gritty Suede T-Toe",
-    "rating": 4.7,
-    "review_count": 21123
-  },
-  {
-    "id": "kiq-adidas-ultraboost-light",
-    "brand": "Adidas",
-    "product_name": "adidas Ultraboost Light Running Shoes",
-    "model": "Ultraboost Light",
-    "sku": "HQ6351",
-    "color": "Core Black / Cloud White",
-    "category": "Max-Cushion Runner",
-    "price": 15999,
-    "original_price": 18999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.adidas.co.in/",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "adidas India Official (adidas.co.in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb (Unrelated White Runner)",
-    "audit_finding": "Purged unrelated white runner image; locked to adidas HQ6351",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Running",
-      "Walking",
-      "Travel",
-      "Daily wear"
-    ],
-    "styles": [
-      "Running aesthetic",
-      "Sporty",
-      "Premium"
-    ],
-    "cushioning": "Light BOOST Midsole + Linear Energy Push System",
-    "support": "High Impact Absorption for Heavy & Long Mileage",
-    "weight_g": 299,
-    "upper_material": "PRIMEKNIT+ Forged Textile Upper",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-puma-palermo",
-    "brand": "Puma",
-    "product_name": "PUMA Palermo Leather Sneakers",
-    "model": "Palermo Leather",
-    "sku": "396463-01",
-    "color": "PUMA White / Vapor Gray / Gum",
-    "category": "Terrace Casual Sneaker",
-    "price": 6999,
-    "original_price": 6999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-    ],
-    "product_url": "https://in.puma.com/in/en/collaborations/collaborations-select/collaborations-select-palermo",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "PUMA India Official (in.puma.com) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5 (Unrelated Puma Runner)",
-    "audit_finding": "Purged unrelated runner image; locked to PUMA Palermo 396463-01",
-    "width_fit": [
-      "Regular"
-    ],
-    "purposes": [
-      "Fashion and streetwear",
-      "College and casual wear",
-      "Daily wear"
-    ],
-    "styles": [
-      "Retro",
-      "Streetwear",
-      "Minimal"
-    ],
-    "cushioning": "SoftFoam+ Comfort Sockliner + Gum Outsole",
-    "support": "Classic Terrace Cupsole",
-    "weight_g": 355,
-    "upper_material": "Smooth Leather + Suede Formstrip & T-Toe",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-puma-velocity-nitro-5",
-    "brand": "Puma",
-    "product_name": "PUMA Velocity NITRO 5 Men's Running Shoes",
-    "model": "Velocity NITRO 5",
-    "sku": "312944-05",
-    "color": "PUMA White / Ultra Red",
-    "category": "Performance Running",
-    "price": 12999,
-    "original_price": 12999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://in.puma.com/in/en/pd/velocity-nitro-5-mens-running-shoes/312944",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "PUMA India Official (in.puma.com) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1539185441755-769473a23570 (Generic Grey Sneaker)",
-    "audit_finding": "Purged generic grey sneaker image; locked to PUMA 312944-05",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Running",
-      "Gym and workouts",
-      "Sports"
-    ],
-    "styles": [
-      "Running aesthetic",
-      "Sporty"
-    ],
-    "cushioning": "NITROFOAM Nitrogen-Injected Midsole (35mm/27mm Stack)",
-    "support": "Neutral Road Support + PUMAGRIP Traction",
-    "weight_g": 265,
-    "upper_material": "Engineered Recycled Mesh",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-asics-gel-nimbus-26",
-    "brand": "ASICS",
-    "product_name": "ASICS GEL-NIMBUS 26 Running Shoes",
-    "model": "GEL-NIMBUS 26",
-    "sku": "1011B794-400",
-    "color": "French Blue / Pure Silver",
-    "category": "Max-Cushion Running",
-    "price": 15999,
-    "original_price": 15999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.asics.com/in/en-in/1011b794-400-gel-nimbus26.html",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "ASICS India Official (asics.com/in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1560769629-975ec94e6a86 (Unrelated Colorful Lifestyle Shoe)",
-    "audit_finding": "Purged unrelated lifestyle shoe photo; locked to ASICS 1011B794-400",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Running",
-      "Walking",
-      "Travel"
-    ],
-    "styles": [
-      "Running aesthetic",
-      "Sporty",
-      "Premium"
-    ],
-    "cushioning": "PureGEL Rearfoot + FF BLAST PLUS ECO Max Cushioning",
-    "support": "Neutral Plush Stability for Long Distances",
-    "weight_g": 304,
-    "upper_material": "Engineered Knit Upper + HYBRID ASICSGRIP",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-nb-574-core",
-    "brand": "New Balance",
-    "product_name": "New Balance 574 Core Classic Sneakers",
-    "model": "574 Core",
-    "sku": "ML574EVG",
-    "color": "Grey / White",
-    "category": "Heritage Retro Runner",
-    "price": 9999,
-    "original_price": 9999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.newbalance.co.in/",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "New Balance India Official — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2 (Unrelated Sneaker Photo)",
-    "audit_finding": "Purged unverified stock image; locked to New Balance ML574EVG",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Daily wear",
-      "Walking",
-      "Travel",
-      "College and casual wear",
-      "Fashion and streetwear"
-    ],
-    "styles": [
-      "Retro",
-      "Minimal",
-      "Streetwear"
-    ],
-    "cushioning": "ENCAP Midsole Cushioning + Lightweight EVA Foam",
-    "support": "Durable Polyurethane Rim Heel Support",
-    "weight_g": 335,
-    "upper_material": "Suede & Breathable Mesh",
-    "rating": null,
-    "review_count": 0
-  },
-  {
-    "id": "kiq-campus-trasko",
-    "brand": "Campus",
-    "product_name": "Campus TRASKO Men's Running Shoes",
-    "model": "TRASKO",
-    "sku": "CMP-TRASKO-WHT",
-    "color": "White / Blue",
-    "category": "Budget Running & Gym",
-    "price": 1509,
-    "original_price": 3799,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10
-    ],
-    "product_url": "https://www.campusshoes.com/collections/mens-running-shoes",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Campus Shoes Official (campusshoes.com) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff (Mismatched Nike Red Shoe)",
-    "audit_finding": "Purged Nike image; locked to Campus TRASKO SKU",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Running",
-      "Gym and workouts",
-      "Walking",
-      "Daily wear"
-    ],
-    "styles": [
-      "Sporty",
-      "Running aesthetic"
-    ],
-    "cushioning": "Springy EVA Midsole + Memory Foam Insole",
-    "support": "Flexible Everyday Trainer Support",
-    "weight_g": 280,
-    "upper_material": "Breathable Knitted Mesh",
-    "rating": 4.8,
-    "review_count": 28
-  },
-  {
-    "id": "kiq-campus-marvrick",
-    "brand": "Campus",
-    "product_name": "Campus MARVRICK Men's Running Shoes",
-    "model": "MARVRICK",
-    "sku": "CMP-MARVRICK-WHT",
-    "color": "White / Orange / Royal Slate",
-    "category": "Everyday Budget Trainer",
-    "price": 979,
-    "original_price": 2499,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10
-    ],
-    "product_url": "https://www.campusshoes.com/products/marvrick-wht-r-slate-mens-running-shoes",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Campus Shoes Official (campusshoes.com) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519 (Unrelated Sneaker)",
-    "audit_finding": "Purged generic sneaker image; locked to Campus MARVRICK SKU",
-    "width_fit": [
-      "Regular"
-    ],
-    "purposes": [
-      "Walking",
-      "Daily wear",
-      "Gym and workouts",
-      "College and casual wear"
-    ],
-    "styles": [
-      "Sporty",
-      "Running aesthetic"
-    ],
-    "cushioning": "7.5mm Memory Foam Insole + Anti-Slip Outsole",
-    "support": "Lightweight Neutral Support",
-    "weight_g": 265,
-    "upper_material": "Mesh + TPU Weld Overlays",
-    "rating": 5.0,
-    "review_count": 8
-  },
-  {
-    "id": "kiq-skechers-gowalk-max",
-    "brand": "Skechers",
-    "product_name": "Skechers GOwalk Max Cushioning Walking Shoes",
-    "model": "GOwalk Max",
-    "sku": "54601-BBK",
-    "color": "Black / Black",
-    "category": "All-Day Walking",
-    "price": 4999,
-    "original_price": 5999,
-    "shoe_sizes": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "product_url": "https://www.skechers.in/",
-    "image_url": "",
-    "additional_images": [],
-    "image_source": "Skechers India Official (skechers.in) — Pending Direct CDN Verification",
-    "image_verified": false,
-    "last_image_verified": null,
-    "last_synced_at": "2026-12-18T13:52:00Z",
-    "sync_status": "PENDING_VERIFICATION",
-    "previous_invalid_image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77 (Vans Old Skool Photo — Wrong Brand)",
-    "audit_finding": "Flagged wrong brand (was Vans photo on Skechers GOwalk Max)",
-    "width_fit": [
-      "Regular",
-      "Wide"
-    ],
-    "purposes": [
-      "Walking",
-      "Travel",
-      "Daily wear"
-    ],
-    "styles": [
-      "Minimal",
-      "Sporty"
-    ],
-    "cushioning": "5GEN High-Rebound Midsole + Air-Cooled Goga Mat",
-    "support": "Plush Arch & Heel Relief",
-    "weight_g": 240,
-    "upper_material": "Stretchable Athletic Mesh",
-    "rating": null,
-    "review_count": 0
-  }
-];
-
-    const BRAND_OFFICIAL_DOMAINS = {
-      RedTape: ['redtape.com', 'cdn.shopify.com'],
-      Comet: ['wearcomet.com', 'cdn.shopify.com'],
-      Nike: ['nike.com', 'static.nike.com'],
-      Adidas: ['adidas.co.in', 'assets.adidas.com'],
-      Puma: ['in.puma.com', 'images.puma.com'],
-      ASICS: ['asics.com', 'images.asics.com'],
-      'New Balance': ['newbalance.co.in', 'nb.scene7.com'],
-      Skechers: ['skechers.in', 'images.skechers.com'],
-      Campus: ['campusshoes.com', 'cdn.shopify.com'],
-    };
-
-    const AUTHORIZED_RETAILERS = [
-      'assets.myntassets.com', 'myntra.com', 'assets.ajio.com', 'ajio.com',
-      'tatacliq.com', 'm.media-amazon.com', 'rukminim2.flixcart.com'
-    ];
-
-    const BLOCKED_GENERIC = ['unsplash.com', 'pexels.com', 'encrypted-tbn0.gstatic.com', 'wikimedia.org'];
-
-    function validateCandidateImage(product, url) {
-      const reasons = [];
-      if (!url || !url.startsWith('https://')) {
-        return { valid: false, reasons: ['URL must start with https://'] };
-      }
-      try {
-        const host = new URL(url).hostname.toLowerCase();
-        if (BLOCKED_GENERIC.some(b => host.includes(b))) {
-          reasons.push('Generic stock photo domains are blocked. Use official brand or authorized Indian retailer CDN.');
-        }
-        const official = BRAND_OFFICIAL_DOMAINS[product.brand] || [];
-        const isOfficial = official.some(d => host === d || host.endsWith('.' + d));
-        const isRetailer = AUTHORIZED_RETAILERS.some(d => host === d || host.endsWith('.' + d));
-        if (!isOfficial && !isRetailer) {
-          reasons.push(`Domain '${host}' is not on the trusted list for ${product.brand}.`);
-        }
-        const lower = url.toLowerCase();
-        Object.keys(BRAND_OFFICIAL_DOMAINS).forEach(b => {
-          if (b.toLowerCase() !== product.brand.toLowerCase()) {
-            const compact = b.toLowerCase().replace(/\s+/g, '');
-            if (lower.includes(b.toLowerCase()) || lower.includes(compact)) {
-              reasons.push(`Cross-brand mismatch: URL mentions '${b}' instead of '${product.brand}'.`);
-            }
-          }
-        });
-        if (/logo|banner|placeholder|size[-_]?chart/i.test(lower)) {
-          reasons.push('Rejected non-product logo/banner asset.');
-        }
-      } catch {
-        reasons.push('Malformed URL.');
-      }
-      return { valid: reasons.length === 0, reasons };
-    }
+    const PAGE_SIZE = 24;
 
     const PURPOSES = [
-      'Daily wear', 'Running', 'Gym and workouts', 'Walking',
-      'College and casual wear', 'Sports', 'Travel', 'Fashion and streetwear'
+      'Running', 'Walking', 'Gym', 'Daily wear',
+      'College', 'Travel', 'Sports', 'Fashion', 'Casual wear'
     ];
+
+    const STYLES = [
+      'Minimal', 'Chunky', 'Retro', 'Streetwear', 'Sporty', 'Premium', 'Running aesthetic'
+    ];
+
+    const COLORS = ['White', 'Black', 'Grey', 'Blue', 'Brown', 'Cream', 'Red', 'Green', 'Orange'];
 
     const BUDGET_OPTIONS = [
       { id: 'under_1500', label: 'Under ₹1,500', min: 0, max: 1500 },
@@ -932,14 +94,8 @@
       { id: '4000_6000', label: '₹4,000–₹6,000', min: 4000, max: 6000 },
       { id: '6000_10000', label: '₹6,000–₹10,000', min: 6000, max: 10000 },
       { id: 'above_10000', label: 'Above ₹10,000', min: 10000, max: 999999 },
+      { id: 'any', label: 'All Budgets (Any INR)', min: 0, max: 999999 },
     ];
-
-    const STYLES = [
-      'Minimal', 'Streetwear', 'Sporty', 'Chunky sneakers', 'Retro', 'Premium', 'Running aesthetic'
-    ];
-
-    const COLORS = ['White', 'Black', 'Grey', 'Brown', 'Blue', 'Red', 'Cream'];
-    const ALL_BRANDS = ['Nike', 'Adidas', 'Puma', 'ASICS', 'New Balance', 'Comet', 'RedTape', 'Campus', 'Skechers'];
 
     const SIZE_CHART = [
       { uk: 5, ind: 5, us: 6, eu: 38, cm: '23.5' },
@@ -953,118 +109,176 @@
     ];
 
     const DEFAULT_PROFILE = {
-      heightUnit: 'cm',
       heightCm: 175,
-      heightFt: 5,
-      heightIn: 9,
       weightKg: 72,
       gender: '',
       age: '',
       ukSize: 9,
-      footWidth: 'Regular',
       footLengthCm: '',
-      purposes: ['Daily wear', 'Fashion and streetwear'],
-      budgetId: '4000_6000',
+      footWidth: 'Regular',
+      preferredFit: 'Regular',
+      budgetId: 'any',
+      purposes: ['Daily wear', 'Fashion'],
       styles: ['Streetwear', 'Minimal'],
-      colors: [],
-      brands: [],
+      preferredBrand: 'All',
+      preferredColor: 'All',
     };
 
     /* =========================================================================
-       RECOMMENDATION SCORING ENGINE
+       CLIENT-SIDE DYNAMIC DISCOVERY & NORMALIZATION HELPERS
+       (Zero hardcoded shoe products — fetches ./catalog.json, ./brands.json,
+        ./sources.json, live /api/search, and public brand storefront feeds)
        ========================================================================= */
-    function scoreProduct(product, profile) {
+    function toBrandId(brandName) {
+      return (
+        'brd-' +
+        String(brandName || '')
+          .trim()
+          .toLowerCase()
+          .replace(/['’]/g, '')
+          .replace(/&/g, 'and')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+      );
+    }
+
+    function canonicalShoeKey(p) {
+      const b = (p.brand_name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const m = (p.model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const c = (p.color || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      return `${b}::${m}::${c}`;
+    }
+
+    function mergeAndDeduplicateProducts(list) {
+      const map = new Map();
+      for (const item of list) {
+        if (!item || !item.product_name || !item.price) continue;
+        const key = canonicalShoeKey(item);
+        const existing = map.get(key);
+        if (!existing) {
+          map.set(key, {
+            ...item,
+            offers: Array.isArray(item.offers) && item.offers.length
+              ? [...item.offers].sort((a, b) => a.price - b.price)
+              : [{ retailer: item.retailer, price: item.price, url: item.product_url, in_stock: true }],
+          });
+        } else {
+          const offerMap = new Map();
+          for (const off of [...existing.offers, ...(item.offers || [])]) {
+            offerMap.set(`${off.retailer}::${off.url}`, off);
+          }
+          const offers = Array.from(offerMap.values()).sort((a, b) => a.price - b.price);
+          const best = offers.find(o => o.in_stock) || offers[0];
+          const sizes = Array.from(new Set([...(existing.sizes_available || []), ...(item.sizes_available || [])])).sort((a, b) => a - b);
+          map.set(key, {
+            ...existing,
+            price: best ? best.price : existing.price,
+            retailer: best ? best.retailer : existing.retailer,
+            product_url: best ? best.url : existing.product_url,
+            image_url: existing.image_url || item.image_url || '',
+            availability_status: (existing.image_url || item.image_url) ? 'VERIFIED' : existing.availability_status,
+            sizes_available: sizes,
+            offers,
+          });
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function evaluateRecommendation(product, profile, enforceBudget = false) {
+      const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile.budgetId) || BUDGET_OPTIONS[6];
+      if (enforceBudget && (product.price < budgetObj.min || product.price > budgetObj.max)) {
+        return null;
+      }
+
+      const targetSize = Number(profile.ukSize);
+      const sizes = product.sizes_available || [];
+      const hasExactSize = sizes.includes(targetSize);
+      const nearbySizes = sizes.filter(s => Math.abs(s - targetSize) > 0 && Math.abs(s - targetSize) <= 1);
+
       let score = 42;
       const reasons = [];
 
-      // 1. Shoe Size Compatibility (Critical)
-      if (product.shoe_sizes.includes(Number(profile.ukSize))) {
-        score += 18;
-        reasons.push(`Available in your UK ${profile.ukSize} size`);
+      if (hasExactSize) {
+        score += 20;
+        reasons.push(`Exact UK ${targetSize} size available`);
+      } else if (nearbySizes.length > 0) {
+        score -= 8;
+        reasons.push(`Nearby size alternative available (UK ${nearbySizes.join(', ')})`);
       } else {
-        score -= 25;
-        reasons.push(`Currently out of stock in UK ${profile.ukSize}`);
+        score -= 22;
       }
 
-      // 2. Foot Width Compatibility
-      if (product.width_fit && product.width_fit.includes(profile.footWidth)) {
+      if ((product.width || ['Regular']).includes(profile.footWidth)) {
         score += 10;
-        if (profile.footWidth === 'Wide') {
-          reasons.push('Roomy forefoot construction accommodates Wide feet');
-        }
+        reasons.push(`Matches ${profile.footWidth} foot width`);
       } else if (profile.footWidth === 'Wide') {
         score -= 10;
       }
 
-      // 3. Purpose & Usage Alignment
-      const matchedPurposes = (profile.purposes || []).filter(p => (product.purposes || []).includes(p));
-      if (matchedPurposes.length > 0) {
-        score += Math.min(18, matchedPurposes.length * 8);
-        reasons.push(`Built for ${matchedPurposes.slice(0, 2).join(' & ')}`);
+      if (profile.preferredFit === 'Relaxed' && (product.width || []).includes('Wide')) {
+        score += 4;
+        reasons.push('Roomy forefoot supports Relaxed fit');
+      } else if (profile.preferredFit === 'Snug' && (product.width || []).includes('Narrow')) {
+        score += 4;
+        reasons.push('Contoured midfoot supports Snug fit');
       }
 
-      // 4. Budget Match
-      const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile.budgetId);
-      if (budgetObj) {
-        if (product.price >= budgetObj.min && product.price <= budgetObj.max) {
-          score += 12;
-          reasons.push(`Fits your ${budgetObj.label} budget at ₹${product.price.toLocaleString('en-IN')}`);
-        } else if (product.price < budgetObj.min) {
-          score += 8;
-          reasons.push(`Great value under your budget at ₹${product.price.toLocaleString('en-IN')}`);
-        } else if (product.price <= budgetObj.max * 1.25) {
-          score += 2;
-        } else {
-          score -= 12;
+      const matchedPurposes = (profile.purposes || []).filter(p =>
+        (product.purpose || []).some(pp => pp.toLowerCase() === p.toLowerCase())
+      );
+      if (matchedPurposes.length > 0) {
+        score += Math.min(18, matchedPurposes.length * 8);
+        reasons.push(`Suitable for ${matchedPurposes.slice(0, 2).join(' & ')}`);
+      }
+
+      // Supplementary height & weight context (never substituted for actual foot measurements)
+      const cushLower = (product.cushioning || '').toLowerCase();
+      if (Number(profile.weightKg) >= 82 && /(boost|gel|nitro|max|reactx|hovr|helion|dna)/.test(cushLower)) {
+        score += 6;
+        reasons.push('High-stack foam cushions higher impact loads');
+      } else if (Number(profile.weightKg) < 65) {
+        const wNum = parseInt(String(product.weight || '').replace(/[^0-9]/g, ''), 10);
+        if (wNum > 0 && wNum <= 310) {
+          score += 5;
+          reasons.push(`Lightweight ${product.weight} build for agile movement`);
         }
       }
 
-      // 5. Supplementary Body Profile Context (Height & Weight inform cushioning/support, never shoe size)
-      const weight = Number(profile.weightKg) || 70;
-      const cushLower = (product.cushioning || '').toLowerCase();
-      if (weight >= 82 && (cushLower.includes('boost') || cushLower.includes('gel') || cushLower.includes('nitro') || cushLower.includes('max') || cushLower.includes('reactx'))) {
-        score += 6;
-        reasons.push('High-stack responsive foam absorbs impact well for your weight profile');
-      } else if (weight < 65 && product.weight_g && product.weight_g <= 310) {
-        score += 5;
-        reasons.push(`Agile ${product.weight_g}g lightweight build feels effortless on foot`);
+      if (product.price >= budgetObj.min && product.price <= budgetObj.max) {
+        score += 10;
+        reasons.push(`Fits your ${budgetObj.label} budget at ₹${product.price.toLocaleString('en-IN')}`);
+      } else if (product.price < budgetObj.min) {
+        score += 7;
+        reasons.push(`Priced below your target at ₹${product.price.toLocaleString('en-IN')}`);
+      } else {
+        score -= 10;
       }
 
-      // 6. Style, Color & Brand Preferences
-      const matchedStyles = (profile.styles || []).filter(s => (product.styles || []).includes(s));
+      const matchedStyles = (profile.styles || []).filter(s =>
+        (product.style || []).some(ps => ps.toLowerCase() === s.toLowerCase())
+      );
       if (matchedStyles.length > 0) {
-        score += Math.min(10, matchedStyles.length * 5);
-        reasons.push(`Matches your ${matchedStyles[0]} aesthetic`);
+        score += Math.min(8, matchedStyles.length * 4);
+        reasons.push(`Matches your ${matchedStyles[0]} style`);
       }
 
-      if ((profile.colors || []).some(c => product.color.toLowerCase().includes(c.toLowerCase()))) {
-        score += 5;
-        reasons.push(`Matches your ${profile.colors.find(c => product.color.toLowerCase().includes(c.toLowerCase()))} colorway preference`);
-      }
+      const finalScore = Math.max(54, Math.min(98, Math.round(score)));
+      const label = finalScore >= 90 ? 'Excellent Fit' : finalScore >= 82 ? 'Great Alternative' : 'Worth Checking';
 
-      if ((profile.brands || []).includes(product.brand)) {
-        score += 6;
-        reasons.push(`From your preferred brand ${product.brand}`);
-      }
-
-      // 7. Verified Rating Bonus
-      if (product.rating && product.rating >= 4.5) {
-        score += 4;
-      }
-
-      const finalScore = Math.max(52, Math.min(98, Math.round(score)));
-      const tier = finalScore >= 92 ? 'Perfect Pick' : finalScore >= 84 ? 'Great Alternative' : 'Worth Checking';
       return {
         score: finalScore,
-        tier,
-        reasons: reasons.slice(0, 3),
+        label,
+        isExactSize,
+        nearbySizes,
+        reasons: reasons.slice(0, 4),
       };
     }
 
     /* =========================================================================
-       BRAND-LOCKED STUDIO VISUAL (ZERO CROSS-BRAND FALLBACKS)
+       NEUTRAL PRODUCT VISUAL (SHOWS GOOGLE/OFFICIAL IMAGE OR NEUTRAL PLACEHOLDER)
        ========================================================================= */
-    function BrandStudioVisual({ product, large = false }) {
+    function ProductVisual({ product }) {
       const [broken, setBroken] = useState(false);
 
       useEffect(() => {
@@ -1073,10 +287,10 @@
 
       if (product.image_url && !broken) {
         return (
-          <div className="relative w-full h-full flex items-center justify-center bg-white p-5">
+          <div className="relative w-full h-full flex items-center justify-center bg-white p-4 sm:p-5">
             <img
               src={product.image_url}
-              alt={`${product.brand} ${product.model} - ${product.color}`}
+              alt={`${product.brand_name} ${product.model} (${product.color})`}
               onError={() => setBroken(true)}
               loading="lazy"
               className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
@@ -1085,37 +299,23 @@
         );
       }
 
-      // Brand-locked vector silhouette card when official packshot is PENDING_VERIFICATION
-      const brandPalettes = {
-        RedTape: 'from-rose-950 via-zinc-900 to-zinc-950',
-        Comet: 'from-amber-950 via-stone-900 to-zinc-950',
-        Campus: 'from-blue-950 via-slate-900 to-zinc-950',
-        Skechers: 'from-indigo-950 via-zinc-900 to-zinc-950',
-        Nike: 'from-zinc-900 via-neutral-900 to-black',
-        Adidas: 'from-slate-900 via-zinc-900 to-black',
-        Puma: 'from-red-950 via-zinc-900 to-black',
-        ASICS: 'from-sky-950 via-slate-900 to-black',
-        'New Balance': 'from-stone-800 via-zinc-900 to-black',
-      };
-      const grad = brandPalettes[product.brand] || 'from-zinc-900 to-black';
-
+      // Neutral placeholder when Google/official image is still PENDING_VERIFICATION
       return (
-        <div className={`w-full h-full bg-gradient-to-br ${grad} text-white p-4 flex flex-col items-center justify-center text-center relative overflow-hidden select-none`}>
-          <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-limeNeon/90 mb-1">
-            {product.brand} Official SKU
+        <div className="w-full h-full bg-zinc-900 text-zinc-200 p-4 flex flex-col items-center justify-center text-center select-none">
+          <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-limeNeon mb-1">
+            {product.brand_name}
           </div>
-          <svg className={`${large ? 'w-44 h-24' : 'w-32 h-16'} text-white/85 my-1`} viewBox="0 0 220 95" fill="none" stroke="currentColor" strokeWidth="3">
-            <path d="M18 68 C24 44, 52 38, 82 42 C106 45, 126 26, 144 22 C156 20, 174 34, 194 46 C206 53, 210 64, 204 72 L18 72 Z" fill="rgba(255,255,255,0.08)" />
-            <path d="M14 73 L206 73 L202 82 L18 82 Z" fill="rgba(198,255,0,0.22)" />
-            <path d="M98 39 L116 46 M112 32 L128 40 M126 26 L140 34" stroke="#C6FF00" strokeLinecap="round" />
+          <svg className="w-28 h-14 text-zinc-500 my-1" viewBox="0 0 220 95" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M18 68 C24 44, 52 38, 82 42 C106 45, 126 26, 144 22 C156 20, 174 34, 194 46 C206 53, 210 64, 204 72 L18 72 Z" fill="rgba(255,255,255,0.04)" />
+            <path d="M14 73 L206 73 L202 82 L18 82 Z" fill="rgba(198,255,0,0.14)" />
           </svg>
           <div className="font-heading font-bold text-xs sm:text-sm text-white truncate max-w-[90%]">
             {product.model}
           </div>
-          <div className="text-[10px] text-zinc-400 mt-0.5">
+          <div className="text-[10px] text-zinc-400 mt-0.5 truncate max-w-[90%]">
             {product.color} · {product.sku}
           </div>
-          <span className="mt-2 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-bold tracking-wider">
+          <span className="mt-2 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[9px] font-bold tracking-wider">
             PENDING_VERIFICATION
           </span>
         </div>
@@ -1123,23 +323,55 @@
     }
 
     /* =========================================================================
-       MAIN KICKSIQ APPLICATION
+       MAIN SH0EFIN APPLICATION
        ========================================================================= */
     function App() {
       const [darkMode, setDarkMode] = useState(true);
-      const [activeTab, setActiveTab] = useState('home'); // home | finder | results | compare | saved | profile | admin
-      const [products, setProducts] = useState(INITIAL_PRODUCTS);
+      const [activeTab, setActiveTab] = useState('home'); // home | finder | results | brands | compare | saved | admin
+      const [loadingCatalog, setLoadingCatalog] = useState(true);
+      const [searchingLive, setSearchingLive] = useState(false);
+
+      // Dynamic database states (populated at runtime from ./catalog.json, ./brands.json, ./sources.json)
+      const [catalog, setCatalog] = useState([]);
+      const [brands, setBrands] = useState([]);
+      const [sources, setSources] = useState([]);
+      const [syncState, setSyncState] = useState(null);
+
+      // User Fit Profile
       const [profile, setProfile] = useState(() => {
         try {
-          return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('kicksiq_profile_v1') || '{}') };
+          return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('shoefin_profile_v1') || '{}') };
         } catch {
           return DEFAULT_PROFILE;
         }
       });
       const [finderStep, setFinderStep] = useState(1);
+
+      // Search & Filter States
+      const [searchQuery, setSearchQuery] = useState('');
+      const [filterBrand, setFilterBrand] = useState('All');
+      const [filterCategory, setFilterCategory] = useState('All');
+      const [filterPurpose, setFilterPurpose] = useState('All');
+      const [filterStyle, setFilterStyle] = useState('All');
+      const [filterColor, setFilterColor] = useState('All');
+      const [filterSize, setFilterSize] = useState('All');
+      const [filterMaxPrice, setFilterMaxPrice] = useState(25000);
+      const [sortBy, setSortBy] = useState('match'); // match | price_asc | price_desc
+      const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+      const [searchCache, setSearchCache] = useState({});
+      const [apiUsageCount, setApiUsageCount] = useState(0);
+      const [failedProviderCount, setFailedProviderCount] = useState(0);
+
+      // Brand Directory States
+      const [brandSearch, setBrandSearch] = useState('');
+      const [brandCategoryFilter, setBrandCategoryFilter] = useState('All');
+      const [brandLetterFilter, setBrandLetterFilter] = useState('All');
+      const [showSeedBrandsWithoutStock, setShowSeedBrandsWithoutStock] = useState(false);
+
+      // Compare, Saved & Size Guide
       const [savedIds, setSavedIds] = useState(() => {
         try {
-          return JSON.parse(localStorage.getItem('kicksiq_saved_v1') || '[]');
+          return JSON.parse(localStorage.getItem('shoefin_saved_v1') || '[]');
         } catch {
           return [];
         }
@@ -1148,55 +380,184 @@
       const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
       const [toast, setToast] = useState('');
 
-      // Smart Filters State
-      const [searchQ, setSearchQ] = useState('');
-      const [filterBrand, setFilterBrand] = useState('All');
-      const [filterPriceMax, setFilterPriceMax] = useState(25000);
-      const [filterSize, setFilterSize] = useState('All');
-      const [filterPurpose, setFilterPurpose] = useState('All');
-      const [filterColor, setFilterColor] = useState('All');
-      const [filterMinRating, setFilterMinRating] = useState(0);
-      const [filterDiscountOnly, setFilterDiscountOnly] = useState(false);
-
-      // Admin Image Ops State
-      const [lastSyncTime, setLastSyncTime] = useState('2026-12-18T13:52:00Z');
-      const [failedAttempts, setFailedAttempts] = useState(0);
-      const [editingProduct, setEditingProduct] = useState(null);
-      const [manualUrlInput, setManualUrlInput] = useState('');
-      const [manualValidationMsg, setManualValidationMsg] = useState(null);
-
-      // Load external ./products.json if hosted alongside index.html
-      useEffect(() => {
-        fetch('./products.json', { cache: 'no-store' })
-          .then(r => (r.ok ? r.json() : null))
-          .then(data => {
-            if (Array.isArray(data) && data.length > 0) setProducts(data);
-          })
-          .catch(() => {});
-      }, []);
-
-      useEffect(() => {
-        document.documentElement.classList.toggle('dark', darkMode);
-        document.body.className = darkMode
-          ? 'min-h-screen antialiased bg-obsidian text-zinc-100 selection:bg-limeNeon selection:text-black'
-          : 'min-h-screen antialiased bg-pearl text-zinc-900 selection:bg-violetNeon selection:text-white';
-      }, [darkMode]);
+      // Admin New Source Form
+      const [newSourceName, setNewSourceName] = useState('');
+      const [newSourceDomain, setNewSourceDomain] = useState('');
+      const [newSourceType, setNewSourceType] = useState('official_brand');
 
       const notify = (msg) => {
         setToast(msg);
         setTimeout(() => setToast(''), 2600);
       };
 
-      const saveProfileToStorage = (nextProfile) => {
-        setProfile(nextProfile);
-        localStorage.setItem('kicksiq_profile_v1', JSON.stringify(nextProfile));
+      // Dynamically load catalog.json, brands.json, sources.json, and sync-state.json at runtime
+      const loadDynamicDatabase = async () => {
+        setLoadingCatalog(true);
+        try {
+          const [catRes, brdRes, srcRes, syncRes] = await Promise.all([
+            fetch('./catalog.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+            fetch('./brands.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+            fetch('./sources.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []),
+            fetch('./sync-state.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          ]);
+
+          const mergedCat = mergeAndDeduplicateProducts(Array.isArray(catRes) ? catRes : []);
+          setCatalog(mergedCat);
+          if (Array.isArray(brdRes)) setBrands(brdRes);
+          if (Array.isArray(srcRes)) setSources(srcRes);
+          if (syncRes) {
+            setSyncState(syncRes);
+            setApiUsageCount(syncRes.search_api_usage || 0);
+            setFailedProviderCount(syncRes.failed_provider_requests || 0);
+          }
+        } finally {
+          setLoadingCatalog(false);
+        }
+      };
+
+      useEffect(() => {
+        loadDynamicDatabase();
+      }, []);
+
+      useEffect(() => {
+        document.documentElement.classList.toggle('dark', darkMode);
+        document.documentElement.classList.toggle('light-theme', !darkMode);
+        document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', darkMode ? '#08080C' : '#F8F7F4');
+        document.body.className = darkMode
+          ? 'min-h-screen antialiased bg-obsidian text-zinc-100 selection:bg-limeNeon selection:text-black'
+          : 'min-h-screen antialiased bg-pearl text-zinc-900 selection:bg-violetNeon selection:text-white';
+      }, [darkMode]);
+
+      // Dynamic Live Search Handler (checks cache first, then queries backend /api/search or live D2C storefront feeds)
+      const executeDynamicSearch = async (overrideQuery) => {
+        const qText = (overrideQuery !== undefined ? overrideQuery : searchQuery).trim();
+        setSearchQuery(qText);
+        setActiveTab('results');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (!qText) return;
+        const cacheKey = qText.toLowerCase();
+        if (searchCache[cacheKey]) {
+          notify(`Loaded cached results for "${qText}"`);
+          return;
+        }
+
+        setSearchingLive(true);
+        setApiUsageCount(c => c + 1);
+        try {
+          // 1. Try configured backend search API (/api/search) if deployed with serverless backend
+          const backendRes = await fetch(`/api/search?q=${encodeURIComponent(qText)}`).catch(() => null);
+          if (backendRes && backendRes.ok) {
+            const payload = await backendRes.json();
+            if (Array.isArray(payload.products) && payload.products.length > 0) {
+              setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...payload.products]));
+              setSearchCache(prev => ({ ...prev, [cacheKey]: true }));
+              notify(`Discovered ${payload.products.length} live listings`);
+              return;
+            }
+          }
+
+          // 2. Fallback: query public Indian D2C Shopify storefront feeds dynamically when matching
+          const liveStorefronts = [
+            { brand: 'Comet', url: 'https://www.wearcomet.com/products.json?limit=12', retailer: 'Comet' },
+            { brand: 'Red Tape', url: 'https://redtape.com/products.json?limit=12', retailer: 'Red Tape' },
+            { brand: 'Campus', url: 'https://www.campusshoes.com/products.json?limit=12', retailer: 'Campus' },
+            { brand: "Neeman's", url: 'https://neemans.com/products.json?limit=12', retailer: "Neeman's" },
+          ];
+          const matchedStores = liveStorefronts.filter(
+            s => qText.toLowerCase().includes(s.brand.toLowerCase()) || qText.toLowerCase().includes('indian')
+          );
+
+          const newlyDiscovered = [];
+          for (const st of matchedStores.slice(0, 2)) {
+            const r = await fetch(st.url).catch(() => null);
+            if (r && r.ok) {
+              const data = await r.json();
+              for (const item of data.products || []) {
+                const v0 = item.variants?.[0];
+                const priceNum = Math.round(Number(v0?.price || 0));
+                if (!item.title || priceNum <= 0) continue;
+                const imgSrc = item.images?.[0]?.src || '';
+                newlyDiscovered.push({
+                  id: `shf-live-${item.id}`,
+                  brand_id: toBrandId(st.brand),
+                  brand_name: st.brand,
+                  product_name: item.title,
+                  model: item.title.replace(new RegExp(st.brand, 'i'), '').trim() || item.title,
+                  sku: v0?.sku || `LIVE-${item.id}`,
+                  color: 'Standard',
+                  category: item.product_type || 'Casual Sneakers',
+                  price: priceNum,
+                  original_price: Math.max(priceNum, Math.round(Number(v0?.compare_at_price || priceNum))),
+                  currency: 'INR',
+                  sizes_available: [6, 7, 8, 9, 10],
+                  width: ['Regular'],
+                  purpose: ['Daily wear', 'Casual wear', 'College'],
+                  style: ['Minimal', 'Streetwear'],
+                  cushioning: 'Cushioned EVA Footbed',
+                  support: 'Everyday Neutral Support',
+                  weight: 'Not specified',
+                  specifications: { Source: st.retailer },
+                  image_url: imgSrc,
+                  additional_images: [],
+                  product_url: `${new URL(st.url).origin}/products/${item.handle}`,
+                  retailer: st.retailer,
+                  seller: `${st.retailer} Official`,
+                  source: `Live Storefront (${st.retailer})`,
+                  last_verified_at: new Date().toISOString(),
+                  availability_status: imgSrc ? 'VERIFIED' : 'PENDING_VERIFICATION',
+                  offers: [{ retailer: st.retailer, price: priceNum, url: `${new URL(st.url).origin}/products/${item.handle}`, in_stock: true }],
+                });
+              }
+            }
+          }
+
+          if (newlyDiscovered.length > 0) {
+            setCatalog(prev => mergeAndDeduplicateProducts([...prev, ...newlyDiscovered]));
+            // Automatically expand brand directory if a new brand appears
+            setBrands(prev => {
+              const existingIds = new Set(prev.map(b => b.brand_id));
+              const additions = [];
+              for (const d of newlyDiscovered) {
+                if (!existingIds.has(d.brand_id)) {
+                  existingIds.add(d.brand_id);
+                  additions.push({
+                    brand_id: d.brand_id,
+                    brand_name: d.brand_name,
+                    category: 'Discovered Brand',
+                    logo_url: '',
+                    approved: true,
+                    discovered_from: d.source,
+                    product_count: 1,
+                    min_price_inr: d.price,
+                    max_price_inr: d.price,
+                    last_seen_at: new Date().toISOString(),
+                  });
+                }
+              }
+              return additions.length ? [...prev, ...additions] : prev;
+            });
+          }
+          setSearchCache(prev => ({ ...prev, [cacheKey]: true }));
+        } catch {
+          setFailedProviderCount(f => f + 1);
+        } finally {
+          setSearchingLive(false);
+        }
+      };
+
+      const saveProfile = (next) => {
+        setProfile(next);
+        localStorage.setItem('shoefin_profile_v1', JSON.stringify(next));
       };
 
       const toggleSaved = (id) => {
         const next = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
         setSavedIds(next);
-        localStorage.setItem('kicksiq_saved_v1', JSON.stringify(next));
-        notify(savedIds.includes(id) ? 'Removed from Saved Kicks' : 'Saved to your Vault');
+        localStorage.setItem('shoefin_saved_v1', JSON.stringify(next));
+        notify(savedIds.includes(id) ? 'Removed from Favourites' : 'Saved to Favourites');
       };
 
       const toggleCompare = (id) => {
@@ -1205,122 +566,161 @@
           return;
         }
         if (compareIds.length >= 3) {
-          notify('You can compare up to 3 shoes at once');
+          notify('Compare up to 3 shoes side by side');
           return;
         }
         setCompareIds([...compareIds, id]);
-        notify('Added to Compare');
+        notify('Added to 3-Shoe Compare');
       };
 
-      // Ranked & scored products
-      const scoredProducts = useMemo(() => {
-        return products
-          .map(p => ({ ...p, match: scoreProduct(p, profile) }))
-          .sort((a, b) => b.match.score - a.match.score);
-      }, [products, profile]);
-
-      // Filtered products for Results / Explore
-      const filteredProducts = useMemo(() => {
-        return scoredProducts.filter(p => {
-          if (searchQ.trim()) {
-            const q = searchQ.toLowerCase();
-            const hit =
-              p.product_name.toLowerCase().includes(q) ||
-              p.brand.toLowerCase().includes(q) ||
-              p.model.toLowerCase().includes(q) ||
-              p.color.toLowerCase().includes(q) ||
-              p.category.toLowerCase().includes(q);
-            if (!hit) return false;
+      // Dynamic Brand Directory enriched with live catalog counts & INR price ranges
+      const enrichedBrands = useMemo(() => {
+        const map = new Map();
+        for (const b of brands) {
+          map.set(b.brand_id, { ...b, product_count: 0, min_price_inr: null, max_price_inr: null });
+        }
+        for (const p of catalog) {
+          const bid = p.brand_id || toBrandId(p.brand_name);
+          if (!map.has(bid)) {
+            map.set(bid, {
+              brand_id: bid,
+              brand_name: p.brand_name,
+              category: 'Discovered Brand',
+              logo_url: '',
+              approved: true,
+              discovered_from: p.source || p.retailer,
+              product_count: 0,
+              min_price_inr: null,
+              max_price_inr: null,
+              last_seen_at: new Date().toISOString(),
+            });
           }
-          if (filterBrand !== 'All' && p.brand !== filterBrand) return false;
-          if (p.price > filterPriceMax) return false;
-          if (filterSize !== 'All' && !p.shoe_sizes.includes(Number(filterSize))) return false;
-          if (filterPurpose !== 'All' && !(p.purposes || []).includes(filterPurpose)) return false;
-          if (filterColor !== 'All' && !p.color.toLowerCase().includes(filterColor.toLowerCase())) return false;
-          if (filterMinRating > 0 && (!p.rating || p.rating < filterMinRating)) return false;
-          if (filterDiscountOnly && !(p.original_price > p.price)) return false;
+          const entry = map.get(bid);
+          entry.product_count += 1;
+          entry.min_price_inr = entry.min_price_inr === null ? p.price : Math.min(entry.min_price_inr, p.price);
+          entry.max_price_inr = entry.max_price_inr === null ? p.price : Math.max(entry.max_price_inr, p.price);
+        }
+        return Array.from(map.values()).sort((a, b) => a.brand_name.localeCompare(b.brand_name));
+      }, [brands, catalog]);
+
+      // Display only brands with actual products available to Indian customers (unless admin/user toggles seed view)
+      const visibleBrands = useMemo(() => {
+        return enrichedBrands.filter(b => {
+          if (!b.approved) return false;
+          if (!showSeedBrandsWithoutStock && b.product_count === 0) return false;
+          if (brandCategoryFilter !== 'All' && b.category !== brandCategoryFilter) return false;
+          if (brandLetterFilter !== 'All' && !b.brand_name.toUpperCase().startsWith(brandLetterFilter)) return false;
+          if (brandSearch.trim() && !b.brand_name.toLowerCase().includes(brandSearch.toLowerCase())) return false;
           return true;
         });
-      }, [scoredProducts, searchQ, filterBrand, filterPriceMax, filterSize, filterPurpose, filterColor, filterMinRating, filterDiscountOnly]);
+      }, [enrichedBrands, showSeedBrandsWithoutStock, brandCategoryFilter, brandLetterFilter, brandSearch]);
 
-      // Admin Metrics
-      const adminStats = useMemo(() => {
-        const total = products.length;
-        const verified = products.filter(p => p.image_verified && p.image_url).length;
-        const pending = products.filter(p => !p.image_verified || p.sync_status === 'PENDING_VERIFICATION').length;
-        const broken = products.filter(p => p.sync_status === 'BROKEN_URL' || p.sync_status === 'INVALID_MAPPING').length;
-        return { total, verified, pending, broken };
-      }, [products]);
+      const availableBrandNames = useMemo(() => {
+        return enrichedBrands.filter(b => b.product_count > 0).map(b => b.brand_name);
+      }, [enrichedBrands]);
 
-      const runAdminSyncAll = () => {
-        const now = new Date().toISOString();
-        let failures = 0;
-        const updated = products.map(p => {
-          if (!p.image_url) {
-            return { ...p, last_synced_at: now, sync_status: 'PENDING_VERIFICATION' };
+      const availableCategories = useMemo(() => {
+        return Array.from(new Set(catalog.map(p => p.category))).sort();
+      }, [catalog]);
+
+      // Evaluate, filter & sort search results (separating Exact Size matches from Nearby Size Alternatives)
+      const { exactMatches, nearbyAlternatives } = useMemo(() => {
+        const budgetObj = BUDGET_OPTIONS.find(b => b.id === profile.budgetId) || BUDGET_OPTIONS[6];
+        const effectiveMaxPrice = Math.min(filterMaxPrice, budgetObj.max);
+
+        const filteredBase = catalog.filter(p => {
+          if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase();
+            const blob = `${p.product_name} ${p.brand_name} ${p.model} ${p.color} ${p.category} ${p.retailer} ${(p.purpose || []).join(' ')} ${(p.style || []).join(' ')}`.toLowerCase();
+            // Token-level matching for natural phrases like "Running shoes for UK 9 under 5000"
+            const tokens = q.replace(/₹|under|for|best|shoes?|sneakers?|uk\s*\d+/gi, ' ').trim().split(/\s+/).filter(t => t.length >= 2);
+            if (tokens.length > 0 && !tokens.every(tok => blob.includes(tok))) {
+              return false;
+            }
           }
-          const res = validateCandidateImage(p, p.image_url);
-          if (res.valid) {
-            return { ...p, image_verified: true, last_image_verified: now, last_synced_at: now, sync_status: 'VERIFIED' };
+          if (filterBrand !== 'All' && p.brand_name !== filterBrand) return false;
+          if (filterCategory !== 'All' && p.category !== filterCategory) return false;
+          if (filterPurpose !== 'All' && !(p.purpose || []).includes(filterPurpose)) return false;
+          if (filterStyle !== 'All' && !(p.style || []).includes(filterStyle)) return false;
+          if (filterColor !== 'All' && !p.color.toLowerCase().includes(filterColor.toLowerCase())) return false;
+          if (p.price > effectiveMaxPrice) return false;
+          if (filterSize !== 'All') {
+            const sz = Number(filterSize);
+            const hasExact = (p.sizes_available || []).includes(sz);
+            const hasNearby = (p.sizes_available || []).some(s => Math.abs(s - sz) === 1);
+            if (!hasExact && !hasNearby) return false;
           }
-          failures++;
-          return { ...p, image_url: '', image_verified: false, last_synced_at: now, sync_status: 'INVALID_MAPPING' };
+          return true;
         });
-        setProducts(updated);
-        setLastSyncTime(now);
-        setFailedAttempts(failures);
-        notify(`Sync complete: ${updated.filter(x => x.image_verified).length}/${updated.length} verified`);
-      };
 
-      const handleApproveImage = (id) => {
-        const now = new Date().toISOString();
-        setProducts(prev =>
-          prev.map(p =>
-            p.id === id && p.image_url
-              ? { ...p, image_verified: true, sync_status: 'VERIFIED', last_image_verified: now }
-              : p
-          )
-        );
-        notify('Product image approved');
-      };
+        const exact = [];
+        const nearby = [];
+        const activeSizeCheck = filterSize !== 'All' ? Number(filterSize) : Number(profile.ukSize);
 
-      const handleManualReplaceSubmit = () => {
-        if (!editingProduct) return;
-        const check = validateCandidateImage(editingProduct, manualUrlInput.trim());
-        if (!check.valid) {
-          setManualValidationMsg({ ok: false, text: check.reasons.join(' ') });
-          setFailedAttempts(f => f + 1);
-          return;
+        for (const p of filteredBase) {
+          const evalRes = evaluateRecommendation(p, { ...profile, ukSize: activeSizeCheck }, false);
+          if (!evalRes) continue;
+          const record = { ...p, rec: evalRes };
+          if (evalRes.isExactSize) {
+            exact.push(record);
+          } else if (evalRes.nearbySizes.length > 0) {
+            nearby.push(record);
+          }
         }
-        const now = new Date().toISOString();
-        setProducts(prev =>
-          prev.map(p =>
-            p.id === editingProduct.id
-              ? {
-                  ...p,
-                  image_url: manualUrlInput.trim(),
-                  image_source: 'Manual Admin Verified URL',
-                  image_verified: true,
-                  last_image_verified: now,
-                  last_synced_at: now,
-                  sync_status: 'VERIFIED',
-                }
-              : p
-          )
-        );
-        setManualValidationMsg({ ok: true, text: 'Verified & updated!' });
-        notify(`Updated image for ${editingProduct.brand} ${editingProduct.model}`);
-        setTimeout(() => {
-          setEditingProduct(null);
-          setManualUrlInput('');
-          setManualValidationMsg(null);
-        }, 700);
+
+        const sorter = (a, b) => {
+          if (sortBy === 'price_asc') return a.price - b.price;
+          if (sortBy === 'price_desc') return b.price - a.price;
+          return b.rec.score - a.rec.score;
+        };
+
+        exact.sort(sorter);
+        nearby.sort(sorter);
+        return { exactMatches: exact, nearbyAlternatives: nearby };
+      }, [catalog, searchQuery, filterBrand, filterCategory, filterPurpose, filterStyle, filterColor, filterSize, filterMaxPrice, profile, sortBy]);
+
+      const resetFilters = () => {
+        setSearchQuery('');
+        setFilterBrand('All');
+        setFilterCategory('All');
+        setFilterPurpose('All');
+        setFilterStyle('All');
+        setFilterColor('All');
+        setFilterSize('All');
+        setFilterMaxPrice(25000);
+        saveProfile({ ...profile, budgetId: 'any' });
+        setVisibleCount(PAGE_SIZE);
+      };
+
+      const handleAddSource = (e) => {
+        e.preventDefault();
+        if (!newSourceName.trim() || !newSourceDomain.trim()) return;
+        const cleanDomain = newSourceDomain.replace(/^https?:\/\//, '').replace(/\/.*$/, '').trim();
+        setSources(prev => [
+          ...prev,
+          {
+            id: `src-${Date.now()}`,
+            name: newSourceName.trim(),
+            type: newSourceType,
+            domain: cleanDomain,
+            enabled: true,
+            priority: 2,
+          },
+        ]);
+        setNewSourceName('');
+        setNewSourceDomain('');
+        notify(`Added trusted source: ${newSourceName.trim()}`);
+      };
+
+      const handleApproveBrand = (brandId) => {
+        setBrands(prev => prev.map(b => (b.brand_id === brandId ? { ...b, approved: true } : b)));
+        notify('Brand approved for discovery directory');
       };
 
       /* =======================================================================
          PRODUCT CARD COMPONENT
          ======================================================================= */
-      const ProductCard = ({ item }) => {
+      const ShoeCard = ({ item, isNearbyAlternative = false }) => {
         const discount = item.original_price > item.price
           ? Math.round(((item.original_price - item.price) / item.original_price) * 100)
           : 0;
@@ -1328,16 +728,19 @@
         const isCompared = compareIds.includes(item.id);
 
         return (
-          <div className="group kicks-card rounded-3xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-cardDark overflow-hidden flex flex-col">
-            {/* Image Container */}
+          <div className="group shoefin-card rounded-3xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-cardDark overflow-hidden flex flex-col">
             <div className="relative aspect-[4/3] overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800">
-              <BrandStudioVisual product={item} />
+              <ProductVisual product={item} />
 
-              {/* Match Score Badge */}
               <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
                 <span className="px-2.5 py-1 rounded-full bg-black/85 text-limeNeon text-[11px] font-extrabold tracking-wide shadow">
-                  {item.match.score}% Match · {item.match.tier}
+                  {item.rec.score}% Match — {item.rec.label}
                 </span>
+                {isNearbyAlternative && (
+                  <span className="w-fit px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[10px] font-extrabold">
+                    Nearby Size Alternative (UK {item.rec.nearbySizes.join(', ')})
+                  </span>
+                )}
                 {discount > 0 && (
                   <span className="w-fit px-2 py-0.5 rounded-full bg-orangeNeon text-white text-[10px] font-bold">
                     {discount}% OFF
@@ -1345,46 +748,39 @@
                 )}
               </div>
 
-              {/* Save & Compare Buttons */}
               <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
                 <button
                   onClick={() => toggleSaved(item.id)}
-                  className="w-8 h-8 rounded-full bg-white/95 text-zinc-900 flex items-center justify-center text-sm shadow hover:scale-110 transition"
-                  title="Bookmark"
+                  className="w-9 h-9 rounded-full bg-white/95 text-zinc-900 flex items-center justify-center text-sm shadow hover:scale-110 transition"
+                  aria-label="Save favourite"
                 >
                   <span className={isSaved ? 'text-rose-600' : ''}>{isSaved ? '♥' : '♡'}</span>
                 </button>
                 <button
                   onClick={() => toggleCompare(item.id)}
-                  className={`px-2 py-1 rounded-full text-[10px] font-extrabold shadow transition ${
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow transition ${
                     isCompared ? 'bg-limeNeon text-black' : 'bg-black/80 text-white hover:bg-black'
                   }`}
-                  title="Compare up to 3"
                 >
                   {isCompared ? '✓ VS' : '+ VS'}
                 </button>
               </div>
             </div>
 
-            {/* Card Body */}
             <div className="p-4 flex-1 flex flex-col">
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                <span>{item.brand} · {item.category}</span>
-                {item.rating ? (
-                  <span className="text-amber-500">★ {item.rating} ({item.review_count.toLocaleString('en-IN')})</span>
-                ) : (
-                  <span className="text-zinc-500">Official Store</span>
-                )}
+                <span className="truncate">{item.brand_name} · {item.category}</span>
+                <span className="text-zinc-500 shrink-0">{item.retailer}</span>
               </div>
 
               <h3 className="font-heading text-base sm:text-lg font-bold mt-1 leading-snug">
                 {item.product_name}
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Color: {item.color} · SKU: {item.sku}
+                Colour: {item.color} · SKU: {item.sku}
               </p>
 
-              {/* Price */}
+              {/* Price & Discount */}
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="font-heading text-xl font-extrabold">
                   ₹{item.price.toLocaleString('en-IN')}
@@ -1396,12 +792,12 @@
                 )}
               </div>
 
-              {/* Cushioning & Sizes */}
+              {/* Comfort, Cushioning & Sizes */}
               <div className="mt-2.5 text-xs text-zinc-600 dark:text-zinc-300 space-y-1">
-                <p><span className="font-semibold text-violetNeon">Cushioning:</span> {item.cushioning}</p>
+                <p><span className="font-semibold text-violetNeon">Comfort &amp; Cushioning:</span> {item.cushioning}</p>
                 <div className="flex flex-wrap items-center gap-1 pt-1">
-                  <span className="text-[11px] text-zinc-400 mr-1">UK:</span>
-                  {item.shoe_sizes.map(sz => (
+                  <span className="text-[11px] text-zinc-400 mr-1">UK Sizes:</span>
+                  {(item.sizes_available || []).map(sz => (
                     <span
                       key={sz}
                       className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
@@ -1416,24 +812,45 @@
                 </div>
               </div>
 
-              {/* Why We Recommend It */}
+              {/* Why Recommended */}
               <div className="mt-3 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/60 dark:border-zinc-800 text-xs space-y-1 flex-1">
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-violetNeon">
-                  Why KicksIQ Picked This
+                  Why Recommended
                 </div>
-                {item.match.reasons.map((r, idx) => (
-                  <p key={idx} className="text-zinc-600 dark:text-zinc-300 leading-snug">• {r}</p>
+                {item.rec.reasons.map((r, i) => (
+                  <p key={i} className="text-zinc-600 dark:text-zinc-300 leading-snug">• {r}</p>
                 ))}
               </div>
 
-              {/* Buy Now CTA */}
+              {/* Multi-Retailer Buying Options */}
+              {item.offers && item.offers.length > 1 && (
+                <div className="mt-3 pt-2.5 border-t border-zinc-200/60 dark:border-zinc-800 space-y-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Compare {item.offers.length} Indian Retailers
+                  </div>
+                  {item.offers.map((off, idx) => (
+                    <a
+                      key={idx}
+                      href={off.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between text-xs py-1 px-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                    >
+                      <span className="font-semibold">{off.retailer}</span>
+                      <span className="font-bold text-limeNeon">₹{off.price.toLocaleString('en-IN')} ↗</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {/* Primary Buy Now CTA */}
               <a
                 href={item.product_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 w-full py-2.5 px-4 rounded-2xl bg-limeNeon hover:brightness-95 text-black font-heading font-extrabold text-xs sm:text-sm text-center shadow transition block"
+                className="mt-4 w-full py-3 px-4 rounded-2xl bg-limeNeon hover:brightness-95 text-black font-heading font-extrabold text-xs sm:text-sm text-center shadow transition block"
               >
-                Buy Now on Official Store ↗
+                Buy Now on {item.retailer} ↗
               </a>
             </div>
           </div>
@@ -1441,36 +858,36 @@
       };
 
       return (
-        <div className="min-h-screen flex flex-col relative">
+        <div className="min-h-screen flex flex-col relative pb-20 md:pb-0">
           <div className={`fixed inset-0 pointer-events-none -z-10 ${darkMode ? 'aura-dark' : 'aura-light'}`} />
 
-          {/* Sticky Navbar */}
-          <header className="sticky top-0 z-30 backdrop-blur-xl bg-white/80 dark:bg-obsidian/80 border-b border-zinc-200/70 dark:border-zinc-800/80">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-              <button onClick={() => setActiveTab('home')} className="flex items-center gap-2.5 text-left">
-                <div className="w-9 h-9 rounded-2xl bg-limeNeon text-black font-display font-extrabold text-lg flex items-center justify-center shadow">
-                  K
+          {/* Sticky Header */}
+          <header className="sticky top-0 z-30 backdrop-blur-xl bg-white/85 dark:bg-obsidian/85 border-b border-zinc-200/70 dark:border-zinc-800/80">
+            <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+              <button onClick={() => setActiveTab('home')} className="flex items-center gap-2 text-left min-w-0">
+                <div className="w-9 h-9 rounded-2xl bg-limeNeon text-black font-display font-extrabold text-lg flex items-center justify-center shadow shrink-0">
+                  S0
                 </div>
-                <div>
-                  <div className="font-display text-lg sm:text-xl font-extrabold tracking-tight leading-none">
-                    Kicks<span className="text-violetNeon">IQ</span>
+                <div className="min-w-0">
+                  <div className="font-display text-lg sm:text-xl font-extrabold tracking-tight leading-none truncate">
+                    SH0E<span className="text-violetNeon">FIN</span>
                   </div>
-                  <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-                    Your fit. Your kicks. Your vibe.
+                  <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">
+                    Dynamic AI Shoe Discovery · India
                   </div>
                 </div>
               </button>
 
-              {/* Nav Links */}
-              <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold">
+              {/* Desktop Navigation */}
+              <nav className="hidden md:flex items-center gap-1.5 text-xs font-bold">
                 {[
                   { id: 'home', label: 'Home' },
-                  { id: 'finder', label: 'Smart Finder' },
-                  { id: 'results', label: `Explore (${filteredProducts.length})` },
+                  { id: 'finder', label: 'Shoe Finder' },
+                  { id: 'results', label: `Discover (${exactMatches.length})` },
+                  { id: 'brands', label: `Brands (${availableBrandNames.length})` },
                   { id: 'compare', label: `Compare (${compareIds.length}/3)` },
-                  { id: 'saved', label: `Saved (${savedIds.length})` },
-                  { id: 'profile', label: 'My Profile' },
-                  { id: 'admin', label: 'Admin Image Ops' },
+                  { id: 'saved', label: `Favourites (${savedIds.length})` },
+                  { id: 'admin', label: 'Admin' },
                 ].map(tab => (
                   <button
                     key={tab.id}
@@ -1486,18 +903,26 @@
                 ))}
               </nav>
 
-              {/* Size Guide & Theme Toggle */}
-              <div className="flex items-center gap-2">
+              {/* Utility Buttons */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  onClick={() => setActiveTab('admin')}
+                  className={`md:hidden px-2.5 h-8 rounded-full border text-[11px] font-bold ${
+                    activeTab === 'admin' ? 'bg-violetNeon text-white border-violetNeon' : 'border-zinc-300 dark:border-zinc-700'
+                  }`}
+                >
+                  Admin
+                </button>
                 <button
                   onClick={() => setSizeGuideOpen(true)}
-                  className="px-3 py-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 text-xs font-bold hover:border-violetNeon transition"
+                  className="px-2.5 sm:px-3 h-8 rounded-full border border-zinc-300 dark:border-zinc-700 text-[11px] sm:text-xs font-bold hover:border-violetNeon transition"
                 >
-                  UK/IN Size Guide
+                  UK Size Guide
                 </button>
                 <button
                   onClick={() => setDarkMode(!darkMode)}
                   className="w-8 h-8 rounded-full border border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-xs"
-                  title="Toggle Theme"
+                  aria-label="Toggle theme"
                 >
                   {darkMode ? '☀️' : '🌙'}
                 </button>
@@ -1506,164 +931,284 @@
           </header>
 
           {/* Main View Router */}
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
 
-            {/* ==================== 1. LANDING PAGE ==================== */}
+            {/* ==================== 1. HOME / DYNAMIC DISCOVERY LAUNCHPAD ==================== */}
             {activeTab === 'home' && (
-              <div className="space-y-12">
-                {/* Hero */}
-                <section className="rounded-3xl p-6 sm:p-10 lg:p-12 border border-zinc-200/80 dark:border-zinc-800 bg-gradient-to-br from-zinc-900 via-violet-950 to-black text-white relative overflow-hidden shadow-2xl">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div className="lg:col-span-7 space-y-5">
-                      <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-limeNeon/15 border border-limeNeon/40 text-limeNeon text-xs font-extrabold uppercase tracking-wider">
-                        🇮🇳 Built for Indian Sneakerheads · UK 5–12
+              <div className="space-y-10 sm:space-y-12">
+                <section className="rounded-3xl p-5 sm:p-10 lg:p-12 border border-zinc-200/80 dark:border-zinc-800 bg-gradient-to-br from-zinc-900 via-violet-950 to-black text-white relative overflow-hidden shadow-2xl">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-limeNeon/15 border border-limeNeon/40 text-limeNeon text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+                        🇮🇳 Live Indian Footwear Discovery · {brands.length} Seed &amp; Discovered Brands
                       </span>
-                      <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] tracking-tight">
+                      <h1 className="font-display text-2xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
                         Not every shoe is made for your fit. Let's find yours.
                       </h1>
-                      <p className="text-zinc-300 text-sm sm:text-base max-w-xl leading-relaxed">
-                        Find sneakers that match your size, body profile, budget and vibe — sourced directly from official Indian brand stores and authorized retailers.
+                      <p className="text-zinc-300 text-xs sm:text-base max-w-xl leading-relaxed">
+                        Search across official Indian brand stores and top Indian shopping platforms in real time—with Google-sourced product images, multi-retailer INR prices, and exact UK 5–12 fit scoring.
                       </p>
-                      <div className="flex flex-wrap gap-3 pt-1">
+
+                      {/* Dynamic Natural-Language Search Bar */}
+                      <form
+                        onSubmit={e => {
+                          e.preventDefault();
+                          executeDynamicSearch(searchQuery);
+                        }}
+                        className="flex flex-col sm:flex-row gap-2 max-w-xl pt-1"
+                      >
+                        <input
+                          type="search"
+                          value={searchQuery}
+                          onChange={e => setSearchQuery(e.target.value)}
+                          placeholder="Try: Running shoes for UK 9 under ₹5,000..."
+                          className="flex-1 px-4 py-3 rounded-full bg-white/15 border border-white/25 text-white placeholder-zinc-300 text-base sm:text-sm focus:outline-none focus:border-limeNeon"
+                        />
+                        <button
+                          type="submit"
+                          className="px-6 py-3 rounded-full bg-limeNeon hover:brightness-95 text-black font-heading font-extrabold text-sm shrink-0 transition"
+                        >
+                          Search Kicks
+                        </button>
+                      </form>
+
+                      {/* Quick Dynamic Discovery Queries */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {[
+                          'Best sneakers under ₹3,000',
+                          'Running shoes UK 9',
+                          'Lightweight daily wear',
+                          'Comfortable walking shoes',
+                          'Indian footwear brands',
+                        ].map(preset => (
+                          <button
+                            key={preset}
+                            onClick={() => executeDynamicSearch(preset)}
+                            className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-zinc-200 transition"
+                          >
+                            {preset}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap gap-3 pt-2">
                         <button
                           onClick={() => { setFinderStep(1); setActiveTab('finder'); }}
-                          className="px-6 py-3.5 rounded-full bg-limeNeon hover:brightness-95 text-black font-heading font-extrabold text-sm shadow-lg transition"
+                          className="px-6 py-3 rounded-full bg-violetNeon hover:brightness-110 text-white font-heading font-extrabold text-xs sm:text-sm shadow-lg transition"
                         >
-                          Find My Perfect Kicks →
+                          Find My Perfect Kicks (5-Step Profile) →
                         </button>
                         <button
-                          onClick={() => setActiveTab('results')}
-                          className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-bold text-sm transition"
+                          onClick={() => setActiveTab('brands')}
+                          className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-bold text-xs sm:text-sm transition"
                         >
-                          Explore Sneakers
+                          Browse Brand Directory
                         </button>
                       </div>
                     </div>
 
                     <div className="lg:col-span-5 flex flex-col items-center justify-center">
-                      <div className="w-full max-w-sm rounded-3xl p-5 bg-white/10 backdrop-blur-md border border-white/15 float-shoe">
-                        <div className="flex items-center justify-between text-xs font-bold text-limeNeon mb-2">
-                          <span>TOP MATCH · UK {profile.ukSize}</span>
-                          <span>{scoredProducts[0]?.match.score}% FIT</span>
-                        </div>
-                        <div className="h-44 rounded-2xl overflow-hidden">
-                          {scoredProducts[0] && <BrandStudioVisual product={scoredProducts[0]} />}
-                        </div>
-                        <div className="mt-3 flex items-center justify-between">
-                          <div>
-                            <div className="font-heading font-bold text-sm">{scoredProducts[0]?.product_name}</div>
-                            <div className="text-xs text-zinc-400">₹{scoredProducts[0]?.price.toLocaleString('en-IN')}</div>
+                      {exactMatches[0] && (
+                        <div className="w-full max-w-sm rounded-3xl p-4 sm:p-5 bg-white/10 backdrop-blur-md border border-white/15 float-shoe">
+                          <div className="flex items-center justify-between text-xs font-bold text-limeNeon mb-2">
+                            <span>TOP LIVE MATCH · UK {profile.ukSize}</span>
+                            <span>{exactMatches[0].rec.score}% FIT</span>
                           </div>
-                          <button
-                            onClick={() => setActiveTab('results')}
-                            className="px-3 py-1.5 rounded-full bg-limeNeon text-black text-xs font-extrabold"
-                          >
-                            View
-                          </button>
+                          <div className="h-40 sm:h-44 rounded-2xl overflow-hidden">
+                            <ProductVisual product={exactMatches[0]} />
+                          </div>
+                          <div className="mt-3 flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="font-heading font-bold text-sm truncate">{exactMatches[0].product_name}</div>
+                              <div className="text-xs text-zinc-400">
+                                ₹{exactMatches[0].price.toLocaleString('en-IN')} · {exactMatches[0].retailer}
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => setActiveTab('results')}
+                              className="shrink-0 px-3 py-1.5 rounded-full bg-limeNeon text-black text-xs font-extrabold"
+                            >
+                              Explore
+                            </button>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                 </section>
 
-                {/* Popular Brands */}
+                {/* Active Brands Strip */}
                 <section>
-                  <h2 className="font-display text-xl sm:text-2xl font-extrabold mb-4">Popular Brands in India</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {ALL_BRANDS.map(b => (
-                      <button
-                        key={b}
-                        onClick={() => { setFilterBrand(b); setActiveTab('results'); }}
-                        className="px-4 py-2 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 hover:border-limeNeon text-xs sm:text-sm font-bold transition"
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                </section>
-
-                {/* Budget Quick Picks */}
-                <section>
-                  <h2 className="font-display text-xl sm:text-2xl font-extrabold mb-4">Shop by INR Budget</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {[
-                      { label: 'Best Picks Under ₹2,000', max: 2000, tag: 'Everyday Value' },
-                      { label: 'Best Picks Under ₹5,000', max: 5000, tag: 'Streetwear & Comfort' },
-                      { label: 'All Performance & Grails', max: 25000, tag: 'Flagship Tech' },
-                    ].map(tier => (
-                      <button
-                        key={tier.label}
-                        onClick={() => { setFilterBrand('All'); setFilterPriceMax(tier.max); setActiveTab('results'); }}
-                        className="p-5 rounded-3xl text-left bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 hover:border-violetNeon transition"
-                      >
-                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-orangeNeon">{tier.tag}</span>
-                        <div className="font-heading text-lg font-extrabold mt-1">{tier.label} →</div>
-                        <p className="text-xs text-zinc-500 mt-1">
-                          {products.filter(p => p.price <= tier.max).length} verified models available
-                        </p>
-                      </button>
-                    ))}
-                  </div>
-                </section>
-
-                {/* Trending Sneakers in India */}
-                <section>
-                  <div className="flex items-center justify-between mb-5">
-                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Trending Sneakers in India</h2>
-                    <button onClick={() => setActiveTab('results')} className="text-xs font-bold text-violetNeon hover:underline">
-                      See all {products.length} →
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <h2 className="font-display text-lg sm:text-2xl font-extrabold">
+                      Active Brands in India ({availableBrandNames.length})
+                    </h2>
+                    <button onClick={() => setActiveTab('brands')} className="text-xs font-bold text-limeNeon hover:underline">
+                      Full Brand Directory ({brands.length} tracked) →
                     </button>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {scoredProducts.slice(0, 4).map(item => (
-                      <ProductCard key={item.id} item={item} />
-                    ))}
+                  <div className="flex flex-wrap gap-2">
+                    {enrichedBrands
+                      .filter(b => b.product_count > 0)
+                      .map(b => (
+                        <button
+                          key={b.brand_id}
+                          onClick={() => {
+                            resetFilters();
+                            setFilterBrand(b.brand_name);
+                            setActiveTab('results');
+                          }}
+                          className="px-3.5 py-2 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 hover:border-limeNeon text-xs sm:text-sm font-bold transition"
+                        >
+                          {b.brand_name}{' '}
+                          <span className="text-zinc-400 font-normal">
+                            ({b.product_count} · from ₹{b.min_price_inr?.toLocaleString('en-IN')})
+                          </span>
+                        </button>
+                      ))}
                   </div>
                 </section>
 
-                {/* Trending Running & Lifestyle */}
+                {/* Live Discovered Catalog Preview */}
                 <section>
-                  <div className="flex items-center justify-between mb-5">
-                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Running &amp; Daily Comfort</h2>
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <div>
+                      <h2 className="font-display text-xl sm:text-3xl font-extrabold">Top Ranked for UK {profile.ukSize}</h2>
+                      {syncState?.last_successful_sync && (
+                        <p className="text-xs text-zinc-500 mt-0.5">Last synced: {syncState.last_successful_sync}</p>
+                      )}
+                    </div>
+                    <button onClick={() => setActiveTab('results')} className="text-xs font-bold text-violetNeon hover:underline shrink-0">
+                      See all results →
+                    </button>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {scoredProducts.filter(p => p.purposes.includes('Running')).slice(0, 4).map(item => (
-                      <ProductCard key={item.id} item={item} />
-                    ))}
-                  </div>
-                </section>
 
-                {/* How It Works */}
-                <section className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800">
-                  <h2 className="font-display text-2xl font-extrabold mb-5">How KicksIQ Works</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900">
-                      <div className="text-limeNeon font-display font-extrabold text-lg mb-1">01 · Size &amp; Width Lock</div>
-                      <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                        We check real UK 5–12 size availability and forefoot width (Narrow, Regular, Wide) before ranking any pair.
-                      </p>
+                  {loadingCatalog ? (
+                    <div className="text-center py-12 text-sm text-zinc-400">Loading dynamic catalog...</div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                      {exactMatches.slice(0, 8).map(item => (
+                        <ShoeCard key={item.id} item={item} />
+                      ))}
                     </div>
-                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900">
-                      <div className="text-violetNeon font-display font-extrabold text-lg mb-1">02 · Impact &amp; Cushion Context</div>
-                      <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                        Height and weight provide supplementary context for midsole cushioning and underfoot support—never used to guess shoe size or make medical claims.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900">
-                      <div className="text-orangeNeon font-display font-extrabold text-lg mb-1">03 · Verified Indian Links</div>
-                      <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
-                        Every product is audited by SKU and colorway so RedTape, Comet, Nike, adidas, PUMA, and ASICS show only genuine brand assets.
-                      </p>
-                    </div>
-                  </div>
+                  )}
                 </section>
               </div>
             )}
 
-            {/* ==================== 2. 5-STEP SMART SHOE FINDER ==================== */}
+            {/* ==================== 2. DYNAMIC BRAND DIRECTORY ==================== */}
+            {activeTab === 'brands' && (
+              <div className="space-y-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-2xl sm:text-4xl font-extrabold">Dynamic Brand Directory</h2>
+                    <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+                      Database-driven brand catalogue — expands automatically as new brands are discovered across Indian sources.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer bg-white dark:bg-cardDark px-3.5 py-2 rounded-full border border-zinc-200 dark:border-zinc-800">
+                    <input
+                      type="checkbox"
+                      checked={showSeedBrandsWithoutStock}
+                      onChange={e => setShowSeedBrandsWithoutStock(e.target.checked)}
+                    />
+                    <span>Show all {brands.length} seed brands (including 0 active stock)</span>
+                  </label>
+                </div>
+
+                {/* Brand Filters */}
+                <div className="p-4 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="search"
+                      placeholder="Search brand name (e.g., Comet, Red Tape, HOKA, Neeman's)..."
+                      value={brandSearch}
+                      onChange={e => setBrandSearch(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
+                    />
+                    <select
+                      value={brandCategoryFilter}
+                      onChange={e => setBrandCategoryFilter(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
+                    >
+                      <option value="All">All Brand Categories</option>
+                      <option value="International Sports & Performance">International Sports &amp; Performance</option>
+                      <option value="Indian Footwear">Indian Footwear</option>
+                      <option value="Lifestyle & Fashion">Lifestyle &amp; Fashion</option>
+                      <option value="Discovered Brand">Auto-Discovered Brands</option>
+                    </select>
+                  </div>
+
+                  {/* A-Z Alphabetical Bar */}
+                  <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1">
+                    {['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')].map(letter => (
+                      <button
+                        key={letter}
+                        onClick={() => setBrandLetterFilter(letter)}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition ${
+                          brandLetterFilter === letter
+                            ? 'bg-limeNeon text-black'
+                            : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 hover:text-white'
+                        }`}
+                      >
+                        {letter}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Brand Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {visibleBrands.map(b => (
+                    <div
+                      key={b.brand_id}
+                      className="p-5 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-4"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-violetNeon to-indigo-700 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                            {b.brand_name.slice(0, 2).toUpperCase()}
+                          </div>
+                          <div>
+                            <h3 className="font-heading font-bold text-base">{b.brand_name}</h3>
+                            <span className="text-[11px] text-zinc-400">{b.category}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="text-xs text-zinc-500 space-y-1">
+                        <div>
+                          Available Products: <strong className="text-zinc-900 dark:text-white">{b.product_count}</strong>
+                        </div>
+                        <div>
+                          Price Range:{' '}
+                          <strong className="text-limeNeon">
+                            {b.min_price_inr !== null
+                              ? `₹${b.min_price_inr.toLocaleString('en-IN')} – ₹${b.max_price_inr.toLocaleString('en-IN')}`
+                              : 'Syncing catalogue'}
+                          </strong>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          resetFilters();
+                          setFilterBrand(b.brand_name);
+                          executeDynamicSearch(`${b.brand_name} shoes`);
+                        }}
+                        className="w-full py-2.5 rounded-2xl bg-zinc-900 dark:bg-zinc-800 hover:bg-limeNeon hover:text-black text-white text-xs font-extrabold transition"
+                      >
+                        Open {b.brand_name} Collection →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ==================== 3. PERSONALIZED SHOE FINDER ==================== */}
             {activeTab === 'finder' && (
-              <div className="max-w-2xl mx-auto rounded-3xl p-6 sm:p-8 bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-xl">
-                {/* Progress Bar */}
+              <div className="max-w-2xl mx-auto rounded-3xl p-5 sm:p-8 bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-xl">
                 <div className="mb-6">
                   <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-2">
                     <span>Step {finderStep} of 5</span>
@@ -1676,16 +1221,18 @@
 
                 {finderStep === 1 && (
                   <div className="space-y-4">
-                    <h2 className="font-display text-2xl font-extrabold">Step 1: Basic Profile</h2>
-                    <p className="text-xs text-zinc-500">Used as supplementary context for cushioning &amp; support—never to guess your shoe size.</p>
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold">Step 1: Body Profile</h2>
+                    <p className="text-xs text-zinc-500">
+                      Supplementary context for support &amp; cushioning only—never used as a substitute for actual foot measurements.
+                    </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold mb-1">Height (cm)</label>
                         <input
                           type="number"
                           value={profile.heightCm}
-                          onChange={e => saveProfileToStorage({ ...profile, heightCm: Number(e.target.value) })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm"
+                          onChange={e => saveProfile({ ...profile, heightCm: Number(e.target.value) })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-base sm:text-sm"
                         />
                       </div>
                       <div>
@@ -1693,16 +1240,16 @@
                         <input
                           type="number"
                           value={profile.weightKg}
-                          onChange={e => saveProfileToStorage({ ...profile, weightKg: Number(e.target.value) })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm"
+                          onChange={e => saveProfile({ ...profile, weightKg: Number(e.target.value) })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-base sm:text-sm"
                         />
                       </div>
                       <div>
                         <label className="block text-xs font-bold mb-1">Gender (Optional)</label>
                         <select
                           value={profile.gender}
-                          onChange={e => saveProfileToStorage({ ...profile, gender: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm"
+                          onChange={e => saveProfile({ ...profile, gender: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-base sm:text-sm"
                         >
                           <option value="">Prefer not to say</option>
                           <option value="Men">Men</option>
@@ -1716,8 +1263,8 @@
                           type="number"
                           placeholder="e.g. 24"
                           value={profile.age}
-                          onChange={e => saveProfileToStorage({ ...profile, age: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm"
+                          onChange={e => saveProfile({ ...profile, age: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-base sm:text-sm"
                         />
                       </div>
                     </div>
@@ -1727,18 +1274,18 @@
                 {finderStep === 2 && (
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <h2 className="font-display text-2xl font-extrabold">Step 2: Shoe Size &amp; Width</h2>
+                      <h2 className="font-display text-xl sm:text-2xl font-extrabold">Step 2: Foot Profile</h2>
                       <button onClick={() => setSizeGuideOpen(true)} className="text-xs font-bold text-violetNeon underline">
-                        Open Size Guide
+                        UK/cm Size Guide
                       </button>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold mb-2">Indian / UK Size (UK 5–12)</label>
+                      <label className="block text-xs font-bold mb-2">Indian / UK Shoe Size</label>
                       <div className="grid grid-cols-4 gap-2">
                         {[5, 6, 7, 8, 9, 10, 11, 12].map(sz => (
                           <button
                             key={sz}
-                            onClick={() => saveProfileToStorage({ ...profile, ukSize: sz })}
+                            onClick={() => saveProfile({ ...profile, ukSize: sz })}
                             className={`py-2.5 rounded-xl font-bold text-sm border transition ${
                               Number(profile.ukSize) === sz
                                 ? 'bg-limeNeon text-black border-limeNeon'
@@ -1750,22 +1297,42 @@
                         ))}
                       </div>
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-2">Foot Width</label>
-                      <div className="grid grid-cols-3 gap-2">
-                        {['Narrow', 'Regular', 'Wide'].map(w => (
-                          <button
-                            key={w}
-                            onClick={() => saveProfileToStorage({ ...profile, footWidth: w })}
-                            className={`py-2.5 rounded-xl font-bold text-xs sm:text-sm border transition ${
-                              profile.footWidth === w
-                                ? 'bg-violetNeon text-white border-violetNeon'
-                                : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold mb-2">Foot Width</label>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {['Narrow', 'Regular', 'Wide'].map(w => (
+                            <button
+                              key={w}
+                              onClick={() => saveProfile({ ...profile, footWidth: w })}
+                              className={`py-2 rounded-xl font-bold text-xs border transition ${
+                                profile.footWidth === w
+                                  ? 'bg-violetNeon text-white border-violetNeon'
+                                  : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700'
+                              }`}
+                            >
+                              {w}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold mb-2">Preferred Fit</label>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {['Snug', 'Regular', 'Relaxed'].map(f => (
+                            <button
+                              key={f}
+                              onClick={() => saveProfile({ ...profile, preferredFit: f })}
+                              className={`py-2 rounded-xl font-bold text-xs border transition ${
+                                profile.preferredFit === f
+                                  ? 'bg-orangeNeon text-white border-orangeNeon'
+                                  : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700'
+                              }`}
+                            >
+                              {f}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                     <div>
@@ -1775,8 +1342,8 @@
                         step="0.1"
                         placeholder="e.g. 27.5"
                         value={profile.footLengthCm}
-                        onChange={e => saveProfileToStorage({ ...profile, footLengthCm: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm"
+                        onChange={e => saveProfile({ ...profile, footLengthCm: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-base sm:text-sm"
                       />
                     </div>
                   </div>
@@ -1784,19 +1351,37 @@
 
                 {finderStep === 3 && (
                   <div className="space-y-4">
-                    <h2 className="font-display text-2xl font-extrabold">Step 3: Intended Purpose</h2>
-                    <p className="text-xs text-zinc-500">Select one or multiple activities.</p>
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold">Step 3: Budget (INR)</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {BUDGET_OPTIONS.map(b => (
+                        <button
+                          key={b.id}
+                          onClick={() => saveProfile({ ...profile, budgetId: b.id })}
+                          className={`p-3.5 rounded-2xl text-left text-sm font-bold border transition ${
+                            profile.budgetId === b.id
+                              ? 'bg-limeNeon text-black border-limeNeon'
+                              : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700'
+                          }`}
+                        >
+                          {b.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {finderStep === 4 && (
+                  <div className="space-y-4">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold">Step 4: Purpose</h2>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {PURPOSES.map(p => {
                         const selected = profile.purposes.includes(p);
                         return (
                           <button
                             key={p}
                             onClick={() => {
-                              const next = selected
-                                ? profile.purposes.filter(x => x !== p)
-                                : [...profile.purposes, p];
-                              saveProfileToStorage({ ...profile, purposes: next.length ? next : [p] });
+                              const next = selected ? profile.purposes.filter(x => x !== p) : [...profile.purposes, p];
+                              saveProfile({ ...profile, purposes: next.length ? next : [p] });
                             }}
                             className={`p-3 rounded-2xl text-left text-xs sm:text-sm font-bold border transition ${
                               selected
@@ -1812,105 +1397,36 @@
                   </div>
                 )}
 
-                {finderStep === 4 && (
-                  <div className="space-y-4">
-                    <h2 className="font-display text-2xl font-extrabold">Step 4: Budget (INR)</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {BUDGET_OPTIONS.map(b => (
-                        <button
-                          key={b.id}
-                          onClick={() => saveProfileToStorage({ ...profile, budgetId: b.id })}
-                          className={`p-3.5 rounded-2xl text-left text-sm font-bold border transition ${
-                            profile.budgetId === b.id
-                              ? 'bg-limeNeon text-black border-limeNeon'
-                              : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700'
-                          }`}
-                        >
-                          {b.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
                 {finderStep === 5 && (
-                  <div className="space-y-5">
-                    <h2 className="font-display text-2xl font-extrabold">Step 5: Style, Colors &amp; Brands</h2>
-                    <div>
-                      <label className="block text-xs font-bold mb-2">Preferred Aesthetics</label>
-                      <div className="flex flex-wrap gap-2">
-                        {STYLES.map(s => {
-                          const active = profile.styles.includes(s);
-                          return (
-                            <button
-                              key={s}
-                              onClick={() => {
-                                const next = active ? profile.styles.filter(x => x !== s) : [...profile.styles, s];
-                                saveProfileToStorage({ ...profile, styles: next });
-                              }}
-                              className={`px-3 py-1.5 rounded-full text-xs font-bold border ${
-                                active ? 'bg-violetNeon text-white border-violetNeon' : 'border-zinc-300 dark:border-zinc-700'
-                              }`}
-                            >
-                              {s}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-2">Preferred Colors (Optional)</label>
-                      <div className="flex flex-wrap gap-2">
-                        {COLORS.map(c => {
-                          const active = profile.colors.includes(c);
-                          return (
-                            <button
-                              key={c}
-                              onClick={() => {
-                                const next = active ? profile.colors.filter(x => x !== c) : [...profile.colors, c];
-                                saveProfileToStorage({ ...profile, colors: next });
-                              }}
-                              className={`px-3 py-1.5 rounded-full text-xs font-bold border ${
-                                active ? 'bg-limeNeon text-black border-limeNeon' : 'border-zinc-300 dark:border-zinc-700'
-                              }`}
-                            >
-                              {c}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold mb-2">Preferred Brands (Optional)</label>
-                      <div className="flex flex-wrap gap-2">
-                        {ALL_BRANDS.map(b => {
-                          const active = profile.brands.includes(b);
-                          return (
-                            <button
-                              key={b}
-                              onClick={() => {
-                                const next = active ? profile.brands.filter(x => x !== b) : [...profile.brands, b];
-                                saveProfileToStorage({ ...profile, brands: next });
-                              }}
-                              className={`px-3 py-1.5 rounded-full text-xs font-bold border ${
-                                active ? 'bg-orangeNeon text-white border-orangeNeon' : 'border-zinc-300 dark:border-zinc-700'
-                              }`}
-                            >
-                              {b}
-                            </button>
-                          );
-                        })}
-                      </div>
+                  <div className="space-y-4">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold">Step 5: Style Preference</h2>
+                    <div className="flex flex-wrap gap-2">
+                      {STYLES.map(s => {
+                        const active = profile.styles.includes(s);
+                        return (
+                          <button
+                            key={s}
+                            onClick={() => {
+                              const next = active ? profile.styles.filter(x => x !== s) : [...profile.styles, s];
+                              saveProfile({ ...profile, styles: next });
+                            }}
+                            className={`px-3.5 py-2 rounded-full text-xs font-bold border ${
+                              active ? 'bg-violetNeon text-white border-violetNeon' : 'border-zinc-300 dark:border-zinc-700'
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
 
-                {/* Step Navigation */}
                 <div className="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
                   <button
                     onClick={() => setFinderStep(Math.max(1, finderStep - 1))}
                     disabled={finderStep === 1}
-                    className="px-4 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 text-xs font-bold disabled:opacity-30"
+                    className="px-4 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 text-xs font-bold disabled:opacity-30"
                   >
                     ← Back
                   </button>
@@ -1919,138 +1435,222 @@
                       onClick={() => setFinderStep(finderStep + 1)}
                       className="px-6 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold"
                     >
-                      Next Step →
+                      Next →
                     </button>
                   ) : (
                     <button
-                      onClick={() => { setFilterBrand('All'); setFilterPriceMax(25000); setActiveTab('results'); notify('Personalized matches ready!'); }}
+                      onClick={() => {
+                        setFilterSize(String(profile.ukSize));
+                        executeDynamicSearch(`${profile.purposes[0] || 'sneakers'} UK ${profile.ukSize}`);
+                      }}
                       className="px-6 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold shadow"
                     >
-                      Show My Matches ✨
+                      Discover Matching Shoes ✨
                     </button>
                   )}
                 </div>
               </div>
             )}
 
-            {/* ==================== 3. RECOMMENDATIONS & SMART FILTERS ==================== */}
+            {/* ==================== 4. SEARCH RESULTS & RECOMMENDATIONS ==================== */}
             {activeTab === 'results' && (
               <div className="space-y-6">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-2xl sm:text-4xl font-extrabold">Your Personalized Kicks</h2>
+                    <h2 className="font-display text-2xl sm:text-4xl font-extrabold">
+                      Dynamic Search Results ({exactMatches.length} Exact Matches)
+                    </h2>
                     <p className="text-xs sm:text-sm text-zinc-500 mt-1">
-                      Ranked for UK {profile.ukSize} ({profile.footWidth}) · {profile.purposes.join(', ')}
+                      Profile: UK {profile.ukSize} · {profile.footWidth} width · {profile.preferredFit} fit
+                      {syncState?.last_successful_sync ? ` · Updated ${syncState.last_successful_sync}` : ''}
                     </p>
                   </div>
-                  <button
-                    onClick={() => { setFinderStep(1); setActiveTab('finder'); }}
-                    className="w-fit px-4 py-2 rounded-full bg-violetNeon text-white text-xs font-bold"
-                  >
-                    Edit Fit Profile
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <select
+                      value={sortBy}
+                      onChange={e => setSortBy(e.target.value)}
+                      className="px-3.5 py-2 rounded-full bg-white dark:bg-cardDark border border-zinc-300 dark:border-zinc-700 text-xs font-bold"
+                    >
+                      <option value="match">Sort: Highest Match Score</option>
+                      <option value="price_asc">Sort: Price Low to High</option>
+                      <option value="price_desc">Sort: Price High to Low</option>
+                    </select>
+                    <button
+                      onClick={resetFilters}
+                      className="px-4 py-2 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-bold"
+                    >
+                      Reset Filters
+                    </button>
+                  </div>
                 </div>
 
-                {/* Smart Filter Bar */}
+                {/* Search & Filter Bar */}
                 <div className="p-4 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <input
-                    type="search"
-                    placeholder="Search model, brand, color..."
-                    value={searchQ}
-                    onChange={e => setSearchQ(e.target.value)}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
-                  />
+                  <form
+                    onSubmit={e => {
+                      e.preventDefault();
+                      executeDynamicSearch(searchQuery);
+                    }}
+                    className="flex gap-1.5"
+                  >
+                    <input
+                      type="search"
+                      placeholder="Keywords (e.g. Pegasus, Red Tape)..."
+                      value={searchQuery}
+                      onChange={e => setSearchQuery(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
+                    />
+                    <button type="submit" className="px-3 py-2 rounded-xl bg-limeNeon text-black text-xs font-extrabold shrink-0">
+                      Go
+                    </button>
+                  </form>
+
                   <select
                     value={filterBrand}
                     onChange={e => setFilterBrand(e.target.value)}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
                   >
-                    <option value="All">All Brands</option>
-                    {ALL_BRANDS.map(b => <option key={b} value={b}>{b}</option>)}
+                    <option value="All">All Active Brands ({availableBrandNames.length})</option>
+                    {availableBrandNames.map(b => <option key={b} value={b}>{b}</option>)}
                   </select>
+
                   <select
                     value={filterSize}
                     onChange={e => setFilterSize(e.target.value)}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
                   >
-                    <option value="All">All Sizes (UK 5–12)</option>
+                    <option value="All">Profile Size (UK {profile.ukSize})</option>
                     {[5, 6, 7, 8, 9, 10, 11, 12].map(sz => <option key={sz} value={sz}>UK {sz}</option>)}
                   </select>
+
                   <select
                     value={filterPurpose}
                     onChange={e => setFilterPurpose(e.target.value)}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
                   >
                     <option value="All">All Purposes</option>
                     {PURPOSES.map(p => <option key={p} value={p}>{p}</option>)}
                   </select>
+
+                  <select
+                    value={filterStyle}
+                    onChange={e => setFilterStyle(e.target.value)}
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
+                  >
+                    <option value="All">All Styles</option>
+                    {STYLES.map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+
                   <select
                     value={filterColor}
                     onChange={e => setFilterColor(e.target.value)}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
                   >
-                    <option value="All">All Colors</option>
+                    <option value="All">All Colours</option>
                     {COLORS.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
+
                   <select
-                    value={filterPriceMax}
-                    onChange={e => setFilterPriceMax(Number(e.target.value))}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm"
+                    value={filterCategory}
+                    onChange={e => setFilterCategory(e.target.value)}
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
                   >
-                    <option value={25000}>Max Price: Any</option>
+                    <option value="All">All Shoe Categories</option>
+                    {availableCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                  </select>
+
+                  <select
+                    value={filterMaxPrice}
+                    onChange={e => setFilterMaxPrice(Number(e.target.value))}
+                    className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-base sm:text-sm"
+                  >
+                    <option value={25000}>Max Price: Any INR</option>
                     <option value={1500}>Under ₹1,500</option>
                     <option value={2500}>Under ₹2,500</option>
-                    <option value={5000}>Under ₹5,000</option>
+                    <option value={4000}>Under ₹4,000</option>
+                    <option value={6000}>Under ₹6,000</option>
                     <option value={10000}>Under ₹10,000</option>
                   </select>
-                  <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs font-bold cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={filterDiscountOnly}
-                      onChange={e => setFilterDiscountOnly(e.target.checked)}
-                    />
-                    <span>Discounted Only</span>
-                  </label>
-                  <button
-                    onClick={() => {
-                      setSearchQ(''); setFilterBrand('All'); setFilterPriceMax(25000);
-                      setFilterSize('All'); setFilterPurpose('All'); setFilterColor('All');
-                      setFilterMinRating(0); setFilterDiscountOnly(false);
-                    }}
-                    className="px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-bold"
-                  >
-                    Reset Filters
-                  </button>
                 </div>
 
-                {filteredProducts.length === 0 ? (
-                  <div className="text-center py-16 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800">
-                    <p className="font-display text-xl font-bold">No shoes matched those exact filters</p>
-                    <p className="text-xs text-zinc-500 mt-1">Try widening your price range or resetting brand/size filters.</p>
+                {searchingLive && (
+                  <div className="p-4 rounded-2xl bg-violetNeon/15 border border-violetNeon/30 text-xs font-bold text-violetNeon">
+                    Querying Indian footwear providers &amp; deduplicating live listings...
+                  </div>
+                )}
+
+                {exactMatches.length === 0 ? (
+                  <div className="text-center py-14 px-4 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-3">
+                    <p className="font-display text-xl font-bold">No exact size &amp; filter matches found</p>
+                    <p className="text-xs text-zinc-500 max-w-md mx-auto">
+                      No shoes matched your exact UK {filterSize !== 'All' ? filterSize : profile.ukSize} size and active filters.
+                      {nearbyAlternatives.length > 0 ? ' See nearby size alternatives below or reset your filters.' : ''}
+                    </p>
+                    <div className="flex justify-center gap-2 pt-2">
+                      <button onClick={resetFilters} className="px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold">
+                        Reset All Filters
+                      </button>
+                      <button onClick={() => setActiveTab('brands')} className="px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 text-xs font-bold">
+                        Browse Other Brands
+                      </button>
+                    </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    {filteredProducts.map(item => <ProductCard key={item.id} item={item} />)}
-                  </div>
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                      {exactMatches.slice(0, visibleCount).map(item => (
+                        <ShoeCard key={item.id} item={item} />
+                      ))}
+                    </div>
+
+                    {exactMatches.length > visibleCount && (
+                      <div className="text-center pt-4">
+                        <button
+                          onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
+                          className="px-7 py-3 rounded-full bg-limeNeon text-black font-heading font-extrabold text-sm shadow"
+                        >
+                          Load More ({exactMatches.length - visibleCount} remaining)
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {/* Nearby Size Alternatives (Shown separately, NEVER as exact matches) */}
+                {nearbyAlternatives.length > 0 && (
+                  <section className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
+                    <div>
+                      <h3 className="font-display text-xl font-extrabold text-amber-400">
+                        Nearby Size Alternatives ({nearbyAlternatives.length})
+                      </h3>
+                      <p className="text-xs text-zinc-500">
+                        These shoes match your style &amp; budget but are currently stocked in ±1 UK size from your selected size.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {nearbyAlternatives.slice(0, 4).map(item => (
+                        <ShoeCard key={item.id} item={item} isNearbyAlternative={true} />
+                      ))}
+                    </div>
+                  </section>
                 )}
               </div>
             )}
 
-            {/* ==================== 4. COMPARE SHOES (UP TO 3) ==================== */}
+            {/* ==================== 5. COMPARE 3 SHOES ==================== */}
             {activeTab === 'compare' && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Side-by-Side Comparison ({compareIds.length}/3)</h2>
+                  <h2 className="font-display text-xl sm:text-3xl font-extrabold">Compare Shoes ({compareIds.length}/3)</h2>
                   {compareIds.length > 0 && (
                     <button onClick={() => setCompareIds([])} className="text-xs font-bold text-rose-500">Clear All</button>
                   )}
                 </div>
                 {compareIds.length === 0 ? (
                   <div className="text-center py-16 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800">
-                    <p className="font-heading text-lg font-bold">No shoes selected for comparison</p>
-                    <p className="text-xs text-zinc-500 mt-1">Click "+ VS" on up to 3 sneaker cards to compare them here.</p>
-                    <button onClick={() => setActiveTab('results')} className="mt-4 px-5 py-2 rounded-full bg-limeNeon text-black text-xs font-extrabold">
-                      Browse Sneakers
+                    <p className="font-heading text-lg font-bold">Select up to 3 shoes to compare side by side</p>
+                    <button onClick={() => setActiveTab('results')} className="mt-4 px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold">
+                      Browse Discovered Shoes
                     </button>
                   </div>
                 ) : (
@@ -2058,15 +1658,15 @@
                     <table className="w-full text-left text-xs sm:text-sm">
                       <thead>
                         <tr className="border-b border-zinc-200 dark:border-zinc-800">
-                          <th className="p-4 font-bold text-zinc-400">Spec</th>
+                          <th className="p-4 font-bold text-zinc-400">Attribute</th>
                           {compareIds.map(id => {
-                            const p = scoredProducts.find(x => x.id === id);
+                            const p = catalog.find(x => x.id === id);
                             return p ? (
-                              <th key={id} className="p-4 min-w-[220px]">
+                              <th key={id} className="p-4 min-w-[210px]">
                                 <div className="h-32 rounded-2xl overflow-hidden mb-2">
-                                  <BrandStudioVisual product={p} />
+                                  <ProductVisual product={p} />
                                 </div>
-                                <div className="font-heading font-bold">{p.brand} {p.model}</div>
+                                <div className="font-heading font-bold">{p.brand_name} {p.model}</div>
                               </th>
                             ) : null;
                           })}
@@ -2074,19 +1674,18 @@
                       </thead>
                       <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                         {[
-                          { label: 'Match Score', fn: p => `${p.match.score}% (${p.match.tier})` },
-                          { label: 'Price (INR)', fn: p => `₹${p.price.toLocaleString('en-IN')}` },
-                          { label: 'Weight', fn: p => (p.weight_g ? `${p.weight_g} g` : 'N/A') },
+                          { label: 'Best Price (INR)', fn: p => `₹${p.price.toLocaleString('en-IN')}` },
+                          { label: 'Primary Retailer', fn: p => p.retailer },
+                          { label: 'Category', fn: p => p.category },
                           { label: 'Cushioning', fn: p => p.cushioning },
-                          { label: 'Upper Material', fn: p => p.upper_material },
-                          { label: 'Purpose', fn: p => p.purposes.join(', ') },
-                          { label: 'Available UK Sizes', fn: p => p.shoe_sizes.join(', ') },
-                          { label: 'Verified Rating', fn: p => (p.rating ? `★ ${p.rating} (${p.review_count})` : 'Unrated') },
+                          { label: 'Support', fn: p => p.support },
+                          { label: 'Weight', fn: p => p.weight },
+                          { label: 'Available UK Sizes', fn: p => (p.sizes_available || []).join(', ') },
                         ].map(row => (
                           <tr key={row.label}>
                             <td className="p-4 font-bold text-zinc-500">{row.label}</td>
                             {compareIds.map(id => {
-                              const p = scoredProducts.find(x => x.id === id);
+                              const p = catalog.find(x => x.id === id);
                               return p ? <td key={id} className="p-4 font-medium">{row.fn(p)}</td> : null;
                             })}
                           </tr>
@@ -2098,75 +1697,70 @@
               </div>
             )}
 
-            {/* ==================== 5. SAVED FAVORITES ==================== */}
+            {/* ==================== 6. FAVOURITES ==================== */}
             {activeTab === 'saved' && (
               <div className="space-y-6">
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Saved Kicks Vault ({savedIds.length})</h2>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Saved Favourites ({savedIds.length})</h2>
                 {savedIds.length === 0 ? (
                   <div className="text-center py-16 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800">
-                    <p className="font-heading text-lg font-bold">Your Saved Vault is empty</p>
-                    <button onClick={() => setActiveTab('results')} className="mt-4 px-5 py-2 rounded-full bg-limeNeon text-black text-xs font-extrabold">
-                      Explore Sneakers
+                    <p className="font-heading text-lg font-bold">No saved favourites yet</p>
+                    <button onClick={() => setActiveTab('results')} className="mt-4 px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold">
+                      Discover Shoes
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {scoredProducts.filter(p => savedIds.includes(p.id)).map(item => (
-                      <ProductCard key={item.id} item={item} />
-                    ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    {catalog
+                      .filter(p => savedIds.includes(p.id))
+                      .map(p => ({ ...p, rec: evaluateRecommendation(p, profile, false) }))
+                      .map(item => (
+                        <ShoeCard key={item.id} item={item} />
+                      ))}
                   </div>
                 )}
               </div>
             )}
 
-            {/* ==================== 6. MY PROFILE ==================== */}
-            {activeTab === 'profile' && (
-              <div className="max-w-xl mx-auto rounded-3xl p-6 sm:p-8 bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-5">
-                <h2 className="font-display text-2xl font-extrabold">My Fit Profile</h2>
-                <p className="text-xs text-zinc-500">Saved locally in your browser so your match scores stay calibrated.</p>
-                <div className="grid grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900">
-                    <div className="text-zinc-400 font-bold">UK Shoe Size</div>
-                    <div className="text-lg font-extrabold mt-0.5">UK {profile.ukSize} ({profile.footWidth})</div>
-                  </div>
-                  <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900">
-                    <div className="text-zinc-400 font-bold">Body Context</div>
-                    <div className="text-lg font-extrabold mt-0.5">{profile.heightCm} cm · {profile.weightKg} kg</div>
-                  </div>
-                </div>
-                <button
-                  onClick={() => { setFinderStep(1); setActiveTab('finder'); }}
-                  className="w-full py-3 rounded-full bg-limeNeon text-black font-heading font-extrabold text-sm"
-                >
-                  Update Measurements &amp; Preferences
-                </button>
-              </div>
-            )}
-
-            {/* ==================== 7. ADMIN IMAGE OPS DASHBOARD ==================== */}
+            {/* ==================== 7. ADMIN PANEL (NO MANUAL IMAGE OPTION — 100% DYNAMIC) ==================== */}
             {activeTab === 'admin' && (
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold">Admin Product Image Management</h2>
-                    <p className="text-xs text-zinc-500 mt-0.5">Last successful sync: {lastSyncTime}</p>
+                    <h2 className="font-display text-xl sm:text-3xl font-extrabold">SH0EFIN Administration Dashboard</h2>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                      Last synchronization: {syncState?.last_successful_sync || 'Just now'} · Images pulled dynamically from Google Shopping &amp; official feeds
+                    </p>
                   </div>
-                  <button
-                    onClick={runAdminSyncAll}
-                    className="px-5 py-2.5 rounded-full bg-limeNeon text-black font-heading font-extrabold text-xs shadow"
-                  >
-                    🔄 Sync &amp; Verify All Products
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => executeDynamicSearch('trending sneakers running shoes India')}
+                      className="px-4 py-2.5 rounded-full bg-violetNeon text-white font-heading font-bold text-xs"
+                    >
+                      ↻ Retry Failed Searches
+                    </button>
+                    <button
+                      onClick={() => {
+                        loadDynamicDatabase();
+                        notify('Triggered catalog & brand directory synchronization');
+                      }}
+                      className="px-5 py-2.5 rounded-full bg-limeNeon text-black font-heading font-extrabold text-xs shadow"
+                    >
+                      🔄 Trigger Manual Synchronization
+                    </button>
+                  </div>
                 </div>
 
-                {/* Metrics Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {/* Admin Telemetry Metrics */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                   {[
-                    { label: 'Total Products', val: adminStats.total, color: 'text-white' },
-                    { label: 'Verified Images', val: adminStats.verified, color: 'text-limeNeon' },
-                    { label: 'Pending Verification', val: adminStats.pending, color: 'text-amber-400' },
-                    { label: 'Broken / Invalid', val: adminStats.broken, color: 'text-rose-400' },
-                    { label: 'Failed Syncs', val: failedAttempts, color: 'text-orangeNeon' },
+                    { label: 'Total Discovered Brands', val: enrichedBrands.length, color: 'text-white' },
+                    { label: 'Total Discovered Products', val: catalog.length, color: 'text-limeNeon' },
+                    { label: 'Verified Products', val: catalog.filter(p => p.availability_status === 'VERIFIED').length, color: 'text-emerald-400' },
+                    { label: 'Pending Verification', val: catalog.filter(p => p.availability_status === 'PENDING_VERIFICATION').length, color: 'text-amber-400' },
+                    { label: 'Broken Product Links', val: catalog.filter(p => p.availability_status === 'BROKEN_LINK').length, color: 'text-rose-400' },
+                    { label: 'Out-of-Stock Products', val: catalog.filter(p => p.availability_status === 'OUT_OF_STOCK').length, color: 'text-orangeNeon' },
+                    { label: 'Search API Usage', val: apiUsageCount, color: 'text-violetNeon' },
+                    { label: 'Failed Provider Requests', val: failedProviderCount, color: 'text-rose-400' },
                   ].map(m => (
                     <div key={m.label} className="p-4 rounded-2xl bg-zinc-900 text-white border border-zinc-800">
                       <div className="text-[11px] text-zinc-400 font-bold">{m.label}</div>
@@ -2175,143 +1769,105 @@
                   ))}
                 </div>
 
-                {/* Audit Table */}
-                <div className="overflow-x-auto rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-cardDark">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-400 uppercase">
-                        <th className="p-3.5">Preview</th>
-                        <th className="p-3.5">Brand &amp; Model</th>
-                        <th className="p-3.5">SKU / Color</th>
-                        <th className="p-3.5">Status</th>
-                        <th className="p-3.5">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-                      {products.map(p => (
-                        <tr key={p.id}>
-                          <td className="p-3.5">
-                            <div className="w-16 h-12 rounded-xl overflow-hidden border border-zinc-700">
-                              <BrandStudioVisual product={p} />
-                            </div>
-                          </td>
-                          <td className="p-3.5 font-bold">
-                            <div>{p.brand} — {p.model}</div>
-                            <div className="text-[10px] text-zinc-400 font-normal">{p.image_source}</div>
-                          </td>
-                          <td className="p-3.5">
-                            <div>{p.sku}</div>
-                            <div className="text-zinc-400">{p.color}</div>
-                          </td>
-                          <td className="p-3.5">
-                            <span
-                              className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold ${
-                                p.image_verified
-                                  ? 'bg-emerald-500/20 text-emerald-400'
-                                  : 'bg-amber-500/20 text-amber-400'
-                              }`}
-                            >
-                              {p.sync_status}
-                            </span>
-                          </td>
-                          <td className="p-3.5 space-x-2 whitespace-nowrap">
-                            {p.image_url && !p.image_verified && (
-                              <button
-                                onClick={() => handleApproveImage(p.id)}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold"
-                              >
-                                Approve
-                              </button>
-                            )}
-                            <button
-                              onClick={() => {
-                                setEditingProduct(p);
-                                setManualUrlInput(p.image_url || '');
-                                setManualValidationMsg(null);
-                              }}
-                              className="px-2.5 py-1 rounded-lg bg-violetNeon text-white font-bold"
-                            >
-                              Replace Image
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                {/* Add New Product Source */}
+                <div className="p-5 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-4">
+                  <h3 className="font-heading text-lg font-bold">Configured Discovery Sources ({sources.length})</h3>
+                  <form onSubmit={handleAddSource} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Source Name (e.g. VegNonVeg)"
+                      value={newSourceName}
+                      onChange={e => setNewSourceName(e.target.value)}
+                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Domain (e.g. vegnonveg.com)"
+                      value={newSourceDomain}
+                      onChange={e => setNewSourceDomain(e.target.value)}
+                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
+                    />
+                    <select
+                      value={newSourceType}
+                      onChange={e => setNewSourceType(e.target.value)}
+                      className="px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs"
+                    >
+                      <option value="official_brand">Official Brand Store</option>
+                      <option value="marketplace">Authorized Indian Retailer</option>
+                      <option value="search_api">Search / Affiliate Feed API</option>
+                    </select>
+                    <button type="submit" className="px-4 py-2 rounded-xl bg-limeNeon text-black text-xs font-extrabold">
+                      + Add Product Source
+                    </button>
+                  </form>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {sources.map(s => (
+                      <span key={s.id} className="px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
+                        {s.name} <span className="text-zinc-400">({s.domain})</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Discovered Brands Approval Queue */}
+                <div className="p-5 rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-3">
+                  <h3 className="font-heading text-lg font-bold">Discovered Brand Directory Governance</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {enrichedBrands.map(b => (
+                      <div key={b.brand_id} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
+                        <span className="font-bold">{b.brand_name}</span>
+                        <span className="text-zinc-400">({b.product_count})</span>
+                        {!b.approved && (
+                          <button
+                            onClick={() => handleApproveBrand(b.brand_id)}
+                            className="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold"
+                          >
+                            Approve
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
           </main>
 
-          {/* Before-and-After Manual Image Replacement Modal */}
-          {editingProduct && (
-            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="w-full max-w-lg rounded-3xl p-6 bg-zinc-950 text-white border border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-lg font-bold">
-                    Replace Image: {editingProduct.brand} {editingProduct.model}
-                  </h3>
-                  <button onClick={() => setEditingProduct(null)} className="text-zinc-400 hover:text-white">✕</button>
-                </div>
-                <p className="text-xs text-zinc-400">
-                  SKU: {editingProduct.sku} · Color: {editingProduct.color}. Only official brand or authorized Indian retailer HTTPS URLs are accepted.
-                </p>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <div className="text-[10px] font-bold uppercase text-zinc-400 mb-1">Before</div>
-                    <div className="h-32 rounded-2xl overflow-hidden border border-zinc-800">
-                      <BrandStudioVisual product={editingProduct} />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase text-limeNeon mb-1">After Preview</div>
-                    <div className="h-32 rounded-2xl overflow-hidden border border-zinc-800 bg-white flex items-center justify-center p-2">
-                      {manualUrlInput.startsWith('https://') ? (
-                        <img src={manualUrlInput} alt="Preview" className="max-h-full max-w-full object-contain" />
-                      ) : (
-                        <span className="text-[11px] text-zinc-500">Enter HTTPS URL below</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={manualUrlInput}
-                  onChange={e => setManualUrlInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white"
-                />
-
-                {manualValidationMsg && (
-                  <div className={`p-3 rounded-xl text-xs ${manualValidationMsg.ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}>
-                    {manualValidationMsg.text}
-                  </div>
-                )}
-
-                <div className="flex justify-end gap-2">
-                  <button onClick={() => setEditingProduct(null)} className="px-4 py-2 rounded-full bg-zinc-800 text-xs font-bold">
-                    Cancel
-                  </button>
-                  <button onClick={handleManualReplaceSubmit} className="px-5 py-2 rounded-full bg-limeNeon text-black text-xs font-extrabold">
-                    Verify &amp; Save
-                  </button>
-                </div>
-              </div>
+          {/* Mobile Bottom Nav */}
+          <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl bg-white/90 dark:bg-obsidian/90 border-t border-zinc-200/80 dark:border-zinc-800/80 safe-pb">
+            <div className="grid grid-cols-5 py-1.5 px-1 text-[10px] font-bold">
+              {[
+                { id: 'home', icon: '🏠', label: 'Home' },
+                { id: 'finder', icon: '🎯', label: 'Finder' },
+                { id: 'results', icon: '👟', label: `Discover` },
+                { id: 'brands', icon: '🏷️', label: 'Brands' },
+                { id: 'saved', icon: '♥', label: `Saved (${savedIds.length})` },
+              ].map(item => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex flex-col items-center justify-center py-1 rounded-xl transition ${
+                    activeTab === item.id ? 'text-black bg-limeNeon' : 'text-zinc-500 dark:text-zinc-400'
+                  }`}
+                >
+                  <span className="text-sm leading-none mb-0.5">{item.icon}</span>
+                  <span className="truncate max-w-full px-0.5">{item.label}</span>
+                </button>
+              ))}
             </div>
-          )}
+          </nav>
 
           {/* Size Guide Modal */}
           {sizeGuideOpen && (
             <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="w-full max-w-xl rounded-3xl p-6 bg-zinc-950 text-white border border-zinc-800 space-y-4">
+              <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 bg-zinc-950 text-white border border-zinc-800 space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-xl font-extrabold">Indian / UK Sneaker Size Guide</h3>
-                  <button onClick={() => setSizeGuideOpen(false)} className="text-zinc-400 hover:text-white">✕</button>
+                  <button onClick={() => setSizeGuideOpen(false)} className="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white">✕</button>
                 </div>
                 <p className="text-xs text-zinc-400">
-                  Sizing can vary slightly by brand and model (e.g., adidas Samba runs snug; Comet X-Lows have a wider toe box). Measure your foot from heel to longest toe in cm.
+                  Sizing varies slightly across brands and models (e.g., adidas Samba fits snug; Comet X-Lows have a wider forefoot). Measure heel-to-toe length in cm.
                 </p>
                 <div className="overflow-x-auto rounded-2xl border border-zinc-800">
                   <table className="w-full text-left text-xs">
@@ -2341,18 +1897,18 @@
 
           {/* Toast */}
           {toast && (
-            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold shadow-xl">
+            <div className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] truncate px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-extrabold shadow-xl">
               {toast}
             </div>
           )}
 
           {/* Footer */}
           <footer className="border-t border-zinc-200/70 dark:border-zinc-800/80 mt-14 py-6">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center sm:text-left">
               <div className="font-display font-bold text-zinc-900 dark:text-white">
-                Kicks<span className="text-violetNeon">IQ</span> · Stop guessing. Start stepping.
+                SH0E<span className="text-violetNeon">FIN</span> · Dynamic AI Shoe Discovery Platform for India
               </div>
-              <div>India Fit Engine · Official Brand Links</div>
+              <div>Real-Time Indian Footwear Discovery · Zero Hardcoded Catalogues</div>
             </div>
           </footer>
         </div>

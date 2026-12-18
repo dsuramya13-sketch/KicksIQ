@@ -1,0 +1,731 @@
+[
+  {
+    "id": "shf-nike-cw2288-111",
+    "brand_id": "brd-nike",
+    "brand_name": "Nike",
+    "product_name": "Nike Air Force 1 '07 Men's Shoes",
+    "model": "Air Force 1 '07",
+    "sku": "CW2288-111",
+    "color": "White",
+    "category": "Classic Court Sneaker",
+    "price": 9695,
+    "original_price": 9695,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular"
+    ],
+    "purpose": [
+      "Fashion",
+      "Casual wear",
+      "College",
+      "Daily wear"
+    ],
+    "style": [
+      "Streetwear",
+      "Minimal",
+      "Retro",
+      "Premium"
+    ],
+    "cushioning": "Encapsulated Nike Air Cushioning + Foam Midsole",
+    "support": "Structured Leather Cupsole",
+    "weight": "445g",
+    "specifications": {
+      "Upper": "Full-Grain Leather",
+      "Outsole": "Pivot-Circle Rubber",
+      "Closure": "Lace-Up"
+    },
+    "image_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png",
+    "additional_images": [],
+    "product_url": "https://www.nike.com/in/w/air-force-1-shoes-5sj3yzy7ok",
+    "retailer": "Nike India",
+    "seller": "Nike India Official",
+    "source": "Google Shopping / Nike India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Nike India",
+        "price": 9695,
+        "url": "https://www.nike.com/in/w/air-force-1-shoes-5sj3yzy7ok",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-nike-fd2722-002",
+    "brand_id": "brd-nike",
+    "brand_name": "Nike",
+    "product_name": "Nike Air Zoom Pegasus 41 Road Running Shoes",
+    "model": "Pegasus 41",
+    "sku": "FD2722-002",
+    "color": "Black",
+    "category": "Daily Road Runner",
+    "price": 11895,
+    "original_price": 11895,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Running",
+      "Gym",
+      "Walking",
+      "Daily wear"
+    ],
+    "style": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "ReactX Foam + Dual Forefoot/Heel Air Zoom Units",
+    "support": "Neutral Responsive Support",
+    "weight": "297g",
+    "specifications": {
+      "Upper": "Engineered Breathable Mesh",
+      "Drop": "10mm",
+      "Midsole": "ReactX + Air Zoom"
+    },
+    "image_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/61b4738b-e1e1-4786-8f6c-26aa0008e80b/AIR+ZOOM+PEGASUS+41.png",
+    "additional_images": [],
+    "product_url": "https://www.nike.com/in/w",
+    "retailer": "Nike India",
+    "seller": "Nike India Official",
+    "source": "Google Shopping / Nike India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Nike India",
+        "price": 11895,
+        "url": "https://www.nike.com/in/w",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-adidas-b75806",
+    "brand_id": "brd-adidas",
+    "brand_name": "Adidas",
+    "product_name": "adidas Originals Samba OG Shoes",
+    "model": "Samba OG",
+    "sku": "B75806",
+    "color": "White",
+    "category": "Terrace Retro Sneaker",
+    "price": 10999,
+    "original_price": 10999,
+    "currency": "INR",
+    "sizes_available": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Narrow",
+      "Regular"
+    ],
+    "purpose": [
+      "Fashion",
+      "College",
+      "Casual wear",
+      "Daily wear"
+    ],
+    "style": [
+      "Retro",
+      "Minimal",
+      "Streetwear",
+      "Premium"
+    ],
+    "cushioning": "Low-Profile EVA Sockliner + Gum Rubber Cupsole",
+    "support": "Low-to-Ground Court Stability",
+    "weight": "345g",
+    "specifications": {
+      "Upper": "Full-Grain Leather + Suede T-Toe",
+      "Outsole": "Gum Rubber",
+      "Fit": "Snug"
+    },
+    "image_url": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_standard.jpg",
+    "additional_images": [],
+    "product_url": "https://www.adidas.co.in/samba-og-shoes/B75806.html",
+    "retailer": "Adidas India",
+    "seller": "adidas India Official",
+    "source": "Google Shopping / adidas India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Adidas India",
+        "price": 10999,
+        "url": "https://www.adidas.co.in/samba-og-shoes/B75806.html",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-adidas-hq6351",
+    "brand_id": "brd-adidas",
+    "brand_name": "Adidas",
+    "product_name": "adidas Ultraboost Light Running Shoes",
+    "model": "Ultraboost Light",
+    "sku": "HQ6351",
+    "color": "Black",
+    "category": "Max-Cushion Runner",
+    "price": 15999,
+    "original_price": 18999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Running",
+      "Walking",
+      "Travel",
+      "Daily wear"
+    ],
+    "style": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "Light BOOST Midsole + Linear Energy Push System",
+    "support": "High Impact Absorption for Long Mileage",
+    "weight": "299g",
+    "specifications": {
+      "Upper": "PRIMEKNIT+ Forged Textile",
+      "Outsole": "Continental Rubber"
+    },
+    "image_url": "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/0fbed4646c1d46e0aae0af6900d3d8d9_9366/Ultraboost_Light_Shoes_Black_HQ6351_01_standard.jpg",
+    "additional_images": [],
+    "product_url": "https://www.adidas.co.in/",
+    "retailer": "Adidas India",
+    "seller": "adidas India Official",
+    "source": "Google Shopping / adidas India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Adidas India",
+        "price": 15999,
+        "url": "https://www.adidas.co.in/",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-puma-396463-01",
+    "brand_id": "brd-puma",
+    "brand_name": "Puma",
+    "product_name": "PUMA Palermo Leather Sneakers",
+    "model": "Palermo Leather",
+    "sku": "396463-01",
+    "color": "White",
+    "category": "Terrace Retro Sneaker",
+    "price": 6999,
+    "original_price": 6999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "width": [
+      "Regular"
+    ],
+    "purpose": [
+      "Fashion",
+      "College",
+      "Casual wear",
+      "Daily wear"
+    ],
+    "style": [
+      "Retro",
+      "Streetwear",
+      "Minimal"
+    ],
+    "cushioning": "SoftFoam+ Comfort Sockliner + Gum Outsole",
+    "support": "Classic Terrace Cupsole",
+    "weight": "355g",
+    "specifications": {
+      "Upper": "Smooth Leather + Suede T-Toe",
+      "Outsole": "Gum Rubber"
+    },
+    "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/396463/01/sv01/fnd/IND/fmt/png/Palermo-Leather-Sneakers",
+    "additional_images": [],
+    "product_url": "https://in.puma.com/in/en/collaborations/collaborations-select/collaborations-select-palermo",
+    "retailer": "Puma India",
+    "seller": "PUMA India Official",
+    "source": "Google Shopping / PUMA India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Puma India",
+        "price": 6999,
+        "url": "https://in.puma.com/in/en/collaborations/collaborations-select/collaborations-select-palermo",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-puma-312944-05",
+    "brand_id": "brd-puma",
+    "brand_name": "Puma",
+    "product_name": "PUMA Velocity NITRO 5 Men's Running Shoes",
+    "model": "Velocity NITRO 5",
+    "sku": "312944-05",
+    "color": "White",
+    "category": "Daily Road Runner",
+    "price": 12999,
+    "original_price": 12999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Running",
+      "Gym",
+      "Sports"
+    ],
+    "style": [
+      "Running aesthetic",
+      "Sporty"
+    ],
+    "cushioning": "NITROFOAM Nitrogen-Injected Midsole",
+    "support": "Neutral Road Support + PUMAGRIP Traction",
+    "weight": "265g",
+    "specifications": {
+      "Upper": "Engineered Recycled Mesh",
+      "Outsole": "PUMAGRIP Rubber"
+    },
+    "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/312944/05/sv01/fnd/IND/fmt/png/Velocity-NITRO-5-Men's-Running-Shoes",
+    "additional_images": [],
+    "product_url": "https://in.puma.com/in/en/pd/velocity-nitro-5-mens-running-shoes/312944",
+    "retailer": "Puma India",
+    "seller": "PUMA India Official",
+    "source": "Google Shopping / PUMA India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "Puma India",
+        "price": 12999,
+        "url": "https://in.puma.com/in/en/pd/velocity-nitro-5-mens-running-shoes/312944",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-asics-1011b794-400",
+    "brand_id": "brd-asics",
+    "brand_name": "ASICS",
+    "product_name": "ASICS GEL-NIMBUS 26 Running Shoes",
+    "model": "GEL-NIMBUS 26",
+    "sku": "1011B794-400",
+    "color": "Blue",
+    "category": "Max-Cushion Runner",
+    "price": 15999,
+    "original_price": 15999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Running",
+      "Walking",
+      "Travel"
+    ],
+    "style": [
+      "Running aesthetic",
+      "Sporty",
+      "Premium"
+    ],
+    "cushioning": "PureGEL Rearfoot + FF BLAST PLUS ECO Max Cushioning",
+    "support": "Neutral Plush Stability for Long Distances",
+    "weight": "304g",
+    "specifications": {
+      "Upper": "Engineered Knit",
+      "Outsole": "HYBRID ASICSGRIP"
+    },
+    "image_url": "https://images.asics.com/is/image/asics/1011B794_400_SR_RT_GLB?$sfcc-product$",
+    "additional_images": [],
+    "product_url": "https://www.asics.com/in/en-in/1011b794-400-gel-nimbus26.html",
+    "retailer": "ASICS India",
+    "seller": "ASICS India Official",
+    "source": "Google Shopping / ASICS India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "ASICS India",
+        "price": 15999,
+        "url": "https://www.asics.com/in/en-in/1011b794-400-gel-nimbus26.html",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-nb-ml574evg",
+    "brand_id": "brd-new-balance",
+    "brand_name": "New Balance",
+    "product_name": "New Balance 574 Core Classic Sneakers",
+    "model": "574 Core",
+    "sku": "ML574EVG",
+    "color": "Grey",
+    "category": "Heritage Retro Runner",
+    "price": 9999,
+    "original_price": 9999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Daily wear",
+      "Walking",
+      "Travel",
+      "College",
+      "Casual wear",
+      "Fashion"
+    ],
+    "style": [
+      "Retro",
+      "Minimal",
+      "Streetwear"
+    ],
+    "cushioning": "ENCAP Midsole Cushioning + Lightweight EVA Foam",
+    "support": "Durable Polyurethane Rim Heel Support",
+    "weight": "335g",
+    "specifications": {
+      "Upper": "Suede & Breathable Mesh",
+      "Midsole": "ENCAP"
+    },
+    "image_url": "https://nb.scene7.com/is/image/NB/ml574evg_nb_02_i?$dw_detail_main_lg$",
+    "additional_images": [],
+    "product_url": "https://www.newbalance.co.in/",
+    "retailer": "New Balance India",
+    "seller": "New Balance India Official",
+    "source": "Google Shopping / New Balance India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "VERIFIED",
+    "offers": [
+      {
+        "retailer": "New Balance India",
+        "price": 9999,
+        "url": "https://www.newbalance.co.in/",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-redtape-rsl1279a",
+    "brand_id": "brd-red-tape",
+    "brand_name": "Red Tape",
+    "product_name": "Red Tape Men Comfortable Wear Lace-Up Sneakers",
+    "model": "RSL1279A",
+    "sku": "RSL1279A-WHTGRY",
+    "color": "White",
+    "category": "Casual Sneakers",
+    "price": 1138,
+    "original_price": 6899,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Daily wear",
+      "College",
+      "Casual wear",
+      "Walking"
+    ],
+    "style": [
+      "Minimal",
+      "Retro"
+    ],
+    "cushioning": "High-Density Foam Insole + EVA/TPR Outsole",
+    "support": "Neutral Everyday Support",
+    "weight": "340g",
+    "specifications": {
+      "Upper": "Synthetic PU",
+      "Outsole": "EVA + TPR"
+    },
+    "image_url": "",
+    "additional_images": [],
+    "product_url": "https://redtape.com/products/red-tape-sneakers-for-mencomfortable-wear-rsl1279a",
+    "retailer": "Red Tape",
+    "seller": "Red Tape Official",
+    "source": "Google Shopping / Red Tape Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "PENDING_VERIFICATION",
+    "offers": [
+      {
+        "retailer": "Red Tape",
+        "price": 1138,
+        "url": "https://redtape.com/products/red-tape-sneakers-for-mencomfortable-wear-rsl1279a",
+        "in_stock": true
+      },
+      {
+        "retailer": "Myntra",
+        "price": 1249,
+        "url": "https://www.myntra.com/redtape-sneakers",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-comet-xlows-cortado",
+    "brand_id": "brd-comet",
+    "brand_name": "Comet",
+    "product_name": "Comet X-Lows Cortado Low-Top Sneakers",
+    "model": "X-Lows Cortado",
+    "sku": "CMT-XLOW-CORTADO",
+    "color": "Cream",
+    "category": "Streetwear Low-Top",
+    "price": 4299,
+    "original_price": 4299,
+    "currency": "INR",
+    "sizes_available": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Fashion",
+      "College",
+      "Casual wear",
+      "Daily wear",
+      "Travel"
+    ],
+    "style": [
+      "Streetwear",
+      "Retro",
+      "Minimal"
+    ],
+    "cushioning": "Plush Dual-Density Foam Footbed + Roomy Toe Box",
+    "support": "Flat Rubber Cupsole Stability",
+    "weight": "385g",
+    "specifications": {
+      "Upper": "Vegan Leather + Heavy Canvas",
+      "Fit": "Relaxed Wide Toe Box"
+    },
+    "image_url": "",
+    "additional_images": [],
+    "product_url": "https://www.wearcomet.com/collections/x-lows-men",
+    "retailer": "Comet",
+    "seller": "Comet Official",
+    "source": "Google Shopping / Comet Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "PENDING_VERIFICATION",
+    "offers": [
+      {
+        "retailer": "Comet",
+        "price": 4299,
+        "url": "https://www.wearcomet.com/collections/x-lows-men",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-campus-trasko",
+    "brand_id": "brd-campus",
+    "brand_name": "Campus",
+    "product_name": "Campus TRASKO Men's Running Shoes",
+    "model": "TRASKO",
+    "sku": "CMP-TRASKO-WHT",
+    "color": "White",
+    "category": "Daily Road Runner",
+    "price": 1509,
+    "original_price": 3799,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Running",
+      "Gym",
+      "Walking",
+      "Daily wear"
+    ],
+    "style": [
+      "Sporty",
+      "Running aesthetic"
+    ],
+    "cushioning": "Springy EVA Midsole + Memory Foam Insole",
+    "support": "Flexible Everyday Trainer Support",
+    "weight": "280g",
+    "specifications": {
+      "Upper": "Breathable Knitted Mesh",
+      "Insole": "Memory Foam"
+    },
+    "image_url": "",
+    "additional_images": [],
+    "product_url": "https://www.campusshoes.com/collections/mens-running-shoes",
+    "retailer": "Campus",
+    "seller": "Campus Official",
+    "source": "Google Shopping / Campus Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "PENDING_VERIFICATION",
+    "offers": [
+      {
+        "retailer": "Campus",
+        "price": 1509,
+        "url": "https://www.campusshoes.com/collections/mens-running-shoes",
+        "in_stock": true
+      },
+      {
+        "retailer": "Amazon India",
+        "price": 1599,
+        "url": "https://www.amazon.in/s?k=Campus+TRASKO+Running+Shoes",
+        "in_stock": true
+      }
+    ]
+  },
+  {
+    "id": "shf-skechers-54601",
+    "brand_id": "brd-skechers",
+    "brand_name": "Skechers",
+    "product_name": "Skechers GOwalk Max Cushioning Walking Shoes",
+    "model": "GOwalk Max",
+    "sku": "54601-BBK",
+    "color": "Black",
+    "category": "All-Day Walking",
+    "price": 4999,
+    "original_price": 5999,
+    "currency": "INR",
+    "sizes_available": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      "Regular",
+      "Wide"
+    ],
+    "purpose": [
+      "Walking",
+      "Travel",
+      "Daily wear"
+    ],
+    "style": [
+      "Minimal",
+      "Sporty"
+    ],
+    "cushioning": "5GEN High-Rebound Midsole + Air-Cooled Goga Mat",
+    "support": "Plush Arch & Heel Relief",
+    "weight": "240g",
+    "specifications": {
+      "Upper": "Stretchable Athletic Mesh",
+      "Insole": "Air-Cooled Goga Mat"
+    },
+    "image_url": "",
+    "additional_images": [],
+    "product_url": "https://www.skechers.in/",
+    "retailer": "Skechers India",
+    "seller": "Skechers India Official",
+    "source": "Google Shopping / Skechers India Official",
+    "last_verified_at": "2026-12-18T14:20:00Z",
+    "availability_status": "PENDING_VERIFICATION",
+    "offers": [
+      {
+        "retailer": "Skechers India",
+        "price": 4999,
+        "url": "https://www.skechers.in/",
+        "in_stock": true
+      }
+    ]
+  }
+]

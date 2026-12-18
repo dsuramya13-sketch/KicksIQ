@@ -1,0 +1,210 @@
+[
+  {
+    "id": "src-google-shopping-in",
+    "name": "Google Shopping India (Serper / SerpApi)",
+    "type": "search_api",
+    "domain": "google.co.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-nike-in",
+    "name": "Nike India Official",
+    "type": "official_brand",
+    "domain": "nike.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-adidas-in",
+    "name": "Adidas India Official",
+    "type": "official_brand",
+    "domain": "adidas.co.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-puma-in",
+    "name": "Puma India Official",
+    "type": "official_brand",
+    "domain": "in.puma.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-asics-in",
+    "name": "ASICS India Official",
+    "type": "official_brand",
+    "domain": "asics.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-nb-in",
+    "name": "New Balance India Official",
+    "type": "official_brand",
+    "domain": "newbalance.co.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-skechers-in",
+    "name": "Skechers India Official",
+    "type": "official_brand",
+    "domain": "skechers.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-reebok-in",
+    "name": "Reebok India Official",
+    "type": "official_brand",
+    "domain": "reebok.abfrl.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-ua-in",
+    "name": "Under Armour India Official",
+    "type": "official_brand",
+    "domain": "underarmour.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-redtape",
+    "name": "Red Tape Official",
+    "type": "official_brand",
+    "domain": "redtape.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-comet",
+    "name": "Comet Official",
+    "type": "official_brand",
+    "domain": "wearcomet.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-campus",
+    "name": "Campus Shoes Official",
+    "type": "official_brand",
+    "domain": "campusshoes.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-bata",
+    "name": "Bata India Official",
+    "type": "official_brand",
+    "domain": "bata.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-woodland",
+    "name": "Woodland Official",
+    "type": "official_brand",
+    "domain": "woodlandworldwide.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-neemans",
+    "name": "Neeman's Official",
+    "type": "official_brand",
+    "domain": "neemans.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-liberty",
+    "name": "Liberty Shoes Official",
+    "type": "official_brand",
+    "domain": "libertyshoesonline.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-sparx",
+    "name": "Sparx / Relaxo Official",
+    "type": "official_brand",
+    "domain": "relaxofootwear.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-hrx",
+    "name": "HRX Official",
+    "type": "official_brand",
+    "domain": "hrxbrand.com",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-redchief",
+    "name": "Red Chief Official",
+    "type": "official_brand",
+    "domain": "redchief.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-decathlon",
+    "name": "Decathlon India Official",
+    "type": "official_brand",
+    "domain": "decathlon.in",
+    "enabled": true,
+    "priority": 1
+  },
+  {
+    "id": "src-myntra",
+    "name": "Myntra",
+    "type": "marketplace",
+    "domain": "myntra.com",
+    "enabled": true,
+    "priority": 2
+  },
+  {
+    "id": "src-amazon-in",
+    "name": "Amazon India",
+    "type": "marketplace",
+    "domain": "amazon.in",
+    "enabled": true,
+    "priority": 2
+  },
+  {
+    "id": "src-flipkart",
+    "name": "Flipkart",
+    "type": "marketplace",
+    "domain": "flipkart.com",
+    "enabled": true,
+    "priority": 2
+  },
+  {
+    "id": "src-ajio",
+    "name": "Ajio",
+    "type": "marketplace",
+    "domain": "ajio.com",
+    "enabled": true,
+    "priority": 2
+  },
+  {
+    "id": "src-tatacliq",
+    "name": "Tata CLiQ",
+    "type": "marketplace",
+    "domain": "tatacliq.com",
+    "enabled": true,
+    "priority": 2
+  },
+  {
+    "id": "src-nykaa",
+    "name": "Nykaa Fashion",
+    "type": "marketplace",
+    "domain": "nykaafashion.com",
+    "enabled": true,
+    "priority": 2
+  }
+]
